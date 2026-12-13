@@ -50,6 +50,8 @@ jobs:
           grep -q '"source_sha256"' build/run_manifest.json
       - name: Run tests
         run: python -m pytest -q
+      - name: Run six-state annual comparison and night check
+        run: python scripts/compare_classifiers.py --year 2026 --hour 18.5
       - name: Render first-page media preview
         run: |
           mkdir -p preview
@@ -72,3 +74,5 @@ jobs:
           path: |
             output/sentient-manuscript.pdf
             build/run_manifest.json
+            build/classifier_comparison.json
+            build/rule_vs_solar_annual.png
