@@ -8,7 +8,7 @@
   fill: rgb("#f1e7d2"),
 )
 #set text(font: "Libertinus Serif", fill: rgb("#2b241e"))
-#set par(leading: 0.82em, justify: false)
+#set par(leading: 0.9em, justify: false)
 
 #let ink = rgb("#2b241e")
 #let red = rgb("#873b32")
@@ -29,7 +29,7 @@
 ]
 
 #let heading(n, title, subtitle) = [
-  #text(font: "DejaVu Sans Mono", size: 7pt, tracking: 1.1pt, fill: red)[PANEL #n  /  THE CELESTIAL ORDER]
+  #text(font: "DejaVu Sans Mono", size: 8pt, tracking: 1.1pt, fill: red)[PANEL #n  /  THE CELESTIAL ORDER]
   #v(0.18in)
   #text(size: 27pt, weight: "regular")[#title]
   #v(0.10in)
@@ -41,18 +41,18 @@
 
 #let caption(label, note) = [
   #v(0.10in)
-  #text(font: "DejaVu Sans Mono", size: 7pt, tracking: 0.6pt, fill: red)[#label]
+  #text(font: "DejaVu Sans Mono", size: 8pt, tracking: 0.6pt, fill: red)[#label]
   #v(0.05in)
-  #text(size: 9pt, fill: blue)[#note]
+  #text(size: 9.5pt, fill: blue)[#note]
 ]
 
-#let bodytext(body) = text(size: 11pt, fill: ink)[#body]
+#let bodytext(body) = text(size: 12pt, fill: ink)[#body]
 
 #frame("02")
 #heading("02", "The Question", "How can the heavens be described, measured, and interpreted?")
-#align(center)[
-  #text(size: 14pt, style: "italic")[“What can be known by observation, and what is constructed by model?”]
-  #v(0.28in)
+#align(center)[#text(size: 14pt, style: "italic")[“What can be known by observation, and what is constructed by model?”]]
+#v(0.16in)
+#box(width: 100%, height: 3.45in)[
   #place(center)[#circle(radius: 1.55in, stroke: 1pt + ink)]
   #place(center)[#circle(radius: 1.38in, stroke: 0.45pt + gold)]
   #place(center)[#line(start: (-1.75in, 0pt), end: (1.75in, 0pt), stroke: 0.5pt + blue)]
@@ -60,7 +60,7 @@
   #place(center)[#line(start: (-1.1in, -1.1in), end: (1.1in, 1.1in), stroke: 0.35pt + red)]
   #place(center)[#circle(radius: 0.07in, fill: red, stroke: none)]
 ]
-#v(3.25in)
+#v(0.16in)
 #v(0.28in)
 #bodytext[
 The study of the heavens joined several kinds of work: observing recurring appearances, measuring angles and intervals, constructing geometrical descriptions, and interpreting what celestial configurations were thought to signify.
@@ -74,7 +74,7 @@ This presentation follows those activities as a history of learning. It does not
 
 #frame("03")
 #heading("03", "The Language of Measurement", "Geometry, number, ratio, and angular measure")
-#align(center)[
+#box(width: 100%, height: 3.45in)[
   #place(center)[#circle(radius: 1.48in, stroke: 1pt + ink)]
   #place(center)[#circle(radius: 1.08in, stroke: 0.45pt + gold)]
   #place(center)[#line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)]
@@ -83,7 +83,7 @@ This presentation follows those activities as a history of learning. It does not
   #place(center)[#line(start: (0pt, 0pt), end: (1.28in, 0pt), stroke: 0.65pt + gold)]
   #place(center)[#circle(radius: 0.045in, fill: red, stroke: none)]
 ]
-#v(3.25in)
+#v(0.16in)
 #caption("A GEOMETRICAL VOCABULARY", "Circle • arc • chord • angle • proportion")
 #v(0.22in)
 #grid(columns: (1fr, 1fr), gutter: 0.16in,
@@ -105,7 +105,7 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 
 #frame("04")
 #heading("04", "The Architecture of the Heavens", "A spherical framework for locating celestial appearances")
-#align(center)[
+#box(width: 100%, height: 3.45in)[
   #place(center)[#circle(radius: 1.72in, stroke: 1pt + ink)]
   #place(center)[#ellipse(width: 3.44in, height: 1.12in, stroke: 0.75pt + blue)]
   #place(center)[#ellipse(width: 1.18in, height: 3.44in, stroke: 0.55pt + gold)]
@@ -114,23 +114,23 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
   #place(center)[#line(start: (-1.35in, -1.35in), end: (1.35in, 1.35in), stroke: 0.35pt + gold)]
   #place(center)[#circle(radius: 0.055in, fill: red, stroke: none)]
 ]
-#v(3.25in)
+#v(0.16in)
 #caption("REFERENCE CIRCLES AND PLANES", "Schematic celestial sphere; orientation is illustrative, not a scale rendering.")
 #v(0.18in)
 #grid(columns: (1fr, 1fr), gutter: 0.14in,
-  [#bodytext[**Celestial poles**#linebreak()Points where the rotation axis meets the sphere.]],
-  [#bodytext[**Celestial equator**#linebreak()Projection of Earth's equatorial plane.]],
-  [#bodytext[**Horizon**#linebreak()The observer’s local boundary between sky and ground.]],
-  [#bodytext[**Meridian**#linebreak()A great circle through the poles and local zenith.]],
-  [#bodytext[**Ecliptic**#linebreak()The apparent annual path of the Sun on the celestial sphere.]],
-  [#bodytext[**Zenith**#linebreak()The point directly above the observer.]],
+  [#bodytext[*Celestial poles*#linebreak()Points where the rotation axis meets the sphere.]],
+  [#bodytext[*Celestial equator*#linebreak()Projection of Earth's equatorial plane.]],
+  [#bodytext[*Horizon*#linebreak()The observer’s local boundary between sky and ground.]],
+  [#bodytext[*Meridian*#linebreak()A great circle through the poles and local zenith.]],
+  [#bodytext[*Ecliptic*#linebreak()The apparent annual path of the Sun on the celestial sphere.]],
+  [#bodytext[*Zenith*#linebreak()The point directly above the observer.]],
 )
 #caption("HISTORICAL CAUTION", "Historical cosmological descriptions are presented in their own conceptual setting; modern astronomy uses different physical explanations.")
 #pagebreak()
 
 #frame("05")
 #heading("05", "Motions and Models", "How mathematical constructions represented apparent motion")
-#align(center)[
+#box(width: 100%, height: 3.45in)[
   #place(center)[#circle(radius: 1.56in, stroke: 0.9pt + ink)]
   #place(center)[#circle(radius: 0.88in, stroke: 0.75pt + red)]
   #place(center)[#circle(radius: 0.11in, fill: gold, stroke: none)]
@@ -138,7 +138,7 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
   #place(center)[#line(start: (-1.8in, 0pt), end: (1.8in, 0pt), stroke: 0.35pt + pale)]
   #place(center)[#line(start: (0pt, -1.8in), end: (0pt, 1.8in), stroke: 0.35pt + pale)]
 ]
-#v(3.25in)
+#v(0.16in)
 #caption("DEFERENT AND EPICYCLE", "A schematic of a historical geometrical device used in some planetary models; not a modern orbit diagram.")
 #v(0.2in)
 #bodytext[
@@ -153,7 +153,7 @@ A model is a structured representation: its geometrical success must not be conf
 
 #frame("06")
 #heading("06", "Instruments, Time and Observation", "From measured altitude to calendars and celestial events")
-#align(center)[
+#box(width: 100%, height: 3.45in)[
   #place(center)[#circle(radius: 1.52in, stroke: 1pt + ink)]
   #place(center)[#circle(radius: 1.42in, stroke: 0.45pt + gold)]
   #place(center)[#line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)]
@@ -162,14 +162,14 @@ A model is a structured representation: its geometrical success must not be conf
   #place(center)[#line(start: (-0.95in, 0.58in), end: (0.95in, 0.58in), stroke: 0.8pt + blue)]
   #place(center)[#circle(radius: 0.055in, fill: red, stroke: none)]
 ]
-#v(3.25in)
+#v(0.16in)
 #caption("ASTROLABE — SCHEMATIC", "A conceptual instrument study; not a fabrication drawing or a claim about one specific surviving instrument.")
 #v(0.18in)
 #grid(columns: (1fr, 1fr), gutter: 0.14in,
-  [#bodytext[**Timekeeping**#linebreak()Calendars relate cycles and dates to observed celestial patterns.]],
-  [#bodytext[**Eclipses**#linebreak()Prediction depends on modelling the geometry of Sun, Earth, and Moon.]],
-  [#bodytext[**Parallax**#linebreak()A change in apparent direction caused by a change in viewpoint.]],
-  [#bodytext[**Altitude**#linebreak()Angular height above a chosen horizon.]],
+  [#bodytext[*Timekeeping*#linebreak()Calendars relate cycles and dates to observed celestial patterns.]],
+  [#bodytext[*Eclipses*#linebreak()Prediction depends on modelling the geometry of Sun, Earth, and Moon.]],
+  [#bodytext[*Parallax*#linebreak()A change in apparent direction caused by a change in viewpoint.]],
+  [#bodytext[*Altitude*#linebreak()Angular height above a chosen horizon.]],
 )
 #v(0.18in)
 #bodytext[
@@ -204,7 +204,7 @@ This presentation describes astrological doctrines as part of the history of ide
 
 #frame("08")
 #heading("08", "Colophon", "A changing manuscript")
-#align(center)[
+#box(width: 100%, height: 3.45in)[
   #place(center)[#circle(radius: 1.55in, stroke: 0.85pt + ink)]
   #place(center)[#circle(radius: 1.32in, stroke: 0.45pt + gold)]
   #place(center)[#circle(radius: 0.92in, stroke: 0.65pt + red)]
@@ -212,7 +212,7 @@ This presentation describes astrological doctrines as part of the history of ide
   #place(center)[#line(start: (0pt, -1.72in), end: (0pt, 1.72in), stroke: 0.4pt + blue)]
   #place(center)[#circle(radius: 0.06in, fill: red, stroke: none)]
 ]
-#v(3.25in)
+#v(0.16in)
 #v(0.28in)
 #align(center)[
   #text(size: 20pt, style: "italic")[Cogito, ergo mutor.]
