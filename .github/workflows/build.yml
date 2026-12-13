@@ -49,6 +49,8 @@ jobs:
           grep -q "The Sentient Manuscript" output/extracted.txt
           grep -q "De Tempore" output/extracted.txt
           grep -q "SURGE" output/extracted.txt
+          grep -q "At 20:19 Africa/Khartoum" output/extracted.txt
+          ! grep -q "nnAt" output/extracted.txt
       - name: Validate provenance manifest
         run: |
           python -m json.tool build/run_manifest.json >/dev/null
