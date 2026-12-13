@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.classifier import GLYPH_PROFILES, LABELS, predict
+from engine.classifier import STATE_ORDER, PROFILES, gaussian_hour, solar_mlp
 
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
@@ -138,7 +138,7 @@ def main() -> None:
     )
     parser.add_argument("--mode", choices=("frozen", "live"), default="frozen",
                         help="Use a reproducible timestamp or the current local time.")
-    parser.add_argument("--identity", choices=LABELS,
+    parser.add_argument("--model", choices=("gaussian", "solar_mlp"), default="solar_mlp",\n                        help="Select the six-state conditioning model.")\n    parser.add_argument("--timestamp", help="Optional ISO-8601 timestamp with UTC offset.")\n    parser.add_argument("--identity", choices=STATE_ORDER,
                         help="Override the classifier's winning identity.")
     parser.add_argument("--output", type=Path,
                         default=OUTPUT / "sentient-manuscript.pdf",
@@ -157,70 +157,106 @@ def main() -> None:
     TYPST.mkdir(exist_ok=True)
 
     dt = build_time(args.mode)
-    days_in_month = calendar.monthrange(dt.year, dt.month)[1]
-    day_fraction = dt.day / days_in_month
-    tod = (dt.hour + dt.minute / 60 + dt.second / 3600) / 24
-    h = (0.8 * tod + 0.5 * day_fraction) / 1.3
+    if args.timestamp:
+        parsed = datetime.fromisoformat(args.timestamp)
+        if parsed.tzinfo is None:
+            raise SystemExit("--timestamp must include a UTC offset.")
+        dt = parsed.astimezone(TZ)
+    day_of_year = dt.timetuple().tm_yday
+    day_fraction = dt.day / calendar.monthrange(dt.year, dt.month)[1]
+    decimal_hour = dt.hour + dt.minute / 60 + dt.second / 3600
+    tod = decimal_hour / 24
+    h = (0.8 * tod + 0.5 * (day_of_year / 365.2422)) / 1.3
     temporal_stroke = 0.5 + 1.5 * h
     temporal_slant = -12 + 24 * h
-    timestamp = dt.strftime("%Y-%m-%d %H:%M:%S %Z")
-    model_result = predict(tod, day_fraction)
-    selected_identity = args.identity or model_result["identity"]
+    timestamp = dt.isoformat(timespec="seconds")
+    model_result = (gaussian_hour(decimal_hour) if args.model == "gaussian"
+                    else solar_mlp(day_of_year, decimal_hour))
+    selected_identity = args.identity or model_result["chosen_state"]
     if args.identity:
-        profile = GLYPH_PROFILES[selected_identity]
-        glyph = {"stroke_scale": profile[0], "width_scale": profile[1],
-                 "slant_tangent": profile[2]}
+        glyph = dict(PROFILES[selected_identity])
     else:
-        glyph = model_result["glyph_parameters"]
+        glyph = dict(model_result["blended_parameters"])
+    pen_width_pt = (0.45 + 0.55 * h) * glyph["weight"]
 
-    # The complete classifier probability vector, not just its winning label,
-    # continuously controls the MetaFont pen, width, and slant.
-    pen_width_pt = (0.45 + 0.55 * h) * glyph["stroke_scale"]
-    state = {
-        "timestamp": timestamp,
+    edition_record = {
+        "schema": "sentient-edition-record-v1",
         "timezone": "Africa/Khartoum",
-        "mode": args.mode,
-        "temporal_h": round(h, 12),
-        "temporal_stroke_weight": round(temporal_stroke, 12),
-        "temporal_slant_degrees": round(temporal_slant, 12),
-        "identity": selected_identity,
-        "identity_classifier_prediction": model_result["identity"],
-        "identity_override": args.identity,
-        "identity_probabilities": model_result["probabilities"],
-        "identity_model": model_result["model"],
-        "training_examples": model_result["training_examples"],
-        "training_data": model_result["training_data"],
-        "training_data_sha256": model_result["training_data_sha256"],
-        "glyph_parameters": glyph,
-        "metafont_pen_width_pt": round(pen_width_pt, 12),
+        "timestamp": timestamp,
+        "chosen_state": selected_identity,
+        "model_prediction": model_result["chosen_state"],
+        "probabilities": model_result["probabilities"],
+        "blended_parameters": glyph,
+        "model_id": model_result["model_id"],
+        "seed": model_result.get("metadata", {}).get("seed"),
+    }
+    canonical_record = json.dumps(edition_record, sort_keys=True,
+                                  separators=(",", ":"), ensure_ascii=False)
+    edition_record["record_sha256"] = hashlib.sha256(
+        canonical_record.encode("utf-8")
+    ).hexdigest()
+    (BUILD / "edition_record.json").write_text(
+        json.dumps(edition_record, indent=2, sort_keys=True) + "\n",
+        encoding="utf-8",
+    )
+    state = {
+        "timestamp": timestamp, "timezone": "Africa/Khartoum",
+        "mode": args.mode, "model_id": model_result["model_id"],
+        "model_prediction": model_result["chosen_state"],
+        "identity": selected_identity, "identity_override": args.identity,
+        "probabilities": model_result["probabilities"],
+        "blended_parameters": glyph,
+        "seed": edition_record["seed"],
+        "record_sha256": edition_record["record_sha256"],
+        "solar_metadata": model_result.get("metadata", {}),
+        "temporal_h": h, "temporal_stroke_weight": temporal_stroke,
+        "temporal_slant_degrees": temporal_slant,
+        "metafont_pen_width_pt": pen_width_pt,
     }
     (BUILD / "state.json").write_text(
         json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     (BUILD / "temporal_state.mp").write_text(
-        f"h := {h:.12f};\nslant := {temporal_slant:.12f};\n"
-        f"stroke_weight := {temporal_stroke:.12f};\n",
-        encoding="utf-8",
+        f"h := {h:.12f};\\nslant := {temporal_slant:.12f};\\n"
+        f"stroke_weight := {temporal_stroke:.12f};\\n", encoding="utf-8"
     )
     (BUILD / "temporal_params.mf").write_text(
-        f"pen_w# := {pen_width_pt:.12f}pt#;\n"
-        f"glyph_width := {glyph['width_scale']:.12f};\n"
-        f"glyph_slant := {glyph['slant_tangent']:.12f};\n",
-        encoding="utf-8",
+        f"pen_w# := {pen_width_pt:.12f}pt#;\\n"
+        f"glyph_width := {glyph['spacing']:.12f};\\n"
+        f"glyph_slant := {glyph['slant']:.12f};\\n"
+        f"sun_terminal := {glyph['sun_terminal']:.12f};\\n", encoding="utf-8"
+    )
+    probability_vars = "".join(
+        f"#let p_{name.lower()} = {model_result['probabilities'][name]:.3f}\\n"
+        for name in STATE_ORDER
+    )
+    record_lines = [
+        ("Timezone", edition_record["timezone"]),
+        ("Timestamp", edition_record["timestamp"]),
+        ("Chosen state", selected_identity),
+        ("Model", edition_record["model_id"]),
+        ("Seed", "none" if edition_record["seed"] is None else str(edition_record["seed"])),
+        ("Probability vector", ", ".join(f"{k}={v:.3f}" for k,v in edition_record["probabilities"].items())),
+        ("Blended parameters", ", ".join(f"{k}={v:.3f}" for k,v in glyph.items())),
+        ("Record SHA-256", edition_record["record_sha256"]),
+    ]
+    record_typst = "".join(
+        f"#text(size: 7pt)[{label}: {value}]\\n" for label,value in record_lines
     )
     (TYPST / "state.typ").write_text(
-        f'#let build_timestamp = "{timestamp}"\n'
-        f'#let build_mode = "{args.mode}"\n'
-        f"#let temporal_h = {h:.12f}\n"
-        f"#let stroke_weight = {temporal_stroke:.12f}\n"
-        f"#let slant_degrees = {temporal_slant:.12f}\n"
-        f'#let identity = "{selected_identity}"\n'
-        f"#let p_surge = {model_result['probabilities']['SURGE']:.12f}\n"
-        f"#let p_memini = {model_result['probabilities']['MEMINI']:.12f}\n"
-        f"#let p_redeo = {model_result['probabilities']['REDEO']:.12f}\n"
-        f"#let glyph_width = {glyph['width_scale']:.12f}\n"
-        f"#let glyph_slant = {glyph['slant_tangent']:.12f}\n"
-        f"#let glyph_stroke_scale = {glyph['stroke_scale']:.12f}\n",
+        f'#let build_timestamp = "{timestamp}"\\n'
+        f'#let build_mode = "{args.mode}"\\n'
+        f'#let model_id = "{model_result["model_id"]}"\\n'
+        f'#let identity = "{selected_identity}"\\n'
+        f"#let temporal_h = {h:.3f}\\n"
+        f"#let stroke_weight = {temporal_stroke:.3f}\\n"
+        f"#let slant_degrees = {temporal_slant:.3f}\\n"
+        f"#let glyph_width = {glyph['spacing']:.3f}\\n"
+        f"#let glyph_slant = {glyph['slant']:.3f}\\n"
+        f"#let glyph_stroke_scale = {glyph['weight']:.3f}\\n"
+        f"#let glyph_sun_terminal = {glyph['sun_terminal']:.3f}\\n"
+        f"#let edition_hash = "{edition_record['record_sha256']}"\\n"
+        + probability_vars + f"#let edition_record_block = [{record_typst}]\\n",
         encoding="utf-8",
     )
 
