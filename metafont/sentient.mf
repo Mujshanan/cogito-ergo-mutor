@@ -1,5 +1,5 @@
 % Sentient Manuscript display font — MetaFont source.
-% The Python build writes temporal_params.mf before invoking mftrace.
+% Python writes temporal_params.mf before mftrace invokes MetaFont.
 mode_setup;
 font_identifier := "SENTIENT";
 font_coding_scheme := "ASCII";
@@ -9,50 +9,60 @@ u# := 1pt#;
 define_pixels(u);
 input temporal_params;
 define_pixels(pen_w);
+
+numeric glyph_slant, glyph_width;
+glyph_slant := 0;
+glyph_width := 1;
+transform glyph_transform;
+glyph_transform := identity xscaled glyph_width slanted glyph_slant;
 pickup pencircle scaled pen_w;
 
-beginchar("S", 8u#, 10u#, 0);
-  draw (7u,9u)..(3u,10u)..(0u,8u)..(1u,6u)..(6u,4u)..(8u,2u)..(5u,0u)..(1u,1u);
+def draw_glyph(expr p) =
+  draw p transformed glyph_transform;
+enddef;
+
+beginchar("S", 8u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((7u,9u)..(3u,10u)..(0u,8u)..(1u,6u)..(6u,4u)..(8u,2u)..(5u,0u)..(1u,1u));
 endchar;
 
-beginchar("U", 9u#, 10u#, 0);
-  draw (1u,10u)--(1u,3u)..(2u,0u)..(7u,0u)..(8u,3u)--(8u,10u);
+beginchar("U", 9u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((1u,10u)--(1u,3u)..(2u,0u)..(7u,0u)..(8u,3u)--(8u,10u));
 endchar;
 
-beginchar("R", 9u#, 10u#, 0);
-  draw (1u,0u)--(1u,10u)--(5u,10u)..(8u,9u)..(8u,6u)..(5u,5u)--(1u,5u);
-  draw (5u,5u)--(9u,0u);
+beginchar("R", 9u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((1u,0u)--(1u,10u)--(5u,10u)..(8u,9u)..(8u,6u)..(5u,5u)--(1u,5u));
+  draw_glyph((5u,5u)--(9u,0u));
 endchar;
 
-beginchar("G", 9u#, 10u#, 0);
-  draw (8u,8u)..(5u,10u)..(2u,9u)..(0u,6u)..(1u,2u)..(4u,0u)..(8u,1u)--(8u,5u)--(5u,5u);
+beginchar("G", 9u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((8u,8u)..(5u,10u)..(2u,9u)..(0u,6u)..(1u,2u)..(4u,0u)..(8u,1u)--(8u,5u)--(5u,5u));
 endchar;
 
-beginchar("E", 8u#, 10u#, 0);
-  draw (7u,10u)--(1u,10u)--(1u,0u)--(7u,0u);
-  draw (1u,5u)--(6u,5u);
+beginchar("E", 8u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((7u,10u)--(1u,10u)--(1u,0u)--(7u,0u));
+  draw_glyph((1u,5u)--(6u,5u));
 endchar;
 
-beginchar("M", 11u#, 10u#, 0);
-  draw (1u,0u)--(1u,10u)--(5u,5u)--(10u,10u)--(10u,0u);
+beginchar("M", 11u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((1u,0u)--(1u,10u)--(5u,5u)--(10u,10u)--(10u,0u));
 endchar;
 
-beginchar("I", 5u#, 10u#, 0);
-  draw (2u,0u)--(2u,10u);
-  draw (0u,10u)--(4u,10u);
-  draw (0u,0u)--(4u,0u);
+beginchar("I", 5u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((2u,0u)--(2u,10u));
+  draw_glyph((0u,10u)--(4u,10u));
+  draw_glyph((0u,0u)--(4u,0u));
 endchar;
 
-beginchar("N", 10u#, 10u#, 0);
-  draw (1u,0u)--(1u,10u)--(9u,0u)--(9u,10u);
+beginchar("N", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((1u,0u)--(1u,10u)--(9u,0u)--(9u,10u));
 endchar;
 
-beginchar("D", 10u#, 10u#, 0);
-  draw (1u,0u)--(1u,10u)--(5u,10u)..(9u,8u)..(9u,2u)..(5u,0u)--cycle;
+beginchar("D", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((1u,0u)--(1u,10u)--(5u,10u)..(9u,8u)..(9u,2u)..(5u,0u)--cycle);
 endchar;
 
-beginchar("O", 10u#, 10u#, 0);
-  draw (5u,10u)..(9u,8u)..(10u,5u)..(9u,2u)..(5u,0u)..(1u,2u)..(0u,5u)..(1u,8u)..cycle;
+beginchar("O", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((5u,10u)..(9u,8u)..(10u,5u)..(9u,2u)..(5u,0u)..(1u,2u)..(0u,5u)..(1u,8u)..cycle);
 endchar;
 
 end
