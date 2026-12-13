@@ -3,39 +3,42 @@
 
 *Cogito, ergo mutor* — I think, therefore I change.
 
-An experimental, scholarly-looking manuscript that records its own build time and transforms its generative illustration between editions.
+An experimental, scholarly-looking manuscript that records its own build time and transforms its generative lettering and illustration between editions.
 
 ## Production architecture
 
 The project uses four essential tools:
 
-- **Typst** — manuscript structure, typography, page layout, and final PDF generation.
-- **MetaPost** — generative vector illustrations and temporal compositions.
-- **MetaFont** — generative construction of the manuscript's custom letterforms; it is a required artistic subsystem.
-- **Python** — clock interpretation, a tiny deterministic ML classifier, phrase selection, orchestration, and validation.
+- **Python** — computes the edition state, trains and evaluates a tiny deterministic classifier, derives continuous glyph parameters, orchestrates the build, and records provenance.
+- **MetaFont** — constructs the actual glyph outlines. The classifier probability vector controls pen width, horizontal scale, and slant.
+- **MetaPost** — generates temporal vector illustrations from the same edition state.
+- **Typst** — composes the manuscript and publishes the PDF using the generated MetaFont-derived font.
 
-The intended pipeline is Python state/model -> MetaFont-generated lettering and MetaPost illustrations -> Typst publication. The first MetaFont identity font is now part of the build: `mftrace` and FontForge convert the MetaFont source to TTF, and Typst is given the generated font directory. The exact font conversion and rendering still require a successful CI run and visual inspection.
+The pipeline is: Python model/state -> MetaFont glyph construction + MetaPost illustration -> TTF conversion -> Typst publication. The TTF is intended to preserve MetaFont-generated outlines; conversion fidelity and font embedding remain acceptance tests, not assumed facts.
 
-## What the current prototype does
+## What the prototype does
 
-- Generates a solar illustration in MetaPost.
-- Computes a normalized temporal parameter from the build date and time in `Africa/Khartoum`.
-- Supports a frozen build using `SOURCE_DATE_EPOCH` and a live build using the current clock.
-- Writes one state record and feeds the same parameters to MetaPost and Typst.
-- Embeds the build timestamp, temporal parameter, stroke weight, and slant as selectable text.
-- Trains and evaluates a tiny three-class softmax-regression model from 12 synthetic examples, selecting SURGE, MEMINI, or REDEO and recording all three probabilities.\n- Uses MetaFont to construct the uppercase identity glyphs; the generated TTF is supplied to Typst for the selected identity.
-- Builds and checks the PDF in GitHub Actions.
+- Computes a normalized temporal parameter from the build time in `Africa/Khartoum`.
+- Supports frozen builds using `SOURCE_DATE_EPOCH` and live builds using the current clock.
+- Trains a three-class softmax-regression model from twelve synthetic examples authored for this artwork.
+- Selects SURGE, MEMINI, or REDEO and records the full probability vector.
+- Uses the full probability vector to continuously condition MetaFont pen width, glyph width, and slant; the winning label alone does not determine the glyph geometry.
+- Generates a temporal solar illustration in MetaPost.
+- Composes the selectable manuscript text and generated identity lettering in Typst.
+- Writes a manifest containing source hashes, generated-artifact hashes, model/training-data identity, Git revision, and tool versions.
 
-This is a **static PDF per build**. Python and MetaPost do not execute inside a PDF reader. The document does not continuously change after it is opened. Optional-content layers and other reader interactions remain future work, subject to compatibility tests.
+The classifier is an artistic control system, not a model of consciousness, personality, or human psychology. The synthetic examples are not a scientifically validated dataset.
+
+This is a **static PDF per build**. Python, MetaFont, and MetaPost do not execute inside a PDF reader. The document does not continuously change after it is opened. Optional-content layers and reader interactions remain future work, subject to compatibility tests.
 
 ## Build locally
 
-Install Python 3.10+, Typst CLI, MetaPost, `epstopdf`, and Poppler tools. On Ubuntu, install the system tools and then Typst:
+Install Python 3.10+, Typst CLI, MetaPost, MetaFont/mftrace, FontForge, `epstopdf`, and Poppler tools. On Ubuntu:
 
 ```bash
 sudo apt-get update
 sudo apt-get install -y python3 python3-pip cargo texlive-metapost \
-  texlive-font-utils ghostscript poppler-utils qpdf
+  texlive-font-utils mftrace fontforge potrace ghostscript poppler-utils qpdf
 cargo install typst-cli --locked
 python3 -m pip install -r requirements.txt
 ```
@@ -43,45 +46,50 @@ python3 -m pip install -r requirements.txt
 Frozen edition:
 
 ```bash
-SOURCE_DATE_EPOCH=1797185940 python3 scripts/build.py --mode frozen
+SOURCE_DATE_EPOCH=1797185940 python3 run_pipeline.py --mode frozen
 ```
 
 Live edition:
 
 ```bash
-env -u SOURCE_DATE_EPOCH python3 scripts/build.py --mode live
+env -u SOURCE_DATE_EPOCH python3 run_pipeline.py --mode live
 ```
 
-The PDF is written to `output/sentient-manuscript.pdf`.
+The PDF is written to `output/sentient-manuscript.pdf`. A provenance and hash manifest is written to `build/run_manifest.json`.
 
-## Tests
+## Tests and validation
 
 ```bash
 python3 -m pytest -q
 qpdf --check output/sentient-manuscript.pdf
+pdffonts output/sentient-manuscript.pdf
 pdftotext -layout output/sentient-manuscript.pdf -
 ```
 
+Acceptance requires confirming that the generated Sentient font is embedded, the identity text remains extractable, and the font outlines visibly reflect the MetaFont parameters.
+
 ## Project structure
 
+- `engine/` — classifier and continuous glyph-style mapping.
+- `metafont/` — source glyph construction.
+- `metapost/` — generative vector illustration.
 - `typst/` — manuscript source and generated build state.
-- `metapost/` — generative vector illustrations.
 - `scripts/` — Python build orchestration.
-- `tests/` — temporal parameter and build-contract tests.
+- `tests/` — classifier and build-contract tests.
 - `output/` — generated PDF (not committed).
 - `.github/workflows/` — automated build and PDF checks.
 
-The previous XeLaTeX source is retained temporarily as a migration reference; it is no longer part of the primary build path.
+The previous XeLaTeX source is retained temporarily as a migration reference; it is not part of the primary build path.
 
 ## Roadmap
 
-1. **v0.1** — timestamped manuscript and temporal MetaPost illustration.
-2. **v0.2** — six precomputed visual states.
-3. **v0.3** — optional-content PDF layers and reader compatibility tests.
-4. **v0.4** — MetaFont glyph design and font conversion to a Typst-compatible OpenType font.
-5. **v0.5** — ML-conditioned glyph parameters and classifier-selected manuscript text.
-6. **v1.0** — documented, reproducible digital-art publication.
+1. **Prototype** — timestamped manuscript, classifier, MetaPost scene, and MetaFont-generated identity lettering.
+2. **Typography validation** — verify glyph coverage, metrics, visual fidelity, font embedding, and text extraction.
+3. **Reproducibility** — compare independent frozen builds and normalize any remaining nondeterministic font/PDF metadata.
+4. **Visual development** — expand the glyph repertoire and create more expressive classifier-conditioned styles.
+5. **Reader interaction** — investigate optional-content PDF layers and compatibility across readers.
+6. **Publication** — release a documented, reproducible digital-art experiment.
 
 ## Status
 
-Typst migration and tiny identity-model integration in progress. MetaFont is a required subsystem and its first identity typeface is wired into the build. Font conversion, Typst font discovery, visual fidelity, PDF embedding, and text extraction remain unverified until CI and PDF inspection pass. Reproducibility, typography, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
+The probability-conditioned glyph pipeline and provenance manifest are implemented on the development branch. They are not yet verified by a successful CI build. MetaFont compilation, TTF conversion, Typst font discovery, visual fidelity, PDF embedding, and frozen-build reproducibility remain explicit validation gates.
