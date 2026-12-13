@@ -43,19 +43,43 @@ cargo install typst-cli --locked
 python3 -m pip install -r requirements.txt
 ```
 
-Frozen edition:
+The root-level Python command is the user-facing interface. It creates the PDF and its provenance manifest in one execution.
+
+Default frozen edition:
 
 ```bash
-SOURCE_DATE_EPOCH=1797185940 python3 run_pipeline.py --mode frozen
+python3 run_pipeline.py
 ```
 
 Live edition:
 
 ```bash
-env -u SOURCE_DATE_EPOCH python3 run_pipeline.py --mode live
+python3 run_pipeline.py --mode live
 ```
 
-The PDF is written to `output/sentient-manuscript.pdf`. A provenance and hash manifest is written to `build/run_manifest.json`.
+Choose a specific manuscript identity (this overrides the classifier's winning label and uses that identity's authored glyph profile):
+
+```bash
+python3 run_pipeline.py --identity SURGE
+python3 run_pipeline.py --identity MEMINI
+python3 run_pipeline.py --identity REDEO
+```
+
+Choose a custom PDF destination:
+
+```bash
+python3 run_pipeline.py --output editions/edition-001.pdf
+```
+
+Combine options:
+
+```bash
+python3 run_pipeline.py --mode frozen --identity MEMINI --output editions/memini.pdf
+```
+
+Use `python3 run_pipeline.py --help` to inspect the command-line options.
+
+The default PDF is written to `output/sentient-manuscript.pdf`. The provenance and hash manifest is written to `build/run_manifest.json`.
 
 ## Tests and validation
 
