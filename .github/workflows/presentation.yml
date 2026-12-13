@@ -16,7 +16,7 @@ permissions:
   contents: read
 
 jobs:
-  frontispiece:
+  presentation:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -30,12 +30,15 @@ jobs:
           typst --version
       - name: Install PDF preview utility
         run: sudo apt-get update && sudo apt-get install -y poppler-utils
-      - name: Compile frontispiece
+      - name: Compile portrait presentation
         run: |
           mkdir -p output preview
           typst compile presentation/frontispiece.typ output/celestial-order-frontispiece.pdf
+          typst compile presentation/panels.typ output/celestial-order-panels.pdf
           pdftoppm -f 1 -l 1 -png -r 120 -singlefile output/celestial-order-frontispiece.pdf preview/frontispiece
+          pdftoppm -f 1 -l 7 -png -r 100 output/celestial-order-panels.pdf preview/panel
           pdfinfo output/celestial-order-frontispiece.pdf
+          pdfinfo output/celestial-order-panels.pdf
       - name: Upload presentation preview
         uses: actions/upload-artifact@v4
         with:
