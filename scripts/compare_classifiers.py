@@ -61,19 +61,15 @@ def main():
         import matplotlib.pyplot as plt
     except ImportError as exc:
         raise SystemExit("Install matplotlib to render the annual comparison figure") from exc
-    index={s:i for i,s in enumerate(STATE_ORDER)}
     x=[date.fromisoformat(r["date"]) for r in rows]
-    y_rule=[index[r["rule_state"]] for r in rows]
-    y_solar=[index[r["solar_state"]] for r in rows]
+    y_js=[r["js_divergence"] for r in rows]
     fig,ax=plt.subplots(figsize=(13,4.8))
-    ax.step(x,y_rule,where="mid",label="Gaussian hour rule",linewidth=1.5)
-    ax.step(x,y_solar,where="mid",label="Solar MLP (4–16–6)",linewidth=1.5)
-    for i,r in enumerate(rows):
-        if not r["agreement"]: ax.axvspan(x[i],x[i]+timedelta(days=1),alpha=.10)
-    ax.set_yticks(range(6),STATE_ORDER); ax.set_xlim(x[0],x[-1])
-    ax.set_xlabel("Date in "+str(args.year)); ax.set_ylabel("Selected manuscript state")
-    ax.set_title("Rule-versus-model divergence at 18:30 Africa/Khartoum")
-    ax.grid(axis="y",alpha=.25); ax.legend(loc="upper right")
+    ax.plot(x,y_js,linewidth=1.6,label="Jensen–Shannon divergence")
+    ax.set_xlim(x[0],x[-1])
+    ax.set_xlabel("Date in "+str(args.year))
+    ax.set_ylabel("Jensen–Shannon divergence (bits)")
+    ax.set_title("Gaussian-rule versus solar-MLP probability divergence at 18:30 Africa/Khartoum")
+    ax.grid(alpha=.25); ax.legend(loc="upper right")
     fig.tight_layout(); fig.savefig(args.output_dir/"rule_vs_solar_annual.png",dpi=180)
     plt.close(fig)
     print(json.dumps(metrics,indent=2,sort_keys=True))
