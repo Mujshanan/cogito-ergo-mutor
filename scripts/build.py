@@ -42,7 +42,7 @@ def main() -> None:
     parser.add_argument("--mode", choices=("frozen", "live"), default="frozen")
     args = parser.parse_args()
 
-    for executable in ("mpost", "epstopdf", "pdftocairo", "typst"):
+    for executable in ("mpost", "epstopdf", "pdftocairo", "typst", "mftrace"):
         if shutil.which(executable) is None:
             raise SystemExit(f"Required executable not found on PATH: {executable}")
 
@@ -77,6 +77,9 @@ def main() -> None:
         f"h := {h:.12f};\nslant := {slant:.12f};\nstroke_weight := {stroke_weight:.12f};\n",
         encoding="utf-8",
     )
+    (BUILD / "temporal_params.mf").write_text(
+        f"pen_w# := {0.45 + 0.55 * h:.12f}pt#;\\n", encoding="utf-8"
+    )
     (TYPST / "state.typ").write_text(
         f'#let build_timestamp = "{timestamp}"\n'
         f'#let build_mode = "{args.mode}"\n'
@@ -92,12 +95,20 @@ def main() -> None:
 
     env = os.environ.copy()
     env["SOURCE_DATE_EPOCH"] = str(int(dt.astimezone(timezone.utc).timestamp()))
+    env["MFINPUTS"] = f"{ROOT / 'metafont'}:{BUILD}:" + env.get("MFINPUTS", "")
+    run(["mftrace", "--formats=ttf", "--simplify", "--define=FamilyName=Sentient", "sentient"], cwd=BUILD, env=env)
+    generated_font = BUILD / "sentient.ttf"
+    if not generated_font.exists() or generated_font.stat().st_size == 0:
+        raise SystemExit("MetaFont conversion did not produce build/sentient.ttf.")
+    font_dir = ROOT / "fonts" / "generated"
+    font_dir.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(generated_font, font_dir / "sentient.ttf")
     run(["mpost", "-interaction=nonstopmode", str(ROOT / "metapost" / "temporal_scene.mp")], cwd=BUILD, env=env)
     run(["epstopdf", "temporal_scene-1.eps", "--outfile=temporal_scene-1.pdf"], cwd=BUILD, env=env)
     run(["pdftocairo", "-svg", "temporal_scene-1.pdf", "temporal_scene-1.svg"], cwd=BUILD, env=env)
 
     target = OUTPUT / "sentient-manuscript.pdf"
-    run(["typst", "compile", "--root", str(ROOT), str(TYPST / "main.typ"), str(target)], cwd=ROOT, env=env)
+    run(["typst", "compile", "--root", str(ROOT), "--font-path", str(ROOT / "fonts" / "generated"), str(TYPST / "main.typ"), str(target)], cwd=ROOT, env=env)
     if not target.exists() or target.stat().st_size == 0:
         raise SystemExit("Typst did not produce a non-empty PDF.")
     print(f"Built {target} ({timestamp}; h={h:.6f}; mode={args.mode})")
