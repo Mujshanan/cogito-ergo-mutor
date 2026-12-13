@@ -22,8 +22,10 @@ The pipeline is: Python model/state -> MetaFont glyph construction + MetaPost il
 
 - Computes a normalized temporal parameter from the build time in `Africa/Khartoum`.
 - Supports frozen builds using `SOURCE_DATE_EPOCH` and live builds using the current clock.
-- Trains a three-class softmax-regression model from twelve synthetic examples authored for this artwork.
-- Selects SURGE, MEMINI, or REDEO and records the full probability vector.
+- Retains the original three-class softmax-regression model from twelve authored synthetic examples as a historical baseline.
+- Adds six-state Gaussian-hour and solar-conditioned MLP classifiers (4–16–6, seed 42), with versioned JSON weights and four blended glyph parameters.
+- Runs an annual rule-versus-model comparison at 18:30 Africa/Khartoum, reporting agreement, disagreement, and Jensen–Shannon divergence; the result is model divergence, not accuracy.
+- The legacy production build selects SURGE, MEMINI, or REDEO. The six-state classifier experiment covers AURORA, SURGE, MEMINI, REDEO, VESPER, and NOX.
 - Uses the full probability vector to continuously condition MetaFont pen width, glyph width, and slant; the winning label alone does not determine the glyph geometry.
 - Generates a temporal solar illustration in MetaPost.
 - Composes the selectable manuscript text and generated identity lettering in Typst.
@@ -96,12 +98,12 @@ Acceptance requires confirming that the generated Sentient font is embedded, the
 
 ## Project structure
 
-- `engine/` — classifier and continuous glyph-style mapping.
+- `engine/` — six-state profiles, deterministic and solar MLP inference, saved model weights, and the archived synthetic classifier.
 - `metafont/` — source glyph construction.
 - `metapost/` — generative vector illustration.
 - `typst/` — manuscript source, cited related-work section, bibliography rendering, and generated build state.
 - `references.bib` — bibliography covering programmable type design, learned font representations, variable fonts, semantic typography, and reproducible research artifacts.
-- `scripts/` — Python build orchestration.
+- `scripts/` — Python build orchestration and annual classifier-comparison experiment.
 - `tests/` — production and isolated prototype contract tests.
 - `prototype/` — optional Python-native Matplotlib PDF experiment; separate from the four-engine production build.
 - `output/` — generated PDF (not committed).
