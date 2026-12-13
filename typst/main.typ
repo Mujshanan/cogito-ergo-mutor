@@ -1,5 +1,7 @@
 // The Sentient Manuscript — Typst edition.
-#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, p_surge, p_memini, p_redeo, glyph_width, glyph_slant, glyph_stroke_scale
+#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, p_surge, p_memini, p_redeo, glyph_width, glyph_slant
+
+#let glyph_stroke_scale = p_surge * 1.12 + p_memini * 0.92 + p_redeo * 1.00
 
 #set page(paper: "a4", margin: (x: 25mm, y: 23mm))
 #set text(font: "Libertinus Serif", size: 11pt, fill: rgb("#24201d"))
