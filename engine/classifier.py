@@ -84,3 +84,34 @@ def legacy_synthetic_softmax(tod,day_fraction):
 
 def fmt(value):
     return f"{value:.3f}"
+
+
+# Compatibility adapter for the original three-state production build.
+# New six-state editions use gaussian_hour() or solar_mlp() directly.
+LABELS = LEGACY_LABELS
+GLYPH_PROFILES = {"SURGE": (1.12, 1.06, 0.00),
+                  "MEMINI": (0.92, 1.00, 0.00),
+                  "REDEO": (1.00, 0.94, 0.12)}
+def train(steps=700, rate=0.35):
+    """Historical deterministic softmax training weights."""
+    w=[[0.0]*3 for _ in LABELS]
+    for _ in range(steps):
+        g=[[0.0]*3 for _ in LABELS]
+        for t,d,y in LEGACY_TRAINING:
+            x=(1.0,t,d); p=softmax([sum(a*b for a,b in zip(row,x)) for row in w])
+            for k in range(3):
+                e=p[k]-(1.0 if k==y else 0.0)
+                for j,v in enumerate(x): g[k][j]+=e*v/len(LEGACY_TRAINING)
+        for k in range(3):
+            for j in range(3): w[k][j]-=rate*g[k][j]
+    return w
+def predict(tod,day_fraction):
+    old=legacy_synthetic_softmax(tod,day_fraction)
+    p=old["probabilities"]
+    return {"identity":old["chosen_state"],"probabilities":p,
+      "glyph_parameters":{
+        "stroke_scale":sum(p[s]*GLYPH_PROFILES[s][0] for s in LABELS),
+        "width_scale":sum(p[s]*GLYPH_PROFILES[s][1] for s in LABELS),
+        "slant_tangent":sum(p[s]*GLYPH_PROFILES[s][2] for s in LABELS)},
+      "model":old["model_id"],"training_examples":12,
+      "training_data":old["training_data"],"training_data_sha256":old["training_data_sha256"]}
