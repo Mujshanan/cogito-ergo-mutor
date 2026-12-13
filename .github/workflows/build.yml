@@ -2,7 +2,7 @@ name: Build the Sentient Manuscript
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
   pull_request:
   workflow_dispatch:
 
