@@ -1,5 +1,5 @@
 // The Sentient Manuscript — Typst edition.
-#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, p_surge, p_memini, p_redeo, glyph_width, glyph_slant, glyph_stroke_scale
+#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, model_id, edition_hash, p_aurora, p_surge, p_memini, p_redeo, p_vesper, p_nox, glyph_width, glyph_slant, glyph_stroke_scale, glyph_sun_terminal, edition_record_block
 
 #set page(paper: "a4", margin: (x: 25mm, y: 23mm))
 #set text(font: "Libertinus Serif", size: 11pt, fill: rgb("#24201d"))
@@ -59,9 +59,12 @@ The historical three-class classifier selects the identity in this legacy editio
   #text(font: "Sentient", size: 22pt, weight: "regular", fill: rgb("#873b32"))[#identity]
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 4pt,
+    [AURORA], [#p_aurora],
     [SURGE], [#p_surge],
     [MEMINI], [#p_memini],
     [REDEO], [#p_redeo],
+    [VESPER], [#p_vesper],
+    [NOX], [#p_nox],
   )
 ]
 
@@ -77,12 +80,13 @@ The annual comparison samples both procedures at 18:30 Africa/Khartoum for every
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 4pt,
     [Glyph stroke multiplier], [#glyph_stroke_scale],
-    [Glyph width scale], [#glyph_width],
+    [Glyph spacing multiplier], [#glyph_width],
     [Glyph slant tangent], [#glyph_slant],
+    [Solar terminal parameter], [#glyph_sun_terminal],
   )
 ]
 
-The chosen phrase is: #text(style: "italic")[#if identity == "SURGE" [I rise with the day.] else if identity == "MEMINI" [I remember the previous page.] else [I return under another name.]]
+The chosen phrase is: #text(style: "italic")[#if identity == "AURORA" [I awaken at the edge of light.] else if identity == "SURGE" [I rise with the day.] else if identity == "MEMINI" [I remember the previous page.] else if identity == "REDEO" [I return under another name.] else if identity == "VESPER" [I remain where the light withdraws.] else [I persist without the sun.]]
 
 = De Mutatione
 
@@ -90,7 +94,13 @@ The manuscript changes between editions, not within a static PDF viewer. A futur
 
 = De Memoria
 
-The manuscript retains an edition record: the timestamp, temporal coordinate, classifier probabilities, glyph parameters, and source hashes that governed its present appearance. The archive is not yet a memory in the human sense. It is, at present, a disciplined collection of previous states.
+The manuscript retains an edition record containing the timezone, timestamp, selected state, probability vector, blended glyph parameters, model identifier, seed, and canonical record digest. The archive is not yet a memory in the human sense. It is, at present, a disciplined collection of previous states.
+
+#box(width: 100%, inset: 7pt, stroke: 0.5pt + rgb("#b9aaa0"))[
+  #text(size: 8pt, weight: "semibold")[EDITION RECORD — #model_id]
+  #edition_record_block
+  #text(size: 7pt)[SHA-256: #edition_hash]
+]
 
 = Observationes
 
