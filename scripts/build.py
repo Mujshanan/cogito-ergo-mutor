@@ -39,7 +39,6 @@ def main() -> None:
     BUILD.mkdir(exist_ok=True)
     OUTPUT.mkdir(exist_ok=True)
     dt = build_time(args.mode)
-    day_of_month = dt.day / (dt.replace(day=28).replace(day=1).replace(month=dt.month % 12 + 1, year=dt.year + (dt.month == 12)) - dt.replace(day=1)).days if False else dt.day / 31
     # Normalize the day by the actual number of days in this month.
     import calendar
     day_of_month = dt.day / calendar.monthrange(dt.year, dt.month)[1]
