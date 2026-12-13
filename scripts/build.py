@@ -17,7 +17,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.classifier import STATE_ORDER, PROFILES, gaussian_hour, solar_mlp
+from engine.classifier import (STATE_ORDER, PROFILES, gaussian_hour, solar_mlp,
+                              legacy_synthetic_softmax)
 
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
@@ -177,15 +178,20 @@ def main() -> None:
     decimal_hour = dt.hour + dt.minute / 60 + dt.second / 3600
     tod = decimal_hour / 24
     h = (0.8 * tod + 0.5 * (day_of_year / 365.2422)) / 1.3
-    temporal_stroke = 0.5 + 1.5 * h
-    temporal_slant = -12 + 24 * h
     timestamp = dt.isoformat(timespec="seconds")
-    model_result = (gaussian_hour(decimal_hour) if args.model == "gaussian"
-                    else solar_mlp(day_of_year, decimal_hour))
+    historical_result = legacy_synthetic_softmax(tod, day_fraction)
+    gaussian_result = gaussian_hour(decimal_hour)
+    solar_result = solar_mlp(day_of_year, decimal_hour)
+    model_result = gaussian_result if args.model == "gaussian" else solar_result
     selected_identity = args.identity or model_result["chosen_state"]
     blended = dict(model_result["blended_parameters"])
     glyph = dict(PROFILES[selected_identity]) if args.identity else dict(blended)
-    pen_width_pt = (0.45 + 0.55 * h) * glyph["weight"]
+    # One six-state signal drives the glyphs and the astronomical illustration.
+    state_coordinate = sum(i * model_result["probabilities"][name]
+                           for i, name in enumerate(STATE_ORDER)) / (len(STATE_ORDER) - 1)
+    temporal_stroke = glyph["weight"]
+    temporal_slant = math.degrees(math.atan(glyph["slant"]))
+    pen_width_pt = 0.45 * glyph["weight"]
 
     edition_record = {
         "schema": "sentient-edition-record-v1",
@@ -219,15 +225,16 @@ def main() -> None:
         "seed": edition_record["seed"],
         "record_sha256": edition_record["record_sha256"],
         "solar_metadata": model_result.get("metadata", {}),
-        "temporal_h": h, "temporal_stroke_weight": temporal_stroke,
-        "temporal_slant_degrees": temporal_slant,
+        "state_coordinate": state_coordinate,
+        "illustration_stroke_weight": temporal_stroke,
+        "illustration_slant_degrees": temporal_slant,
         "metafont_pen_width_pt": pen_width_pt,
     }
     (BUILD / "state.json").write_text(
         json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     (BUILD / "temporal_state.mp").write_text(
-        f"h := {h:.12f};\nslant := {temporal_slant:.12f};\n"
+        f"state_coordinate := {state_coordinate:.12f};\nslant := {temporal_slant:.12f};\n"
         f"stroke_weight := {temporal_stroke:.12f};\n", encoding="utf-8"
     )
     (BUILD / "temporal_params.mf").write_text(
@@ -259,13 +266,19 @@ def main() -> None:
         f'#let build_mode = "{args.mode}"\n'
         f'#let model_id = "{model_result["model_id"]}"\n'
         f'#let identity = "{selected_identity}"\n'
-        f"#let temporal_h = {h:.3f}\n"
-        f"#let stroke_weight = {temporal_stroke:.3f}\n"
-        f"#let slant_degrees = {temporal_slant:.3f}\n"
+        f"#let state_coordinate = {state_coordinate:.3f}\n"
+        f"#let illustration_stroke = {temporal_stroke:.3f}\n"
+        f"#let illustration_slant = {temporal_slant:.3f}\n"
         f"#let glyph_width = {glyph['spacing']:.3f}\n"
         f"#let glyph_slant = {glyph['slant']:.3f}\n"
         f"#let glyph_stroke_scale = {glyph['weight']:.3f}\n"
         f"#let glyph_sun_terminal = {glyph['sun_terminal']:.3f}\n"
+        f'#let historical_state = "{historical_result["chosen_state"]}"\n'
+        f"#let historical_probability = {max(historical_result['probabilities'].values()):.3f}\n"
+        f'#let gaussian_state = "{gaussian_result["chosen_state"]}"\n'
+        f"#let gaussian_probability = {max(gaussian_result['probabilities'].values()):.3f}\n"
+        f'#let solar_state = "{solar_result["chosen_state"]}"\n'
+        f"#let solar_probability = {max(solar_result['probabilities'].values()):.3f}\n"
         f'#let edition_hash = "{edition_record["record_sha256"]}"\n'
         + probability_vars + f"#let edition_record_block = [{record_typst}]\n",
         encoding="utf-8",
