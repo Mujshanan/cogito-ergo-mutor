@@ -14,7 +14,7 @@ The project uses four essential tools:
 - **MetaFont** — generative construction of the manuscript's custom letterforms; it is a required artistic subsystem.
 - **Python** — clock interpretation, a tiny deterministic ML classifier, phrase selection, orchestration, and validation.
 
-The intended pipeline is Python state/model -> MetaFont-generated lettering and MetaPost illustrations -> Typst publication. The MetaFont-to-OpenType conversion and Typst integration are the next engineering gate; they are not yet claimed as complete.
+The intended pipeline is Python state/model -> MetaFont-generated lettering and MetaPost illustrations -> Typst publication. The first MetaFont identity font is now part of the build: `mftrace` and FontForge convert the MetaFont source to TTF, and Typst is given the generated font directory. The exact font conversion and rendering still require a successful CI run and visual inspection.
 
 ## What the current prototype does
 
@@ -23,7 +23,7 @@ The intended pipeline is Python state/model -> MetaFont-generated lettering and 
 - Supports a frozen build using `SOURCE_DATE_EPOCH` and a live build using the current clock.
 - Writes one state record and feeds the same parameters to MetaPost and Typst.
 - Embeds the build timestamp, temporal parameter, stroke weight, and slant as selectable text.
-- Trains and evaluates a tiny three-class softmax-regression model from 12 synthetic examples, selecting SURGE, MEMINI, or REDEO and recording all three probabilities.
+- Trains and evaluates a tiny three-class softmax-regression model from 12 synthetic examples, selecting SURGE, MEMINI, or REDEO and recording all three probabilities.\n- Uses MetaFont to construct the uppercase identity glyphs; the generated TTF is supplied to Typst for the selected identity.
 - Builds and checks the PDF in GitHub Actions.
 
 This is a **static PDF per build**. Python and MetaPost do not execute inside a PDF reader. The document does not continuously change after it is opened. Optional-content layers and other reader interactions remain future work, subject to compatibility tests.
@@ -84,4 +84,4 @@ The previous XeLaTeX source is retained temporarily as a migration reference; it
 
 ## Status
 
-Typst migration and tiny identity-model integration in progress. MetaFont is a required subsystem, but its generated font is not yet wired into the publication build. The CI build is the integration check. Reproducibility, typography, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
+Typst migration and tiny identity-model integration in progress. MetaFont is a required subsystem and its first identity typeface is wired into the build. Font conversion, Typst font discovery, visual fidelity, PDF embedding, and text extraction remain unverified until CI and PDF inspection pass. Reproducibility, typography, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
