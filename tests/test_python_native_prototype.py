@@ -6,7 +6,7 @@ import pytest
 pytest.importorskip("matplotlib")
 
 from prototype.python_native_edition import (
-    GLYPH, STATES, canonical_sha256, edition, parse_args,
+    GLYPH, STATES, build_pdf, canonical_sha256, edition, parse_args,
 )
 
 def test_all_six_states_have_glyph_coverage():
@@ -32,3 +32,13 @@ def test_identity_centers_select_their_named_states():
 
 def test_canonical_hash_is_key_order_independent():
     assert canonical_sha256({"a": 1, "b": 2}) == canonical_sha256({"b": 2, "a": 1})
+
+def test_build_pdf_writes_pdf_and_hash_bound_record(tmp_path):
+    output = tmp_path / "sample.pdf"
+    record = build_pdf(13.0, "Africa/Khartoum", output)
+    assert output.is_file() and output.stat().st_size > 0
+    assert record["chosen"] == "MEMINI"
+    assert record["pdf"]["sha256"]
+    assert record["record_sha256"] == canonical_sha256({
+        key: value for key, value in record.items() if key != "record_sha256"
+    })
