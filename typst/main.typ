@@ -76,6 +76,30 @@ The extended experimental state set is AURORA, SURGE, MEMINI, REDEO, VESPER, and
 
 The annual comparison samples both procedures at 18:30 Africa/Khartoum for every date in the selected year. Agreement, disagreement, and mean Jensen–Shannon divergence describe differences between the procedures; they do not establish predictive accuracy because neither model is compared against an independent ground-truth identity. A separate night check records the disagreement between the historical synthetic classifier and the solar-conditioned model rather than forcing their outputs to coincide. At the fixed 20:19 test timestamp, the historical synthetic classifier, solar-conditioned MLP, and Gaussian rule are evaluated separately.
 
+The six state prototypes are hand-authored design controls, not inferred psychological traits.
+
+#align(center)[
+  #table(
+    columns: (1.2fr, 0.7fr, 0.7fr, 1fr, 0.7fr),
+    inset: 3pt, stroke: 0.35pt + rgb("#c9bdb4"),
+    [State], [Weight], [Slant], [Sun terminal], [Spacing],
+    [AURORA], [0.950], [0.020], [0.900], [1.040],
+    [SURGE], [1.120], [0.000], [0.750], [0.940],
+    [MEMINI], [0.920], [0.000], [0.500], [1.000],
+    [REDEO], [1.000], [0.120], [0.400], [0.940],
+    [VESPER], [0.980], [0.080], [0.250], [1.060],
+    [NOX], [1.080], [0.040], [0.100], [1.100],
+  )
+]
+
+For the 2026 annual comparison at 18:30, the two procedures select VESPER on all 365 sampled dates (agreement 1.000; disagreement 0.000). Their probability distributions nevertheless differ: the mean Jensen–Shannon divergence is 0.141 bits, ranging from 0.106 to 0.169 bits. This is a quantitative measure of conditioning-signal divergence, not predictive accuracy.
+
+#figure(
+  image("../build/rule_vs_solar_annual.png", width: 100%),
+  caption: [Daily Jensen–Shannon divergence between the Gaussian-hour rule and solar MLP at 18:30 Africa/Khartoum.]
+)
+
+
 #align(center)[
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 4pt,
