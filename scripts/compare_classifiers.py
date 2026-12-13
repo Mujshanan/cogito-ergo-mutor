@@ -55,7 +55,8 @@ def main():
     doy=night_date.timetuple().tm_yday
     rule=gaussian_hour(hour); solar=solar_mlp(doy,hour)
     tod=hour/24; legacy=legacy_synthetic_softmax(tod,night_date.day/31)
-    legacy_report={**legacy,"probabilities":{k:round(v,3) for k,v in legacy["probabilities"].items()}}\n    metrics["night_check"]={"timestamp":f"{night_date.isoformat()}T{args.night_time}:00+02:00",
+    legacy_report={**legacy,"probabilities":{k:round(v,3) for k,v in legacy["probabilities"].items()}}
+    metrics["night_check"]={"timestamp":f"{night_date.isoformat()}T{args.night_time}:00+02:00",
       "timezone":"Africa/Khartoum","gaussian_rule":report_result(rule),"solar_mlp":report_result(solar),
       "historical_synthetic_softmax":legacy_report,
       "disagreement":{"rule_vs_solar":rule["chosen_state"]!=solar["chosen_state"],
