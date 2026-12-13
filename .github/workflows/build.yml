@@ -46,7 +46,7 @@ jobs:
       - name: Validate provenance manifest
         run: |
           python -m json.tool build/run_manifest.json >/dev/null
-          grep -q '"training_data_sha256"' build/run_manifest.json
+          grep -q '"record_sha256"' build/run_manifest.json
           grep -q '"source_sha256"' build/run_manifest.json
       - name: Run tests
         run: python -m pytest -q
