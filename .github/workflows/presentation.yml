@@ -46,4 +46,5 @@ jobs:
           path: |
             output/celestial-order-frontispiece.pdf
             preview/frontispiece.png
+            preview/panel-*.png
           if-no-files-found: error
