@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import calendar
+import hashlib
 import json
 import os
 import shutil
@@ -38,6 +39,41 @@ def build_time(mode: str) -> datetime:
 def run(command: list[str], *, cwd: Path = ROOT, env: dict[str, str] | None = None) -> None:
     print("+", " ".join(command), flush=True)
     subprocess.run(command, cwd=cwd, env=env, check=True)
+
+
+def write_manifest(dt: datetime, args_mode: str, state: dict, target: Path) -> None:
+    """Record the build inputs and output hashes; omit the manifest from its own hash list."""
+    candidates = [
+        BUILD / "state.json",
+        BUILD / "temporal_state.mp",
+        BUILD / "temporal_params.mf",
+        BUILD / "temporal_scene-1.eps",
+        BUILD / "temporal_scene-1.pdf",
+        BUILD / "temporal_scene-1.svg",
+        BUILD / "sentient.ttf",
+        TYPST / "state.typ",
+        target,
+    ]
+    artifacts = []
+    for path in candidates:
+        if path.is_file():
+            artifacts.append({
+                "path": path.relative_to(ROOT).as_posix(),
+                "size_bytes": path.stat().st_size,
+                "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            })
+    manifest = {
+        "schema": "cogito-ergo-mutor-run-manifest-v1",
+        "generated_at_utc": dt.astimezone(timezone.utc).isoformat(),
+        "source_date_epoch": os.environ.get("SOURCE_DATE_EPOCH"),
+        "mode": args_mode,
+        "timezone": "Africa/Khartoum",
+        "state": state,
+        "artifacts": artifacts,
+    }
+    (BUILD / "run_manifest.json").write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\\n", encoding="utf-8"
+    )
 
 
 def main() -> None:
@@ -114,7 +150,7 @@ def main() -> None:
     run(["typst", "compile", "--root", str(ROOT), "--font-path", str(ROOT / "fonts" / "generated"), str(TYPST / "main.typ"), str(target)], cwd=ROOT, env=env)
     if not target.exists() or target.stat().st_size == 0:
         raise SystemExit("Typst did not produce a non-empty PDF.")
-    print(f"Built {target} ({timestamp}; h={h:.6f}; mode={args.mode})")
+    write_manifest(dt, args.mode, state, target)\n    print(f"Built {target} ({timestamp}; h={h:.6f}; mode={args.mode})")
 
 
 if __name__ == "__main__":
