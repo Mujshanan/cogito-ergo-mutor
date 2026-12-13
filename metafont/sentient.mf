@@ -7,12 +7,11 @@ font_size 10pt#;
 
 u# := 1pt#;
 define_pixels(u);
-input temporal_params;
-define_pixels(pen_w);
-
 numeric glyph_slant, glyph_width;
 glyph_slant := 0;
 glyph_width := 1;
+input temporal_params;
+define_pixels(pen_w);
 transform glyph_transform;
 glyph_transform := identity xscaled glyph_width slanted glyph_slant;
 pickup pencircle scaled pen_w;
