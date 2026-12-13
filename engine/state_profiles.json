@@ -1,0 +1,17 @@
+{
+  "schema": "sentient-glyph-state-profiles-v1",
+  "parameter_definitions": {
+    "weight": "stroke-width multiplier",
+    "slant": "forward slant tangent",
+    "sun_terminal": "normalized solar-disc treatment at glyph terminals",
+    "spacing": "glyph advance-width multiplier"
+  },
+  "states": {
+    "AURORA": {"weight": 0.95, "slant": 0.02, "sun_terminal": 0.90, "spacing": 1.04},
+    "SURGE": {"weight": 1.12, "slant": 0.00, "sun_terminal": 0.75, "spacing": 0.94},
+    "MEMINI": {"weight": 0.92, "slant": 0.00, "sun_terminal": 0.50, "spacing": 1.00},
+    "REDEO": {"weight": 1.00, "slant": 0.12, "sun_terminal": 0.40, "spacing": 0.94},
+    "VESPER": {"weight": 0.98, "slant": 0.08, "sun_terminal": 0.25, "spacing": 1.06},
+    "NOX": {"weight": 1.08, "slant": 0.04, "sun_terminal": 0.10, "spacing": 1.10}
+  }
+}
