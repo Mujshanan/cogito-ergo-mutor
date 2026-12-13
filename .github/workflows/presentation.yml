@@ -39,12 +39,14 @@ jobs:
           pdftoppm -f 1 -l 7 -png -r 100 output/celestial-order-panels.pdf preview/panel
           pdfinfo output/celestial-order-frontispiece.pdf
           pdfinfo output/celestial-order-panels.pdf
+          test "$(pdfinfo output/celestial-order-panels.pdf | awk '/^Pages:/ {print $2}')" = "7"
       - name: Upload presentation preview
         uses: actions/upload-artifact@v4
         with:
           name: celestial-order-portrait-presentation
           path: |
             output/celestial-order-frontispiece.pdf
+            output/celestial-order-panels.pdf
             preview/frontispiece.png
             preview/panel-*.png
           if-no-files-found: error
