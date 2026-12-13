@@ -53,13 +53,14 @@
 #align(center)[
   #text(size: 14pt, style: "italic")[“What can be known by observation, and what is constructed by model?”]
   #v(0.28in)
-  #circle(radius: 1.55in, stroke: 1pt + ink)
-  #circle(radius: 1.38in, stroke: 0.45pt + gold)
-  #line(start: (-1.75in, 0pt), end: (1.75in, 0pt), stroke: 0.5pt + blue)
-  #line(start: (0pt, -1.75in), end: (0pt, 1.75in), stroke: 0.5pt + blue)
-  #line(start: (-1.1in, -1.1in), end: (1.1in, 1.1in), stroke: 0.35pt + red)
-  #circle(radius: 0.07in, fill: red, stroke: none)
+  #place(center)[#circle(radius: 1.55in, stroke: 1pt + ink)]
+  #place(center)[#circle(radius: 1.38in, stroke: 0.45pt + gold)]
+  #place(center)[#line(start: (-1.75in, 0pt), end: (1.75in, 0pt), stroke: 0.5pt + blue)]
+  #place(center)[#line(start: (0pt, -1.75in), end: (0pt, 1.75in), stroke: 0.5pt + blue)]
+  #place(center)[#line(start: (-1.1in, -1.1in), end: (1.1in, 1.1in), stroke: 0.35pt + red)]
+  #place(center)[#circle(radius: 0.07in, fill: red, stroke: none)]
 ]
+#v(3.25in)
 #v(0.28in)
 #bodytext[
 The study of the heavens joined several kinds of work: observing recurring appearances, measuring angles and intervals, constructing geometrical descriptions, and interpreting what celestial configurations were thought to signify.
@@ -74,14 +75,15 @@ This presentation follows those activities as a history of learning. It does not
 #frame("03")
 #heading("03", "The Language of Measurement", "Geometry, number, ratio, and angular measure")
 #align(center)[
-  #circle(radius: 1.48in, stroke: 1pt + ink)
-  #circle(radius: 1.08in, stroke: 0.45pt + gold)
-  #line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)
-  #line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)
-  #line(start: (0pt, 0pt), end: (1.28in, -0.74in), stroke: 1.1pt + red)
-  #line(start: (0pt, 0pt), end: (1.28in, 0pt), stroke: 0.65pt + gold)
-  #circle(radius: 0.045in, fill: red, stroke: none)
+  #place(center)[#circle(radius: 1.48in, stroke: 1pt + ink)]
+  #place(center)[#circle(radius: 1.08in, stroke: 0.45pt + gold)]
+  #place(center)[#line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)]
+  #place(center)[#line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)]
+  #place(center)[#line(start: (0pt, 0pt), end: (1.28in, -0.74in), stroke: 1.1pt + red)]
+  #place(center)[#line(start: (0pt, 0pt), end: (1.28in, 0pt), stroke: 0.65pt + gold)]
+  #place(center)[#circle(radius: 0.045in, fill: red, stroke: none)]
 ]
+#v(3.25in)
 #caption("A GEOMETRICAL VOCABULARY", "Circle • arc • chord • angle • proportion")
 #v(0.22in)
 #grid(columns: (1fr, 1fr), gutter: 0.16in,
@@ -104,14 +106,15 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 #frame("04")
 #heading("04", "The Architecture of the Heavens", "A spherical framework for locating celestial appearances")
 #align(center)[
-  #circle(radius: 1.72in, stroke: 1pt + ink)
-  #ellipse(width: 3.44in, height: 1.12in, stroke: 0.75pt + blue)
-  #ellipse(width: 1.18in, height: 3.44in, stroke: 0.55pt + gold)
-  #line(start: (-1.92in, 0pt), end: (1.92in, 0pt), stroke: 0.6pt + red)
-  #line(start: (0pt, -1.92in), end: (0pt, 1.92in), stroke: 0.6pt + red)
-  #line(start: (-1.35in, -1.35in), end: (1.35in, 1.35in), stroke: 0.35pt + gold)
-  #circle(radius: 0.055in, fill: red, stroke: none)
+  #place(center)[#circle(radius: 1.72in, stroke: 1pt + ink)]
+  #place(center)[#ellipse(width: 3.44in, height: 1.12in, stroke: 0.75pt + blue)]
+  #place(center)[#ellipse(width: 1.18in, height: 3.44in, stroke: 0.55pt + gold)]
+  #place(center)[#line(start: (-1.92in, 0pt), end: (1.92in, 0pt), stroke: 0.6pt + red)]
+  #place(center)[#line(start: (0pt, -1.92in), end: (0pt, 1.92in), stroke: 0.6pt + red)]
+  #place(center)[#line(start: (-1.35in, -1.35in), end: (1.35in, 1.35in), stroke: 0.35pt + gold)]
+  #place(center)[#circle(radius: 0.055in, fill: red, stroke: none)]
 ]
+#v(3.25in)
 #caption("REFERENCE CIRCLES AND PLANES", "Schematic celestial sphere; orientation is illustrative, not a scale rendering.")
 #v(0.18in)
 #grid(columns: (1fr, 1fr), gutter: 0.14in,
@@ -128,13 +131,14 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 #frame("05")
 #heading("05", "Motions and Models", "How mathematical constructions represented apparent motion")
 #align(center)[
-  #circle(radius: 1.56in, stroke: 0.9pt + ink)
-  #circle(radius: 0.88in, stroke: 0.75pt + red)
-  #circle(radius: 0.11in, fill: gold, stroke: none)
-  #circle(radius: 0.07in, fill: blue, stroke: none)
-  #line(start: (-1.8in, 0pt), end: (1.8in, 0pt), stroke: 0.35pt + pale)
-  #line(start: (0pt, -1.8in), end: (0pt, 1.8in), stroke: 0.35pt + pale)
+  #place(center)[#circle(radius: 1.56in, stroke: 0.9pt + ink)]
+  #place(center)[#circle(radius: 0.88in, stroke: 0.75pt + red)]
+  #place(center)[#circle(radius: 0.11in, fill: gold, stroke: none)]
+  #place(center)[#circle(radius: 0.07in, fill: blue, stroke: none)]
+  #place(center)[#line(start: (-1.8in, 0pt), end: (1.8in, 0pt), stroke: 0.35pt + pale)]
+  #place(center)[#line(start: (0pt, -1.8in), end: (0pt, 1.8in), stroke: 0.35pt + pale)]
 ]
+#v(3.25in)
 #caption("DEFERENT AND EPICYCLE", "A schematic of a historical geometrical device used in some planetary models; not a modern orbit diagram.")
 #v(0.2in)
 #bodytext[
@@ -150,14 +154,15 @@ A model is a structured representation: its geometrical success must not be conf
 #frame("06")
 #heading("06", "Instruments, Time and Observation", "From measured altitude to calendars and celestial events")
 #align(center)[
-  #circle(radius: 1.52in, stroke: 1pt + ink)
-  #circle(radius: 1.42in, stroke: 0.45pt + gold)
-  #line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)
-  #line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)
-  #line(start: (-1.07in, 1.07in), end: (1.07in, -1.07in), stroke: 0.7pt + red)
-  #line(start: (-0.95in, 0.58in), end: (0.95in, 0.58in), stroke: 0.8pt + blue)
-  #circle(radius: 0.055in, fill: red, stroke: none)
+  #place(center)[#circle(radius: 1.52in, stroke: 1pt + ink)]
+  #place(center)[#circle(radius: 1.42in, stroke: 0.45pt + gold)]
+  #place(center)[#line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)]
+  #place(center)[#line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)]
+  #place(center)[#line(start: (-1.07in, 1.07in), end: (1.07in, -1.07in), stroke: 0.7pt + red)]
+  #place(center)[#line(start: (-0.95in, 0.58in), end: (0.95in, 0.58in), stroke: 0.8pt + blue)]
+  #place(center)[#circle(radius: 0.055in, fill: red, stroke: none)]
 ]
+#v(3.25in)
 #caption("ASTROLABE — SCHEMATIC", "A conceptual instrument study; not a fabrication drawing or a claim about one specific surviving instrument.")
 #v(0.18in)
 #grid(columns: (1fr, 1fr), gutter: 0.14in,
@@ -200,13 +205,14 @@ This presentation describes astrological doctrines as part of the history of ide
 #frame("08")
 #heading("08", "Colophon", "A changing manuscript")
 #align(center)[
-  #circle(radius: 1.55in, stroke: 0.85pt + ink)
-  #circle(radius: 1.32in, stroke: 0.45pt + gold)
-  #circle(radius: 0.92in, stroke: 0.65pt + red)
-  #line(start: (-1.72in, 0pt), end: (1.72in, 0pt), stroke: 0.4pt + blue)
-  #line(start: (0pt, -1.72in), end: (0pt, 1.72in), stroke: 0.4pt + blue)
-  #circle(radius: 0.06in, fill: red, stroke: none)
+  #place(center)[#circle(radius: 1.55in, stroke: 0.85pt + ink)]
+  #place(center)[#circle(radius: 1.32in, stroke: 0.45pt + gold)]
+  #place(center)[#circle(radius: 0.92in, stroke: 0.65pt + red)]
+  #place(center)[#line(start: (-1.72in, 0pt), end: (1.72in, 0pt), stroke: 0.4pt + blue)]
+  #place(center)[#line(start: (0pt, -1.72in), end: (0pt, 1.72in), stroke: 0.4pt + blue)]
+  #place(center)[#circle(radius: 0.06in, fill: red, stroke: none)]
 ]
+#v(3.25in)
 #v(0.28in)
 #align(center)[
   #text(size: 20pt, style: "italic")[Cogito, ergo mutor.]
