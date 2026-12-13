@@ -52,7 +52,7 @@
 #heading("02", "The Question", "How can the heavens be described, measured, and interpreted?")
 #align(center)[#text(size: 14pt, style: "italic")[“What can be known by observation, and what is constructed by model?”]]
 #v(0.16in)
-#align(center)[#image("figures/question.svg", width: 4.65in)]
+#align(center)[#image("figures/question.svg", width: 5.2in)]
 #v(0.16in)
 #v(0.28in)
 #bodytext[
@@ -67,18 +67,18 @@ This presentation follows those activities as a history of learning. It does not
 
 #frame("03")
 #heading("03", "The Language of Measurement", "Geometry, number, ratio, and angular measure")
-#align(center)[#image("figures/measurement.svg", width: 4.65in)]
+#align(center)[#image("figures/measurement.svg", width: 5.2in)]
 #v(0.16in)
 #caption("A GEOMETRICAL VOCABULARY", "Circle • arc • chord • angle • proportion")
 #v(0.22in)
 #grid(columns: (1fr, 1fr), gutter: 0.16in,
-  [#text(size: 19pt, fill: red)[360°] #v(0.05in) #bodytext[One complete revolution, divided into degrees.],
+  [#text(size: 19pt, fill: red)[360°] #v(0.05in) #bodytext[One complete revolution, divided into degrees.]
   ],
-  [#text(size: 19pt, fill: red)[1 : 2] #v(0.05in) #bodytext[A ratio expresses a relation between magnitudes.],
+  [#text(size: 19pt, fill: red)[1 : 2] #v(0.05in) #bodytext[A ratio expresses a relation between magnitudes.]
   ],
-  [#text(size: 19pt, fill: red)[r] #v(0.05in) #bodytext[A radius links the centre to every point on a circle.],
+  [#text(size: 19pt, fill: red)[r] #v(0.05in) #bodytext[A radius links the centre to every point on a circle.]
   ],
-  [#text(size: 19pt, fill: red)[∠] #v(0.05in) #bodytext[An angle describes separation around a reference point.],
+  [#text(size: 19pt, fill: red)[∠] #v(0.05in) #bodytext[An angle describes separation around a reference point.]
   ],
 )
 #v(0.22in)
@@ -90,7 +90,7 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 
 #frame("04")
 #heading("04", "The Architecture of the Heavens", "A spherical framework for locating celestial appearances")
-#align(center)[#image("figures/celestial-sphere.svg", width: 4.65in)]
+#align(center)[#image("figures/celestial-sphere.svg", width: 5.2in)]
 #v(0.16in)
 #caption("REFERENCE CIRCLES AND PLANES", "Schematic celestial sphere; orientation is illustrative, not a scale rendering.")
 #v(0.18in)
@@ -107,7 +107,7 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 
 #frame("05")
 #heading("05", "Motions and Models", "How mathematical constructions represented apparent motion")
-#align(center)[#image("figures/planetary-model.svg", width: 4.65in)]
+#align(center)[#image("figures/planetary-model.svg", width: 5.2in)]
 #v(0.16in)
 #caption("DEFERENT AND EPICYCLE", "A schematic of a historical geometrical device used in some planetary models; not a modern orbit diagram.")
 #v(0.2in)
@@ -123,7 +123,7 @@ A model is a structured representation: its geometrical success must not be conf
 
 #frame("06")
 #heading("06", "Instruments, Time and Observation", "From measured altitude to calendars and celestial events")
-#align(center)[#image("figures/astrolabe.svg", width: 4.65in)]
+#align(center)[#image("figures/astrolabe.svg", width: 5.2in)]
 #v(0.16in)
 #caption("ASTROLABE — SCHEMATIC", "A conceptual instrument study; not a fabrication drawing or a claim about one specific surviving instrument.")
 #v(0.18in)
@@ -142,17 +142,7 @@ Instruments connect geometrical knowledge to observation. Their scales and proce
 
 #frame("07")
 #heading("07", "From Calculation to Interpretation", "A historical boundary between computed positions and astrological judgment")
-#grid(columns: (1fr, 0.12fr, 1fr), gutter: 0.10in,
-  [#rect(width: 100%, height: 1.05in, fill: rgb("#e7dcc4"), stroke: 0.65pt + gold, radius: 2pt)
-   #align(center + horizon)[#text(size: 14pt, fill: blue)[CALCULATION]]
-   #align(center)[#text(size: 9pt)[Positions • angles • cycles]],
-  ],
-  [#align(center)[#text(size: 18pt, fill: red)[→]]],
-  [#rect(width: 100%, height: 1.05in, fill: rgb("#e7dcc4"), stroke: 0.65pt + gold, radius: 2pt)
-   #align(center + horizon)[#text(size: 14pt, fill: red)[INTERPRETATION]]
-   #align(center)[#text(size: 9pt)[Meaning • doctrine • judgment]],
-  ],
-)
+#align(center)[#image("figures/calculation-interpretation.svg", width: 5.65in)]
 #v(0.30in)
 #bodytext[
 Historical works could place mathematical astronomy and judicial astrology within a shared field of learning. Yet calculating a celestial configuration and assigning it a human or terrestrial meaning are different intellectual operations.
@@ -166,7 +156,7 @@ This presentation describes astrological doctrines as part of the history of ide
 
 #frame("08")
 #heading("08", "Colophon", "A changing manuscript")
-#align(center)[#image("figures/colophon.svg", width: 4.65in)]
+#align(center)[#image("figures/colophon.svg", width: 5.2in)]
 #v(0.16in)
 #v(0.28in)
 #align(center)[
