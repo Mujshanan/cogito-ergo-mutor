@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{fontspec}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{hyperref}
+\setmainfont{Latin Modern Roman}
+\definecolor{inkred}{HTML}{8B2E2E}
+\hypersetup{colorlinks=true,linkcolor=inkred,urlcolor=inkred}
+\pagestyle{plain}
+
+\input{build/state.tex}
+
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{22mm}
+{\color{inkred}\Large\scshape Cogito Ergo Mutor\par}
+\vspace{8mm}
+{\Huge\bfseries The Sentient Manuscript\par}
+\vspace{5mm}
+{\large An experimental document that observes time and records its own transformations\par}
+\vspace{16mm}
+\includegraphics[width=.82\linewidth]{build/temporal_scene-1.pdf}
+\vfill
+{\scshape Edition record\par}
+\vspace{2mm}
+Compiled: \texttt{\BuildTimestamp}\par
+Civil time zone: \texttt{Africa/Khartoum}\par
+\vspace{4mm}
+{\itshape Cogito, ergo mutor.}\par
+\vspace*{12mm}
+\end{titlepage}
+
+\section*{Prooemium}
+This manuscript is presented as an experiment in computational authorship.
+Its visible state is generated at compilation; it does not execute code while
+being read. The page therefore records a moment rather than continuously
+observing the reader.
+
+\section*{De Tempore}
+The solar figure is parameterized by a normalized time coordinate
+\(h\in[0,1]\). Its position, scale, and stroke weight are generated from
+the build timestamp. The timestamp is fixed when \texttt{SOURCE\_DATE\_EPOCH}
+is supplied, and otherwise follows the current time in the declared time zone.
+
+\section*{De Mutatione}
+The manuscript changes between editions, not within a static PDF viewer.
+A future edition may expose precomputed visual states through PDF optional
+content groups. Such controls will be documented only after reader-level
+compatibility tests.
+
+\section*{Observationes}
+The author has observed that the page has changed without receiving permission.
+The manuscript declines to comment on this allegation.
+
+\section*{Conclusio}
+If two editions differ in appearance but share their text and construction
+rules, the question of whether they are the same manuscript remains open.
+
+\end{document}
