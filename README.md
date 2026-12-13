@@ -99,11 +99,16 @@ Acceptance requires confirming that the generated Sentient font is embedded, the
 - `metapost/` — generative vector illustration.
 - `typst/` — manuscript source and generated build state.
 - `scripts/` — Python build orchestration.
-- `tests/` — classifier and build-contract tests.
+- `tests/` — production and isolated prototype contract tests.
+- `prototype/` — optional Python-native Matplotlib PDF experiment; separate from the four-engine production build.
 - `output/` — generated PDF (not committed).
 - `.github/workflows/` — automated build and PDF checks.
 
 The previous XeLaTeX source is retained temporarily as a migration reference; it is not part of the primary build path.
+
+## Python-native prototype
+
+An optional Matplotlib-based experiment lives in `prototype/`. It explores six temporal identities (AURORA, SURGE, MEMINI, REDEO, VESPER, NOX), Gaussian state affinities, blended visual parameters, and a hashed JSON edition record. It is not the production publisher and does not use MetaFont for its vector-path lettering. See [`prototype/README.md`](prototype/README.md).
 
 ## Roadmap
 
