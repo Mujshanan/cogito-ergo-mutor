@@ -97,7 +97,8 @@ Acceptance requires confirming that the generated Sentient font is embedded, the
 - `engine/` — classifier and continuous glyph-style mapping.
 - `metafont/` — source glyph construction.
 - `metapost/` — generative vector illustration.
-- `typst/` — manuscript source and generated build state.
+- `typst/` — manuscript source, cited related-work section, bibliography rendering, and generated build state.
+- `references.bib` — bibliography covering programmable type design, learned font representations, variable fonts, semantic typography, and reproducible research artifacts.
 - `scripts/` — Python build orchestration.
 - `tests/` — production and isolated prototype contract tests.
 - `prototype/` — optional Python-native Matplotlib PDF experiment; separate from the four-engine production build.
