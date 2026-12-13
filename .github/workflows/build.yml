@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Python, MetaPost, and PDF conversion tools
+      - name: Install Python, MetaPost, MetaFont, and PDF tools
         run: |
           sudo apt-get update
           sudo apt-get install -y \
@@ -28,20 +28,30 @@ jobs:
           python-version: "3.12"
       - name: Install Python test dependencies
         run: python -m pip install -r requirements.txt
-      - name: Build frozen Typst edition
+      - name: Build frozen edition
         env:
           SOURCE_DATE_EPOCH: "1797185940"
-        run: python scripts/build.py --mode frozen
-      - name: Validate PDF and extracted text
+        run: python run_pipeline.py --mode frozen
+      - name: Validate PDF, embedded font, and extracted text
         run: |
           qpdf --check output/sentient-manuscript.pdf
+          pdffonts output/sentient-manuscript.pdf | tee build/pdffonts.txt
+          grep -qi "sentient" build/pdffonts.txt
           pdftotext -layout output/sentient-manuscript.pdf output/extracted.txt
           grep -q "The Sentient Manuscript" output/extracted.txt
           grep -q "De Tempore" output/extracted.txt
+          grep -q "SURGE" output/extracted.txt
+      - name: Validate provenance manifest
+        run: |
+          python -m json.tool build/run_manifest.json >/dev/null
+          grep -q '"training_data_sha256"' build/run_manifest.json
+          grep -q '"source_sha256"' build/run_manifest.json
       - name: Run tests
         run: python -m pytest -q
-      - name: Upload PDF artifact
+      - name: Upload PDF and manifest
         uses: actions/upload-artifact@v4
         with:
-          name: sentient-manuscript-typst
-          path: output/sentient-manuscript.pdf
+          name: sentient-manuscript-frozen
+          path: |
+            output/sentient-manuscript.pdf
+            build/run_manifest.json
