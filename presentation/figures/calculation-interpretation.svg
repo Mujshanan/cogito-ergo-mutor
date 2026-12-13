@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360">
+<rect x="25" y="62" width="340" height="205" rx="8" fill="#e7dcc4" stroke="#ad8b55" stroke-width="2"/>
+<rect x="535" y="62" width="340" height="205" rx="8" fill="#e7dcc4" stroke="#ad8b55" stroke-width="2"/>
+<path d="M390 164H510M495 149L510 164L495 179" fill="none" stroke="#873b32" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<g font-family="serif" text-anchor="middle"><text x="195" y="145" font-size="31" fill="#536675">CALCULATION</text><text x="195" y="190" font-size="19" fill="#2b241e">Positions • angles • cycles</text><text x="705" y="145" font-size="31" fill="#873b32">INTERPRETATION</text><text x="705" y="190" font-size="19" fill="#2b241e">Meaning • doctrine • judgment</text></g>
+</svg>
