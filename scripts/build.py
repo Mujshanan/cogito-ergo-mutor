@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Build the Sentient Manuscript PDF from a timestamped state."""
+"""Build The Sentient Manuscript using Python, MetaPost, and Typst."""
 from __future__ import annotations
 
 import argparse
+import calendar
+import json
 import os
+import shutil
 import subprocess
 from datetime import datetime, timezone
 from pathlib import Path
@@ -12,6 +15,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
+TYPST = ROOT / "typst"
 TZ = ZoneInfo("Africa/Khartoum")
 DEFAULT_EPOCH = 1797185940
 
@@ -36,26 +40,42 @@ def main() -> None:
     parser.add_argument("--mode", choices=("frozen", "live"), default="frozen")
     args = parser.parse_args()
 
+    for executable in ("mpost", "epstopdf", "pdftocairo", "typst"):
+        if shutil.which(executable) is None:
+            raise SystemExit(f"Required executable not found on PATH: {executable}")
+
     BUILD.mkdir(exist_ok=True)
     OUTPUT.mkdir(exist_ok=True)
+    TYPST.mkdir(exist_ok=True)
+
     dt = build_time(args.mode)
-    # Normalize the day by the actual number of days in this month.
-    import calendar
-    day_of_month = dt.day / calendar.monthrange(dt.year, dt.month)[1]
+    days_in_month = calendar.monthrange(dt.year, dt.month)[1]
+    day_fraction = dt.day / days_in_month
     tod = (dt.hour + dt.minute / 60 + dt.second / 3600) / 24
-    h = (0.8 * tod + 0.5 * day_of_month) / 1.3
+    h = (0.8 * tod + 0.5 * day_fraction) / 1.3
     stroke_weight = 0.5 + 1.5 * h
     slant = -12 + 24 * h
+    timestamp = dt.strftime("%Y-%m-%d %H:%M:%S %Z")
 
+    state = {
+        "timestamp": timestamp,
+        "timezone": "Africa/Khartoum",
+        "mode": args.mode,
+        "temporal_h": round(h, 12),
+        "stroke_weight": round(stroke_weight, 12),
+        "slant_degrees": round(slant, 12),
+    }
+    (BUILD / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     (BUILD / "temporal_state.mp").write_text(
         f"h := {h:.12f};\nslant := {slant:.12f};\nstroke_weight := {stroke_weight:.12f};\n",
         encoding="utf-8",
     )
-    timestamp = dt.strftime("%Y-%m-%d %H:%M:%S %Z")
-    (BUILD / "state.tex").write_text(
-        f"\\def\\BuildTimestamp{{{timestamp}}}\n"
-        f"\\def\\BuildMode{{{args.mode}}}\n"
-        f"\\def\\TemporalH{{{h:.6f}}}\n",
+    (TYPST / "state.typ").write_text(
+        f'#let build_timestamp = "{timestamp}"\n'
+        f'#let build_mode = "{args.mode}"\n'
+        f"#let temporal_h = {h:.12f}\n"
+        f"#let stroke_weight = {stroke_weight:.12f}\n"
+        f"#let slant_degrees = {slant:.12f}\n",
         encoding="utf-8",
     )
 
@@ -63,14 +83,13 @@ def main() -> None:
     env["SOURCE_DATE_EPOCH"] = str(int(dt.astimezone(timezone.utc).timestamp()))
     run(["mpost", "-interaction=nonstopmode", str(ROOT / "metapost" / "temporal_scene.mp")], cwd=BUILD, env=env)
     run(["epstopdf", "temporal_scene-1.eps", "--outfile=temporal_scene-1.pdf"], cwd=BUILD, env=env)
-    run(["xelatex", "-interaction=nonstopmode", "-halt-on-error", "document/paper.tex"], cwd=ROOT, env=env)
-    pdf = ROOT / "paper.pdf"
-    if not pdf.exists():
-        raise SystemExit("XeLaTeX did not produce paper.pdf")
+    run(["pdftocairo", "-svg", "temporal_scene-1.pdf", "temporal_scene-1.svg"], cwd=BUILD, env=env)
+
     target = OUTPUT / "sentient-manuscript.pdf"
-    target.write_bytes(pdf.read_bytes())
-    pdf.unlink()
-    print(f"Built {target} ({timestamp}; h={h:.6f})")
+    run(["typst", "compile", "--root", str(ROOT), str(TYPST / "main.typ"), str(target)], cwd=ROOT, env=env)
+    if not target.exists() or target.stat().st_size == 0:
+        raise SystemExit("Typst did not produce a non-empty PDF.")
+    print(f"Built {target} ({timestamp}; h={h:.6f}; mode={args.mode})")
 
 
 if __name__ == "__main__":
