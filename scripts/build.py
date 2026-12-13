@@ -183,10 +183,8 @@ def main() -> None:
     model_result = (gaussian_hour(decimal_hour) if args.model == "gaussian"
                     else solar_mlp(day_of_year, decimal_hour))
     selected_identity = args.identity or model_result["chosen_state"]
-    if args.identity:
-        glyph = dict(PROFILES[selected_identity])
-    else:
-        glyph = dict(model_result["blended_parameters"])
+    blended = dict(model_result["blended_parameters"])
+    glyph = dict(PROFILES[selected_identity]) if args.identity else dict(blended)
     pen_width_pt = (0.45 + 0.55 * h) * glyph["weight"]
 
     edition_record = {
@@ -196,7 +194,8 @@ def main() -> None:
         "chosen_state": selected_identity,
         "model_prediction": model_result["chosen_state"],
         "probabilities": {k: round(v, 3) for k, v in model_result["probabilities"].items()},
-        "blended_parameters": {k: round(v, 3) for k, v in glyph.items()},
+        "blended_parameters": {k: round(v, 3) for k, v in blended.items()},
+        "applied_parameters": {k: round(v, 3) for k, v in glyph.items()},
         "model_id": model_result["model_id"],
         "seed": model_result.get("metadata", {}).get("seed"),
     }
@@ -215,7 +214,8 @@ def main() -> None:
         "model_prediction": model_result["chosen_state"],
         "identity": selected_identity, "identity_override": args.identity,
         "probabilities": {k: round(v, 3) for k, v in model_result["probabilities"].items()},
-        "blended_parameters": {k: round(v, 3) for k, v in glyph.items()},
+        "blended_parameters": {k: round(v, 3) for k, v in blended.items()},
+        "applied_parameters": {k: round(v, 3) for k, v in glyph.items()},
         "seed": edition_record["seed"],
         "record_sha256": edition_record["record_sha256"],
         "solar_metadata": model_result.get("metadata", {}),
@@ -247,7 +247,8 @@ def main() -> None:
         ("Model", edition_record["model_id"]),
         ("Seed", "none" if edition_record["seed"] is None else str(edition_record["seed"])),
         ("Probability vector", ", ".join(f"{k}={v:.3f}" for k,v in edition_record["probabilities"].items())),
-        ("Blended parameters", ", ".join(f"{k}={v:.3f}" for k,v in glyph.items())),
+        ("Blended parameters", ", ".join(f"{k}={v:.3f}" for k,v in blended.items())),
+        ("Applied parameters", ", ".join(f"{k}={v:.3f}" for k,v in glyph.items())),
         ("Record SHA-256", edition_record["record_sha256"]),
     ]
     record_typst = "".join(
