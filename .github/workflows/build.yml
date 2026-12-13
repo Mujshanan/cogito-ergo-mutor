@@ -65,15 +65,15 @@ jobs:
           from pathlib import Path
 
           extracted = Path("output/night-check.txt").read_text(encoding="utf-8")
-          normalized = re.sub(r"\\s+", " ", extracted)
-          if not re.search(r"Chosen state:\\s*NOX\\b", normalized):
+          normalized = re.sub(r"\s+", " ", extracted)
+          if not re.search(r"Chosen state:\s*NOX\b", normalized):
+              relevant = "\n".join(
+                  line for line in extracted.splitlines()
+                  if "Chosen" in line or "NOX" in line
+              )
               raise SystemExit(
-                  "Night-edition PDF does not contain the expected NOX state. "
-                  "Extracted edition-record lines:\\n"
-                  + "\\n".join(
-                      line for line in extracted.splitlines()
-                      if "Chosen" in line or "NOX" in line
-                  )
+                  "Night-edition PDF does not contain the expected NOX state.\n"
+                  + relevant
               )
           print("Night-edition PDF confirms chosen state NOX.")
           PY
