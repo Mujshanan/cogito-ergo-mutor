@@ -3,30 +3,42 @@
 
 *Cogito, ergo mutor* — I think, therefore I change.
 
-An experimental, scholarly-looking manuscript that records its own build time and transforms its generative illustration between editions. It is built with MetaPost, XeLaTeX, and Python, with GitHub Actions providing a repeatable build and basic PDF validation.
+An experimental, scholarly-looking manuscript that records its own build time and transforms its generative illustration between editions.
 
-## What this first milestone does
+## Production architecture
 
-- Generates a temporal solar illustration in MetaPost.
+The project uses three core tools:
+
+- **Typst** — manuscript structure, typography, page layout, and final PDF generation.
+- **MetaPost** — generative vector illustrations and temporal compositions.
+- **Python** — clock interpretation, temporal state, deterministic orchestration, and validation.
+
+MetaFont is reserved as an optional experimental typography subsystem. It is not required to build the current manuscript.
+
+## What the current prototype does
+
+- Generates a solar illustration in MetaPost.
 - Computes a normalized temporal parameter from the build date and time in `Africa/Khartoum`.
 - Supports a frozen build using `SOURCE_DATE_EPOCH` and a live build using the current clock.
-- Embeds the build timestamp and temporal parameter in the PDF as selectable text.
+- Writes one state record and feeds the same parameters to MetaPost and Typst.
+- Embeds the build timestamp, temporal parameter, stroke weight, and slant as selectable text.
 - Builds and checks the PDF in GitHub Actions.
 
-This is a **static PDF per build**. MetaPost and Python do not execute inside a PDF reader. The document does not continuously change after it is opened. Optional-content layers and other reader interactions are future milestones, subject to compatibility tests.
+This is a **static PDF per build**. Python and MetaPost do not execute inside a PDF reader. The document does not continuously change after it is opened. Optional-content layers and other reader interactions remain future work, subject to compatibility tests.
 
 ## Build locally
 
-Install Python 3.10+ and the TeX tools: XeLaTeX, MetaPost, `epstopdf`, and Poppler or qpdf for validation. On Ubuntu:
+Install Python 3.10+, Typst CLI, MetaPost, `epstopdf`, and Poppler tools. On Ubuntu, install the system tools and then Typst:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python3 python3-venv texlive-xetex texlive-metapost \
-  texlive-latex-extra texlive-fonts-recommended ghostscript poppler-utils qpdf
+sudo apt-get install -y python3 python3-pip cargo texlive-metapost \
+  texlive-font-utils ghostscript poppler-utils qpdf
+cargo install typst-cli --locked
 python3 -m pip install -r requirements.txt
 ```
 
-Frozen edition (uses the supplied epoch, or the project's documented default):
+Frozen edition:
 
 ```bash
 SOURCE_DATE_EPOCH=1797185940 python3 scripts/build.py --mode frozen
@@ -50,20 +62,23 @@ pdftotext -layout output/sentient-manuscript.pdf -
 
 ## Project structure
 
+- `typst/` — manuscript source and generated build state.
 - `metapost/` — generative vector illustrations.
-- `document/` — manuscript source.
-- `scripts/` — deterministic build orchestration.
-- `tests/` — parameter and build-contract tests.
+- `scripts/` — Python build orchestration.
+- `tests/` — temporal parameter and build-contract tests.
+- `output/` — generated PDF (not committed).
 - `.github/workflows/` — automated build and PDF checks.
+
+The previous XeLaTeX source is retained temporarily as a migration reference; it is no longer part of the primary build path.
 
 ## Roadmap
 
 1. **v0.1** — timestamped manuscript and temporal MetaPost illustration.
-2. **v0.2** — MetaFont lettering and verified typography variants.
-3. **v0.3** — six precomputed visual states.
-4. **v0.4** — optional-content PDF layers and reader compatibility tests.
+2. **v0.2** — six precomputed visual states.
+3. **v0.3** — optional-content PDF layers and reader compatibility tests.
+4. **v0.4** — optional MetaFont lettering experiments.
 5. **v1.0** — documented, reproducible digital-art publication.
 
 ## Status
 
-Early experimental prototype. The CI build is the first integration check; reproducibility, font substitution, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
+Typst migration in progress. The CI build is the integration check. Reproducibility, typography, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
