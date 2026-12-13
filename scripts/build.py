@@ -12,6 +12,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from engine.classifier import predict
+
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
@@ -56,6 +58,7 @@ def main() -> None:
     stroke_weight = 0.5 + 1.5 * h
     slant = -12 + 24 * h
     timestamp = dt.strftime("%Y-%m-%d %H:%M:%S %Z")
+    identity = predict(tod, day_fraction)
 
     state = {
         "timestamp": timestamp,
@@ -64,6 +67,10 @@ def main() -> None:
         "temporal_h": round(h, 12),
         "stroke_weight": round(stroke_weight, 12),
         "slant_degrees": round(slant, 12),
+        "identity": identity["identity"],
+        "identity_probabilities": identity["probabilities"],
+        "identity_model": identity["model"],
+        "training_examples": identity["training_examples"],
     }
     (BUILD / "state.json").write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     (BUILD / "temporal_state.mp").write_text(
@@ -75,7 +82,11 @@ def main() -> None:
         f'#let build_mode = "{args.mode}"\n'
         f"#let temporal_h = {h:.12f}\n"
         f"#let stroke_weight = {stroke_weight:.12f}\n"
-        f"#let slant_degrees = {slant:.12f}\n",
+        f"#let slant_degrees = {slant:.12f}\\n"
+        f'#let identity = "{identity["identity"]}"\\n'
+        f"#let p_surge = {identity['probabilities']['SURGE']:.12f}\\n"
+        f"#let p_memini = {identity['probabilities']['MEMINI']:.12f}\\n"
+        f"#let p_redeo = {identity['probabilities']['REDEO']:.12f}\\n",
         encoding="utf-8",
     )
 
