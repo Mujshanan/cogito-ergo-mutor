@@ -188,8 +188,8 @@ def main() -> None:
         "timestamp": timestamp,
         "chosen_state": selected_identity,
         "model_prediction": model_result["chosen_state"],
-        "probabilities": model_result["probabilities"],
-        "blended_parameters": glyph,
+        "probabilities": {k: round(v, 3) for k, v in model_result["probabilities"].items()},
+        "blended_parameters": {k: round(v, 3) for k, v in glyph.items()},
         "model_id": model_result["model_id"],
         "seed": model_result.get("metadata", {}).get("seed"),
     }
