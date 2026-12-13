@@ -115,12 +115,12 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 #caption("REFERENCE CIRCLES AND PLANES", "Schematic celestial sphere; orientation is illustrative, not a scale rendering.")
 #v(0.18in)
 #grid(columns: (1fr, 1fr), gutter: 0.14in,
-  [#bodytext[**Celestial poles**\Points where the rotation axis meets the sphere.]],
-  [#bodytext[**Celestial equator**\Projection of Earth's equatorial plane.]],
-  [#bodytext[**Horizon**\The observer’s local boundary between sky and ground.]],
-  [#bodytext[**Meridian**\A great circle through the poles and local zenith.]],
-  [#bodytext[**Ecliptic**\The apparent annual path of the Sun on the celestial sphere.]],
-  [#bodytext[**Zenith**\The point directly above the observer.]],
+  [#bodytext[**Celestial poles**#linebreak()Points where the rotation axis meets the sphere.]],
+  [#bodytext[**Celestial equator**#linebreak()Projection of Earth's equatorial plane.]],
+  [#bodytext[**Horizon**#linebreak()The observer’s local boundary between sky and ground.]],
+  [#bodytext[**Meridian**#linebreak()A great circle through the poles and local zenith.]],
+  [#bodytext[**Ecliptic**#linebreak()The apparent annual path of the Sun on the celestial sphere.]],
+  [#bodytext[**Zenith**#linebreak()The point directly above the observer.]],
 )
 #caption("HISTORICAL CAUTION", "Historical cosmological descriptions are presented in their own conceptual setting; modern astronomy uses different physical explanations.")
 #pagebreak()
@@ -155,16 +155,16 @@ A model is a structured representation: its geometrical success must not be conf
   #line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)
   #line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)
   #line(start: (-1.07in, 1.07in), end: (1.07in, -1.07in), stroke: 0.7pt + red)
-  #arc(start: 20deg, stop: 160deg, radius: 1.12in, stroke: 0.8pt + blue)
+  #line(start: (-0.95in, 0.58in), end: (0.95in, 0.58in), stroke: 0.8pt + blue)
   #circle(radius: 0.055in, fill: red, stroke: none)
 ]
 #caption("ASTROLABE — SCHEMATIC", "A conceptual instrument study; not a fabrication drawing or a claim about one specific surviving instrument.")
 #v(0.18in)
 #grid(columns: (1fr, 1fr), gutter: 0.14in,
-  [#bodytext[**Timekeeping**\Calendars relate cycles and dates to observed celestial patterns.]],
-  [#bodytext[**Eclipses**\Prediction depends on modelling the geometry of Sun, Earth, and Moon.]],
-  [#bodytext[**Parallax**\A change in apparent direction caused by a change in viewpoint.]],
-  [#bodytext[**Altitude**\Angular height above a chosen horizon.]],
+  [#bodytext[**Timekeeping**#linebreak()Calendars relate cycles and dates to observed celestial patterns.]],
+  [#bodytext[**Eclipses**#linebreak()Prediction depends on modelling the geometry of Sun, Earth, and Moon.]],
+  [#bodytext[**Parallax**#linebreak()A change in apparent direction caused by a change in viewpoint.]],
+  [#bodytext[**Altitude**#linebreak()Angular height above a chosen horizon.]],
 )
 #v(0.18in)
 #bodytext[
