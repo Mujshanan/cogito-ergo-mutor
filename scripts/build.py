@@ -138,7 +138,10 @@ def main() -> None:
     )
     parser.add_argument("--mode", choices=("frozen", "live"), default="frozen",
                         help="Use a reproducible timestamp or the current local time.")
-    parser.add_argument("--model", choices=("gaussian", "solar_mlp"), default="solar_mlp",\n                        help="Select the six-state conditioning model.")\n    parser.add_argument("--timestamp", help="Optional ISO-8601 timestamp with UTC offset.")\n    parser.add_argument("--identity", choices=STATE_ORDER,
+    parser.add_argument("--model", choices=("gaussian", "solar_mlp"), default="solar_mlp",
+                        help="Select the six-state conditioning model.")
+    parser.add_argument("--timestamp", help="Optional ISO-8601 timestamp with UTC offset.")
+    parser.add_argument("--identity", choices=STATE_ORDER,
                         help="Override the classifier's winning identity.")
     parser.add_argument("--output", type=Path,
                         default=OUTPUT / "sentient-manuscript.pdf",
@@ -217,17 +220,17 @@ def main() -> None:
         json.dumps(state, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
     (BUILD / "temporal_state.mp").write_text(
-        f"h := {h:.12f};\\nslant := {temporal_slant:.12f};\\n"
-        f"stroke_weight := {temporal_stroke:.12f};\\n", encoding="utf-8"
+        f"h := {h:.12f};\nslant := {temporal_slant:.12f};\n"
+        f"stroke_weight := {temporal_stroke:.12f};\n", encoding="utf-8"
     )
     (BUILD / "temporal_params.mf").write_text(
-        f"pen_w# := {pen_width_pt:.12f}pt#;\\n"
-        f"glyph_width := {glyph['spacing']:.12f};\\n"
-        f"glyph_slant := {glyph['slant']:.12f};\\n"
-        f"sun_terminal := {glyph['sun_terminal']:.12f};\\n", encoding="utf-8"
+        f"pen_w# := {pen_width_pt:.12f}pt#;\n"
+        f"glyph_width := {glyph['spacing']:.12f};\n"
+        f"glyph_slant := {glyph['slant']:.12f};\n"
+        f"sun_terminal := {glyph['sun_terminal']:.12f};\n", encoding="utf-8"
     )
     probability_vars = "".join(
-        f"#let p_{name.lower()} = {model_result['probabilities'][name]:.3f}\\n"
+        f"#let p_{name.lower()} = {model_result['probabilities'][name]:.3f}\n"
         for name in STATE_ORDER
     )
     record_lines = [
@@ -241,22 +244,22 @@ def main() -> None:
         ("Record SHA-256", edition_record["record_sha256"]),
     ]
     record_typst = "".join(
-        f"#text(size: 7pt)[{label}: {value}]\\n" for label,value in record_lines
+        f"#text(size: 7pt)[{label}: {value}]\n" for label,value in record_lines
     )
     (TYPST / "state.typ").write_text(
-        f'#let build_timestamp = "{timestamp}"\\n'
-        f'#let build_mode = "{args.mode}"\\n'
-        f'#let model_id = "{model_result["model_id"]}"\\n'
-        f'#let identity = "{selected_identity}"\\n'
-        f"#let temporal_h = {h:.3f}\\n"
-        f"#let stroke_weight = {temporal_stroke:.3f}\\n"
-        f"#let slant_degrees = {temporal_slant:.3f}\\n"
-        f"#let glyph_width = {glyph['spacing']:.3f}\\n"
-        f"#let glyph_slant = {glyph['slant']:.3f}\\n"
-        f"#let glyph_stroke_scale = {glyph['weight']:.3f}\\n"
-        f"#let glyph_sun_terminal = {glyph['sun_terminal']:.3f}\\n"
-        f"#let edition_hash = "{edition_record['record_sha256']}"\\n"
-        + probability_vars + f"#let edition_record_block = [{record_typst}]\\n",
+        f'#let build_timestamp = "{timestamp}"\n'
+        f'#let build_mode = "{args.mode}"\n'
+        f'#let model_id = "{model_result["model_id"]}"\n'
+        f'#let identity = "{selected_identity}"\n'
+        f"#let temporal_h = {h:.3f}\n"
+        f"#let stroke_weight = {temporal_stroke:.3f}\n"
+        f"#let slant_degrees = {temporal_slant:.3f}\n"
+        f"#let glyph_width = {glyph['spacing']:.3f}\n"
+        f"#let glyph_slant = {glyph['slant']:.3f}\n"
+        f"#let glyph_stroke_scale = {glyph['weight']:.3f}\n"
+        f"#let glyph_sun_terminal = {glyph['sun_terminal']:.3f}\n"
+        f'#let edition_hash = "{edition_record["record_sha256"]}"\n'
+        + probability_vars + f"#let edition_record_block = [{record_typst}]\n",
         encoding="utf-8",
     )
 
