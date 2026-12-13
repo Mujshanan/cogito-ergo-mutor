@@ -105,11 +105,11 @@ Typography also appears as a measurable surface of machine-generated text. *Surf
 
 The present implementation is deliberately narrower than neural font generation. Its classifier selects or blends parameters for a small, hand-authored MetaFont glyph family; it does not learn glyph geometry from a font corpus, infer a general typographic latent space, or claim that the manuscript possesses awareness. The cited neural methods are therefore related work and possible future directions, not descriptions of functionality already implemented.
 
-#bibliography("../references.bib", style: "ieee")
-
 = Conclusio
 
 If two editions differ in appearance but share their text and construction rules, the question of whether they are the same manuscript remains open.
 
 #v(1em)
 #align(right)[#text(style: "italic", fill: rgb("#873b32"))[End of the present edition.]]
+
+#bibliography("../references.bib", style: "ieee")
