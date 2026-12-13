@@ -1,5 +1,5 @@
 // The Sentient Manuscript — Typst edition.
-#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees
+#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, p_surge, p_memini, p_redeo
 
 #set page(paper: "a4", margin: (x: 25mm, y: 23mm))
 #set text(font: "Libertinus Serif", size: 11pt, fill: rgb("#24201d"))
@@ -50,6 +50,22 @@ The solar figure is parameterized by a normalized temporal coordinate $h in [0, 
 ]
 
 A frozen edition derives its state from SOURCE_DATE_EPOCH. A live edition uses the current civil time in the declared time zone. The complete state is calculated once per build and reused by every generated component.
+
+= Experimentum
+
+The tiny three-class classifier selects the manuscript's present identity. Its training corpus contains twelve synthetic examples authored for this artwork; the probabilities are model outputs, not measurements of consciousness.
+
+#align(center)[
+  #text(size: 20pt, weight: "bold", fill: rgb("#873b32"))[#identity]
+  #table(
+    columns: (1fr, 1fr), stroke: none, inset: 4pt,
+    [SURGE], [#p_surge],
+    [MEMINI], [#p_memini],
+    [REDEO], [#p_redeo],
+  )
+]
+
+The chosen phrase is: #text(style: "italic")[#if identity == "SURGE" [I rise with the day.] else if identity == "MEMINI" [I remember the previous page.] else [I return under another name.]]
 
 = De Mutatione
 
