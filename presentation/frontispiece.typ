@@ -53,19 +53,19 @@
 
 // Celestial diagram: concentric engraved circles and geometric axes.
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #circle(radius: 2.12in, stroke: 0.8pt + ink)
+  #circle(radius: 2.12in, stroke: 0.8pt + ink, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #circle(radius: 1.94in, stroke: 0.35pt + gold)
+  #circle(radius: 1.94in, stroke: 0.35pt + gold, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #circle(radius: 1.48in, stroke: 0.7pt + red)
+  #circle(radius: 1.48in, stroke: 0.7pt + red, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #circle(radius: 1.27in, stroke: 0.35pt + blue)
+  #circle(radius: 1.27in, stroke: 0.35pt + blue, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #circle(radius: 0.66in, stroke: 0.55pt + gold)
+  #circle(radius: 0.66in, stroke: 0.55pt + gold, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
   #circle(radius: 0.08in, fill: red, stroke: none)
@@ -73,10 +73,10 @@
 
 // Cardinal axes and diagonal construction lines.
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #line(start: (-2.28in, 0pt), end: (2.28in, 0pt), stroke: 0.35pt + gold)
+  #line(start: (-2.28in, 0pt), end: (2.28in, 0pt), stroke: 0.35pt + gold, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
-  #line(start: (0pt, -2.28in), end: (0pt, 2.28in), stroke: 0.35pt + gold)
+  #line(start: (0pt, -2.28in), end: (0pt, 2.28in), stroke: 0.35pt + gold, fill: none)
 ]
 #place(center, dx: 3.05in, dy: 0.03in)[
   #line(start: (-1.55in, -1.55in), end: (1.55in, 1.55in), stroke: 0.25pt + blue)
