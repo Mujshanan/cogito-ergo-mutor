@@ -1,87 +1,160 @@
 # Part I — Mathematical foundations
 
-## Chapter I. De Geometria — Geometry
+## Source map and editorial status
 
-**Source scope:** *Kitab al-Tafhim*, questions 1–119, opening mathematical section. This chapter is a modern study guide to the opening geometrical material; its question prompts are editorial reconstructions, not quotations. Exact question numbers and Wright pages must be inserted after line-by-line collation.
+This opening part follows al-Biruni's first 119 questions. The broad division is independently confirmed by Sonja Brentjes: geometry and arithmetic, including algebra, occupy questions 1–119; the later astronomical survey begins at question 120. Wright's 1934 table of contents further divides the opening material into geometry (questions 1–71) and arithmetic (questions 72–119).
 
-### 1. Why geometry comes first
+- **Questions 1–71:** geometry.
+- **Questions 72–119:** arithmetic, number systems, operations, decimal notation, algebra, and alphabetic numerals.
+- **Wright 1934:** printed English table of contents, pp. VII–VIII; translated text begins after the prefatory matter.
+- **Brentjes:** “Ketāb al-Tafhīm,” *Encyclopaedia Iranica*, vol. XVI, fasc. 4, pp. 361–364.
+- **Arabic witness:** British Library Or. 8349, reproduced in Wright's facsimile edition.
 
-Al-Biruni places geometry and arithmetic before the account of the heavens and before judicial astrology. This order is methodological. The celestial configuration is described through magnitude, direction, angular relation, and numerical proportion. A reader who cannot reason about these quantities cannot properly understand the mathematical astronomy that follows.
+The question ranges and subject headings are source-based. The explanatory prose and exercises below are modern editorial additions, not a translation. Exact Arabic wording, question-by-question boundaries, and folio references remain to be collated.
 
-The modern reader should preserve the historical order without confusing it with a contemporary curriculum. The source's own definitions and sequence take precedence over familiar textbook chapter structures.
+---
 
-### 2. Definitions and dimensions
+# Chapter I. De Geometria — Geometry
+### Questions 1–71
 
-The opening geometrical instruction introduces mathematical objects through distinctions of dimension and boundary. In the classical geometrical framework:
+## 1. Why geometry comes first
+
+Al-Biruni places geometry and arithmetic before the account of the heavens and before judicial astrology. This order is methodological. Celestial configurations are described through magnitude, direction, angular relation, and numerical proportion. A reader who cannot reason about these quantities cannot properly understand the mathematical astronomy that follows.
+
+The opening geometrical section draws substantially on Euclidean material, but it is not merely a reproduction of Euclid's *Elements*. Brentjes notes that al-Biruni also introduces definitions useful in astronomical handbooks and surveying, including the foot of a perpendicular, sine, versed sine, and whole sine. He also discusses the ratio of a circle's circumference to its diameter and the calculation of circular area.
+
+## 2. Geometrical objects and dimensions
+
+The classical geometrical framework distinguishes objects by dimension:
 
 - A solid has three dimensions.
 - A surface has two dimensions.
 - A line has one dimension.
 - A point has no magnitude or dimension.
 
-These are ideal mathematical objects, not claims that physical bodies are literally without irregularity or thickness at every scale. Their purpose is to make geometrical reasoning precise.
+These are ideal mathematical objects, not claims that physical bodies are perfectly represented by them at every scale. Their purpose is to make geometrical reasoning precise.
 
 **Editorial reconstruction — Question:** What is a line?
 
-**Answer:** In geometrical reasoning, a line is a one-dimensional extent. It has length but no breadth. It may be understood as the boundary of a surface or as the ideal path joining two points. The exact wording and examples in the Arabic witness must be checked before this answer is treated as a translation.
+**Answer:** In geometrical reasoning, a line is a one-dimensional extent. It has length but no breadth. The exact wording and examples in the Arabic witness must be checked before this answer is treated as a translation.
 
-### 3. From geometry to celestial measurement
+## 3. Euclidean geometry and its extensions
 
-A circle is essential to the mathematical description of the heavens. The apparent celestial sphere is represented by great and small circles; angular positions are measured along arcs; and the relation between celestial reference circles is expressed through angles.
+Wright's table of contents associates the geometry section with definitions and propositions from several books of Euclid's *Elements*, including material on plane geometry, circles, ratios, and solid geometry. The section culminates in definitions concerning solids and spherical geometry.
 
-A complete revolution is divided by convention into 360 degrees:
+A source-aware exposition should therefore distinguish:
+1. Euclidean definitions and propositions as presented in the text.
+2. Additional mathematical definitions selected for their use in astronomy and measurement.
+3. Modern explanatory language introduced by the editor.
 
-\[
-360^\circ = 4\times90^\circ.
-\]
+The exact allocation of each proposition to an individual question must be transcribed from the printed text; the table of contents alone is not a sufficient question-level concordance.
 
-The division of a circle into degrees is a measurement convention. It does not imply that the heavens are physically divided into 360 material segments.
+## 4. Ratios, circles, and measurement
 
-The zodiac's familiar twelve equal divisions are a further convention:
+Ratios and proportions are indispensable to mathematical astronomy. Al-Biruni's geometrical discussion includes the ratio of the circumference of a circle to its diameter and a method for calculating the area of a circle.
 
-\[
-\frac{360^\circ}{12}=30^\circ.
-\]
-
-This calculation belongs to the mathematical description of the zodiac. The symbolic attributes assigned to its divisions belong to the history of astrology.
-
-### 4. Ratios and proportion
-
-Astronomical calculation repeatedly compares magnitudes and intervals. Ratios and proportions therefore provide a bridge between arithmetic and geometry.
-
-For positive quantities \(a,b,c,d\), the proportion
+For a circle of radius $r$, modern notation expresses the circumference and area as
 
 \[
-a:b=c:d
+C=2\pi r, \qquad A=\pi r^2.
 \]
 
-means that the ratio of the first pair equals the ratio of the second pair. Such relations support scale construction, numerical tables, and geometrical transformations.
+These formulas are included here as modern mathematical notation. They should not be mistaken for a verbatim statement of al-Biruni's procedure. The historical discussion should explain the numerical approximation and geometrical reasoning actually used in the source.
 
-A modern worked example may illustrate the arithmetic, but it must be labelled as an explanatory example unless the same problem is found in the source.
+A proportion may be written in modern notation as
 
-### 5. What this chapter does not claim
+\[
+a:b=c:d.
+\]
 
-This chapter does not attribute modern coordinate notation, trigonometric conventions, or the full modern theory of spherical astronomy to the opening questions. Those subjects belong in the later astronomy section and must be introduced where the source introduces the relevant concepts.
+This notation expresses equality between two ratios. It is a useful editorial shorthand for explaining the mathematical role of proportion, but the source's own terminology and examples take precedence.
 
-Nor does mathematical precision validate astrological predictions. Geometry can calculate an angular separation; it cannot by itself establish the symbolic meaning or causal influence assigned to that separation.
+## 5. The balance as a geometrical and physical example
 
-### 6. Questions for study
+An especially notable feature of the geometry section is the use of balances to illustrate geometrical and proportional relationships. Brentjes identifies question 55 as an explicit treatment of inverse ratio using a steelyard, with both verbal explanation and a drawing.
 
-1. Why does a mathematical treatment of the heavens require geometrical definitions?
-2. What distinguishes a line, surface, and solid in classical geometry?
-3. Why is angular measure useful for describing celestial positions?
-4. What is the difference between a mathematical division and a symbolic interpretation?
-5. Which parts of this chapter are source-derived, and which are modern explanatory additions?
+This is pedagogically important: abstract relationships are connected to a familiar measuring instrument. The manuscript should reproduce or redraw the balance diagram only after checking the relevant Arabic folio and Wright page, and should label any modern reconstruction as such.
 
-### Source-control checklist
+## 6. Trigonometric definitions and spherical geometry
 
-- [ ] Transcribe the Arabic opening questions from BL Or. 8349.
-- [ ] Collate each definition with Wright's facing English translation.
-- [ ] Record exact question numbers and Wright page numbers.
-- [ ] Verify whether each modern term corresponds to a source term or is an explanatory gloss.
-- [ ] Add manuscript folio references for every diagram.
-- [ ] Review the Persian text only as a separate witness, not as a substitute for the Arabic.
+Brentjes notes definitions that are especially relevant to astronomical handbooks:
+- the foot of a perpendicular;
+- the sine;
+- the versed sine;
+- the whole sine, corresponding to the radius in the convention discussed.
 
-### Editorial status
+The geometry section also includes definitions of solids, conic sections, great and small circles on a sphere, and the secant figure.
 
-**Draft, not source-verified at question level.** The overall placement in questions 1–119 is verified by Brentjes. Detailed question numbers, page concordance, and Arabic terminology remain open research tasks.
+These terms should be introduced historically. Modern trigonometric notation may be added in a parallel column, but must not erase differences between medieval definitions, conventions, and modern functions.
+
+## 7. What this chapter does not claim
+
+This chapter does not attribute the complete modern theory of trigonometry or spherical astronomy to the opening questions. Those subjects must be introduced in the context and sequence in which the source presents them.
+
+Nor does mathematical precision validate astrological predictions. Geometry can calculate a ratio or angular separation; it cannot by itself establish the symbolic meaning or causal influence assigned to that result.
+
+---
+
+# Chapter II. De Numero et Arithmetica — Number and arithmetic
+### Questions 72–119
+
+## 1. The place of arithmetic
+
+The arithmetic section follows geometry. Brentjes describes it as a broad synthesis of material from Euclid's *Elements*, Nicomachus of Gerasa, and numerical practices used in the astral sciences.
+
+The section includes several kinds of number, arithmetic operations, square and cubic roots, decimal notation, algebra, and the representation of numbers by letters of the alphabet.
+
+## 2. Kinds and properties of numbers
+
+The source discusses names and properties of different kinds of numbers. Its mathematical vocabulary draws on more than one tradition. A modern commentary should identify the historical source of a definition when it can be established, rather than presenting the material as one uniform modern classification.
+
+## 3. Arithmetic operations
+
+The operations include addition, subtraction, multiplication, division, and procedures for extracting square and cubic roots. The text uses numerical examples and diagrams to explain methods.
+
+Any modern worked exercise added to this chapter must be marked as an editorial example unless its exact counterpart has been located in the source.
+
+## 4. Decimal and sexagesimal notation
+
+Al-Biruni's arithmetic is relevant to the astral sciences partly because it brings together Indian decimal numerals and sexagesimal number practices used in astronomical calculation.
+
+The manuscript should explain the distinction between:
+- decimal place-value notation;
+- sexagesimal subdivisions used for angles and time;
+- alphabetic numeral notation.
+
+These are different representational systems with different historical uses.
+
+## 5. Algebra and numerical representation
+
+The contents identify algebra as part of questions 109–115 and the representation of numbers by letters of the alphabet in questions 116–119. The precise internal question mapping must be checked against the text before assigning individual topics more narrowly.
+
+The chapter should explain the algebraic procedures in the source using modern symbols only as a parallel explanatory layer. It must preserve the historical problem statements and terminology wherever possible.
+
+---
+
+## Questions for study
+
+1. Why does al-Biruni introduce geometry and arithmetic before the astronomical survey?
+2. Which geometrical topics are drawn from Euclid, and which are selected for astronomical or surveying use?
+3. Why is the steelyard a useful illustration of inverse ratio?
+4. What is the historical significance of sine, versed sine, and whole sine in astronomical calculation?
+5. How do decimal and sexagesimal systems serve different computational purposes?
+6. Why should modern algebraic notation be distinguished from the source's own presentation?
+7. Which claims in this chapter are source-based, and which are modern editorial explanations?
+
+## Source-control checklist
+
+- [x] Verify the broad division: geometry 1–71; arithmetic 72–119.
+- [x] Identify Euclidean material, circle measurement, and balance example from the scholarly commentary.
+- [x] Identify arithmetic topics and number systems from the scholarly commentary and Wright's contents.
+- [ ] Transcribe all 119 questions from the Arabic witness.
+- [ ] Collate each question with Wright's facing English translation.
+- [ ] Record exact Wright page and manuscript folio for every section.
+- [ ] Verify Arabic technical terms for sine, versed sine, whole sine, inverse ratio, and steelyard.
+- [ ] Reproduce diagrams only after checking their manuscript folios.
+- [ ] Distinguish al-Biruni's own text from Wright's translation and modern commentary.
+
+## Editorial status
+
+**Source-structured draft; not yet fully collated.** The division and principal mathematical topics are supported by the published table of contents and modern scholarship. Individual Arabic readings, exact question-level page concordance, and diagram folios remain open research tasks.
