@@ -52,14 +52,7 @@
 #heading("02", "The Question", "How can the heavens be described, measured, and interpreted?")
 #align(center)[#text(size: 14pt, style: "italic")[“What can be known by observation, and what is constructed by model?”]]
 #v(0.16in)
-#box(width: 100%, height: 3.45in)[
-  #place(center)[#circle(radius: 1.55in, stroke: 1pt + ink)]
-  #place(center)[#circle(radius: 1.38in, stroke: 0.45pt + gold)]
-  #place(center)[#line(start: (-1.75in, 0pt), end: (1.75in, 0pt), stroke: 0.5pt + blue)]
-  #place(center)[#line(start: (0pt, -1.75in), end: (0pt, 1.75in), stroke: 0.5pt + blue)]
-  #place(center)[#line(start: (-1.1in, -1.1in), end: (1.1in, 1.1in), stroke: 0.35pt + red)]
-  #place(center)[#circle(radius: 0.07in, fill: red, stroke: none)]
-]
+#align(center)[#image("figures/question.svg", width: 4.65in)]
 #v(0.16in)
 #v(0.28in)
 #bodytext[
@@ -74,15 +67,7 @@ This presentation follows those activities as a history of learning. It does not
 
 #frame("03")
 #heading("03", "The Language of Measurement", "Geometry, number, ratio, and angular measure")
-#box(width: 100%, height: 3.45in)[
-  #place(center)[#circle(radius: 1.48in, stroke: 1pt + ink)]
-  #place(center)[#circle(radius: 1.08in, stroke: 0.45pt + gold)]
-  #place(center)[#line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)]
-  #place(center)[#line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)]
-  #place(center)[#line(start: (0pt, 0pt), end: (1.28in, -0.74in), stroke: 1.1pt + red)]
-  #place(center)[#line(start: (0pt, 0pt), end: (1.28in, 0pt), stroke: 0.65pt + gold)]
-  #place(center)[#circle(radius: 0.045in, fill: red, stroke: none)]
-]
+#align(center)[#image("figures/measurement.svg", width: 4.65in)]
 #v(0.16in)
 #caption("A GEOMETRICAL VOCABULARY", "Circle • arc • chord • angle • proportion")
 #v(0.22in)
@@ -100,20 +85,12 @@ This presentation follows those activities as a history of learning. It does not
 #bodytext[
 Number makes comparison possible; geometry makes spatial relations explicit. Tables, instruments, and diagrams turn these abstractions into repeatable procedures.
 ]
-#caption("READING NOTE", "The diagram is an explanatory redraw. It is not copied from a specific manuscript folio.")
+
 #pagebreak()
 
 #frame("04")
 #heading("04", "The Architecture of the Heavens", "A spherical framework for locating celestial appearances")
-#box(width: 100%, height: 3.45in)[
-  #place(center)[#circle(radius: 1.72in, stroke: 1pt + ink)]
-  #place(center)[#ellipse(width: 3.44in, height: 1.12in, stroke: 0.75pt + blue)]
-  #place(center)[#ellipse(width: 1.18in, height: 3.44in, stroke: 0.55pt + gold)]
-  #place(center)[#line(start: (-1.92in, 0pt), end: (1.92in, 0pt), stroke: 0.6pt + red)]
-  #place(center)[#line(start: (0pt, -1.92in), end: (0pt, 1.92in), stroke: 0.6pt + red)]
-  #place(center)[#line(start: (-1.35in, -1.35in), end: (1.35in, 1.35in), stroke: 0.35pt + gold)]
-  #place(center)[#circle(radius: 0.055in, fill: red, stroke: none)]
-]
+#align(center)[#image("figures/celestial-sphere.svg", width: 4.65in)]
 #v(0.16in)
 #caption("REFERENCE CIRCLES AND PLANES", "Schematic celestial sphere; orientation is illustrative, not a scale rendering.")
 #v(0.18in)
@@ -130,14 +107,7 @@ Number makes comparison possible; geometry makes spatial relations explicit. Tab
 
 #frame("05")
 #heading("05", "Motions and Models", "How mathematical constructions represented apparent motion")
-#box(width: 100%, height: 3.45in)[
-  #place(center)[#circle(radius: 1.56in, stroke: 0.9pt + ink)]
-  #place(center)[#circle(radius: 0.88in, stroke: 0.75pt + red)]
-  #place(center)[#circle(radius: 0.11in, fill: gold, stroke: none)]
-  #place(center)[#circle(radius: 0.07in, fill: blue, stroke: none)]
-  #place(center)[#line(start: (-1.8in, 0pt), end: (1.8in, 0pt), stroke: 0.35pt + pale)]
-  #place(center)[#line(start: (0pt, -1.8in), end: (0pt, 1.8in), stroke: 0.35pt + pale)]
-]
+#align(center)[#image("figures/planetary-model.svg", width: 4.65in)]
 #v(0.16in)
 #caption("DEFERENT AND EPICYCLE", "A schematic of a historical geometrical device used in some planetary models; not a modern orbit diagram.")
 #v(0.2in)
@@ -153,15 +123,7 @@ A model is a structured representation: its geometrical success must not be conf
 
 #frame("06")
 #heading("06", "Instruments, Time and Observation", "From measured altitude to calendars and celestial events")
-#box(width: 100%, height: 3.45in)[
-  #place(center)[#circle(radius: 1.52in, stroke: 1pt + ink)]
-  #place(center)[#circle(radius: 1.42in, stroke: 0.45pt + gold)]
-  #place(center)[#line(start: (-1.62in, 0pt), end: (1.62in, 0pt), stroke: 0.5pt + blue)]
-  #place(center)[#line(start: (0pt, -1.62in), end: (0pt, 1.62in), stroke: 0.5pt + blue)]
-  #place(center)[#line(start: (-1.07in, 1.07in), end: (1.07in, -1.07in), stroke: 0.7pt + red)]
-  #place(center)[#line(start: (-0.95in, 0.58in), end: (0.95in, 0.58in), stroke: 0.8pt + blue)]
-  #place(center)[#circle(radius: 0.055in, fill: red, stroke: none)]
-]
+#align(center)[#image("figures/astrolabe.svg", width: 4.65in)]
 #v(0.16in)
 #caption("ASTROLABE — SCHEMATIC", "A conceptual instrument study; not a fabrication drawing or a claim about one specific surviving instrument.")
 #v(0.18in)
@@ -175,7 +137,7 @@ A model is a structured representation: its geometrical success must not be conf
 #bodytext[
 Instruments connect geometrical knowledge to observation. Their scales and procedures require careful historical identification; this page uses a schematic rather than an unverified reconstruction.
 ]
-#caption("SOURCE CONTROL", "Instrument details and terminology should be checked against the selected historical witness before adding construction-specific labels.")
+
 #pagebreak()
 
 #frame("07")
@@ -204,14 +166,7 @@ This presentation describes astrological doctrines as part of the history of ide
 
 #frame("08")
 #heading("08", "Colophon", "A changing manuscript")
-#box(width: 100%, height: 3.45in)[
-  #place(center)[#circle(radius: 1.55in, stroke: 0.85pt + ink)]
-  #place(center)[#circle(radius: 1.32in, stroke: 0.45pt + gold)]
-  #place(center)[#circle(radius: 0.92in, stroke: 0.65pt + red)]
-  #place(center)[#line(start: (-1.72in, 0pt), end: (1.72in, 0pt), stroke: 0.4pt + blue)]
-  #place(center)[#line(start: (0pt, -1.72in), end: (0pt, 1.72in), stroke: 0.4pt + blue)]
-  #place(center)[#circle(radius: 0.06in, fill: red, stroke: none)]
-]
+#align(center)[#image("figures/colophon.svg", width: 4.65in)]
 #v(0.16in)
 #v(0.28in)
 #align(center)[
@@ -228,4 +183,4 @@ The heavens were measured, modelled, and interpreted. This presentation records 
 The manuscript’s changing states are a designed metaphor, not a claim of consciousness.
 ]
 #caption("HISTORICAL ANCHOR", "Abū Rayḥān al-Bīrūnī, Kitāb al-Tafhīm li-awāʾil ṣināʿat al-tanjīm (Ghazna, 420 AH / 1029 CE).")
-#caption("PRODUCTION", "Python — state and validation  •  MetaPost — vector illustration  •  MetaFont — generated lettering  •  Typst — page composition")
+
