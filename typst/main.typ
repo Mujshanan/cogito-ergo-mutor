@@ -1,5 +1,5 @@
 // The Sentient Manuscript — Typst edition.
-#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, p_surge, p_memini, p_redeo
+#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, p_surge, p_memini, p_redeo, glyph_width, glyph_slant, glyph_stroke_scale
 
 #set page(paper: "a4", margin: (x: 25mm, y: 23mm))
 #set text(font: "Libertinus Serif", size: 11pt, fill: rgb("#24201d"))
@@ -44,8 +44,8 @@ The solar figure is parameterized by a normalized temporal coordinate $h in [0, 
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 5pt,
     [Temporal coordinate], [#text(font: "Libertinus Mono")[#temporal_h]],
-    [Stroke weight], [#text(font: "Libertinus Mono")[#stroke_weight]],
-    [Slant angle], [#text(font: "Libertinus Mono")[#slant_degrees]°],
+    [Illustration stroke], [#text(font: "Libertinus Mono")[#stroke_weight]],
+    [Illustration slant angle], [#text(font: "Libertinus Mono")[#slant_degrees]°],
   )
 ]
 
@@ -65,6 +65,17 @@ The tiny three-class classifier selects the manuscript's present identity. Its t
   )
 ]
 
+The full probability vector continuously conditions the custom letterforms, rather than merely choosing a label. MetaFont applies the resulting pen width, horizontal scale, and slant to the glyph outlines.
+
+#align(center)[
+  #table(
+    columns: (1fr, 1fr), stroke: none, inset: 4pt,
+    [Glyph stroke multiplier], [#glyph_stroke_scale],
+    [Glyph width scale], [#glyph_width],
+    [Glyph slant tangent], [#glyph_slant],
+  )
+]
+
 The chosen phrase is: #text(style: "italic")[#if identity == "SURGE" [I rise with the day.] else if identity == "MEMINI" [I remember the previous page.] else [I return under another name.]]
 
 = De Mutatione
@@ -73,7 +84,7 @@ The manuscript changes between editions, not within a static PDF viewer. A futur
 
 = De Memoria
 
-The manuscript retains an edition record: the timestamp, temporal coordinate, and parameters that governed its present appearance. The archive is not yet a memory in the human sense. It is, at present, a disciplined collection of previous states.
+The manuscript retains an edition record: the timestamp, temporal coordinate, classifier probabilities, glyph parameters, and source hashes that governed its present appearance. The archive is not yet a memory in the human sense. It is, at present, a disciplined collection of previous states.
 
 = Observationes
 
