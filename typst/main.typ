@@ -94,6 +94,19 @@ The manuscript declines to comment on this allegation.
 
 This paragraph appears in the previous edition. The manuscript denies remembering it.
 
+
+= Related Work: Parametric and Learned Typography
+
+Programmable type design provides the historical foundation for this experiment. Knuth's account of METAFONT describes a language in which a typeface is specified through geometric constructions and parameters, while *Computer Modern Typefaces* documents the design results and their underlying system (@knuth1986metafont; @knuth1986cm). Haralambous demonstrates that METAFONT can also be used to parameterize existing PostScript designs, varying properties such as weight and width (@haralambous1993parametrization). These works motivate treating glyph construction as an explicit, inspectable part of the manuscript's build process.
+
+Learned typography introduces a different approach to the relationship between character structure and visual style. Srivatsan et al. factor glyph content and font style into separate latent representations, then extend this direction to scalable reconstruction through dual latent manifolds (@srivatsan2019deep; @srivatsan2021scalable). More recent work explores neural variation of glyph outlines, differentiable variable-font systems, and semantic vector typography with explicit structural constraints (@benedek2026niv; @parikh2026differentiable; @yu2026vecdesigner). These studies provide relevant comparisons for future extensions in which a learned model could control a larger, structurally constrained glyph design space.
+
+Typography also appears as a measurable surface of machine-generated text. *SurfacePrint* studies typographic and formatting features as signals for distinguishing language-model outputs (@zhang2026surfaceprint). The Agent-Native Research Artifact proposal, meanwhile, argues for preserving executable specifications, exploration history, and evidence alongside a research narrative (@liu2026ara). The latter informs this project's emphasis on build manifests and reproducible edition records.
+
+The present implementation is deliberately narrower than neural font generation. Its classifier selects or blends parameters for a small, hand-authored MetaFont glyph family; it does not learn glyph geometry from a font corpus, infer a general typographic latent space, or claim that the manuscript possesses awareness. The cited neural methods are therefore related work and possible future directions, not descriptions of functionality already implemented.
+
+#bibliography("../references.bib", style: "ieee")
+
 = Conclusio
 
 If two editions differ in appearance but share their text and construction rules, the question of whether they are the same manuscript remains open.
