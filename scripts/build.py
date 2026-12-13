@@ -301,7 +301,10 @@ def main() -> None:
         cwd=BUILD, env=env,
     )
 
-    run([sys.executable, str(ROOT / "scripts" / "compare_classifiers.py"),\n         "--year", str(dt.year), "--hour", "18.5"], cwd=ROOT, env=env)\n\n    target.parent.mkdir(parents=True, exist_ok=True)
+    run([sys.executable, str(ROOT / "scripts" / "compare_classifiers.py"),
+         "--year", str(dt.year), "--hour", "18.5"], cwd=ROOT, env=env)
+
+    target.parent.mkdir(parents=True, exist_ok=True)
     run(
         ["typst", "compile", "--root", str(ROOT),
          "--font-path", str(font_dir), str(TYPST / "main.typ"), str(target)],
