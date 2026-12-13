@@ -1,5 +1,5 @@
 // The Sentient Manuscript — Typst edition.
-#import "state.typ": build_timestamp, build_mode, temporal_h, stroke_weight, slant_degrees, identity, model_id, edition_hash, p_aurora, p_surge, p_memini, p_redeo, p_vesper, p_nox, glyph_width, glyph_slant, glyph_stroke_scale, glyph_sun_terminal, edition_record_block
+#import "state.typ": build_timestamp, build_mode, state_coordinate, illustration_stroke, illustration_slant, identity, model_id, p_aurora, p_surge, p_memini, p_redeo, p_vesper, p_nox, glyph_width, glyph_slant, glyph_stroke_scale, glyph_sun_terminal, historical_state, historical_probability, gaussian_state, gaussian_probability, solar_state, solar_probability, edition_record_block
 
 #set page(paper: "a4", margin: (x: 25mm, y: 23mm))
 #set text(font: "Libertinus Serif", size: 11pt, fill: rgb("#24201d"))
@@ -38,14 +38,14 @@ This manuscript is presented as an experiment in computational authorship. Its v
 
 = De Tempore
 
-The solar figure is parameterized by a normalized temporal coordinate $h in [0, 1]$. Its position, scale, and stroke weight are generated from the build timestamp.
+The solar figure is parameterized by a normalized state coordinate in $[0, 1]$, computed as the probability-weighted position of the six states in their declared order. Its stroke and slant are taken from the same applied glyph parameters used by MetaFont.
 
 #align(center)[
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 5pt,
-    [Temporal coordinate], [#text(font: "DejaVu Sans Mono")[#temporal_h]],
-    [Illustration stroke], [#text(font: "DejaVu Sans Mono")[#stroke_weight]],
-    [Illustration slant angle], [#text(font: "DejaVu Sans Mono")[#slant_degrees]°],
+    [Six-state coordinate], [#text(font: "DejaVu Sans Mono")[#state_coordinate]],
+    [Applied glyph weight], [#text(font: "DejaVu Sans Mono")[#illustration_stroke]],
+    [Applied glyph slant], [#text(font: "DejaVu Sans Mono")[#illustration_slant]°],
   )
 ]
 
@@ -76,7 +76,20 @@ The extended experimental state set is AURORA, SURGE, MEMINI, REDEO, VESPER, and
 
 The annual comparison samples both procedures at 18:30 Africa/Khartoum for every date in the selected year. Agreement, disagreement, and mean Jensen–Shannon divergence describe differences between the procedures; they do not establish predictive accuracy because neither model is compared against an independent ground-truth identity. For 2026, the winning state agrees on all 365 dates (agreement 1.000), while the mean probability divergence is 0.141 bits.
 
-At 20:19 Africa/Khartoum on 13 December 2026, the historical synthetic classifier selects REDEO (0.834), the Gaussian-hour rule selects VESPER (0.582), and the solar MLP selects NOX (0.990). The solar model's idealized solar elevation is −37.599°. The difference is preserved as an observed model disagreement; no classifier is forced to inherit another's label.
+At 20:19 Africa/Khartoum on 13 December 2026, the three procedures produce the following distinct outputs. The disagreement is preserved as an observation; no classifier is forced to inherit another's label.
+
+#align(center)[
+  #table(
+    columns: (2.1fr, 1fr, 0.8fr),
+    inset: 5pt, stroke: 0.35pt + rgb("#c9bdb4"),
+    [Procedure], [Selected state], [Probability],
+    [Historical softmax · 12 authored examples], [#historical_state], [#historical_probability],
+    [Deterministic Gaussian-hour rule], [#gaussian_state], [#gaussian_probability],
+    [Solar-geometry MLP · 4–16–6], [#solar_state], [#solar_probability],
+  )
+]
+
+The solar model's idealized elevation at this timestamp is −37.599°.
 
 The six state prototypes are hand-authored design controls, not inferred psychological traits.
 
