@@ -46,7 +46,7 @@
   #text(size: 9pt, fill: blue)[#note]
 ]
 
-#let bodytext = text(size: 11pt, fill: ink)
+#let bodytext(body) = text(size: 11pt, fill: ink)[#body]
 
 #frame("02")
 #heading("02", "The Question", "How can the heavens be described, measured, and interpreted?")
