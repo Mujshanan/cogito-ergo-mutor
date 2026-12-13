@@ -1,3 +1,13 @@
+# Editorial status — presentation scope
+
+**Current deliverable:** a short, unified visual presentation titled *The Celestial Order — De Ordine Caelesti*, within *COGITO ERGO MUTOR — The Sentient Manuscript*.
+
+This file is retained as provisional research scaffolding only. Its chapter outline is **not** the current production plan and should not be expanded into book chapters unless the user explicitly reopens that scope. The immediate content deliverable is the presentation storyboard at [presentation-storyboard.md](presentation-storyboard.md).
+
+The source register and existing mathematical-foundations draft remain research notes. They are not a commitment to produce a book.
+
+---
+
 # *The Celestial Order* — *De Ordine Caelesti*
 ## Source-aligned chapter plan
 
