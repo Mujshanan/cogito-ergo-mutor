@@ -53,7 +53,7 @@ A frozen edition derives its state from SOURCE_DATE_EPOCH. A live edition uses t
 
 = Experimentum
 
-The tiny three-class classifier selects the manuscript's present identity. Its training corpus contains twelve synthetic examples authored for this artwork; the probabilities are model outputs, not measurements of consciousness.
+The historical three-class classifier selects the identity in this legacy edition. Its training corpus contains twelve synthetic examples authored for this artwork; the probabilities are model outputs, not measurements of consciousness. This archived model is retained to make the transition between editions inspectable.
 
 #align(center)[
   #text(font: "Sentient", size: 22pt, weight: "regular", fill: rgb("#873b32"))[#identity]
@@ -65,7 +65,13 @@ The tiny three-class classifier selects the manuscript's present identity. Its t
   )
 ]
 
-The full probability vector continuously conditions the custom letterforms, rather than merely choosing a label. MetaFont applies the resulting pen width, horizontal scale, and slant to the glyph outlines.
+The full probability vector continuously conditions the custom letterforms, rather than merely choosing a label. In this legacy edition, MetaFont applies the resulting pen width, horizontal scale, and slant to the glyph outlines.
+
+= Six-State Classifier Experiment
+
+The extended experimental state set is AURORA, SURGE, MEMINI, REDEO, VESPER, and NOX. Two six-state conditioning procedures are evaluated independently: a deterministic Gaussian-affinity rule over local-hour centres, and a seeded 4–16–6 multilayer perceptron distilled from idealized solar-elevation soft labels for Khartoum. The MLP uses four trigonometric solar-geometry features, a hyperbolic-tangent hidden layer, and a softmax output. Its weights are stored in the repository with seed 42. The six-state glyph profiles specify stroke weight, slant, solar-terminal treatment, and spacing; probability-weighted mixtures produce continuous construction parameters.
+
+The annual comparison samples both procedures at 18:30 Africa/Khartoum for every date in the selected year. Agreement, disagreement, and mean Jensen–Shannon divergence describe differences between the procedures; they do not establish predictive accuracy because neither model is compared against an independent ground-truth identity. A separate night check records the disagreement between the historical synthetic classifier and the solar-conditioned model rather than forcing their outputs to coincide.
 
 #align(center)[
   #table(
