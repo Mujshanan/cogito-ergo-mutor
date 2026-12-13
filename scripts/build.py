@@ -6,6 +6,7 @@ import argparse
 import calendar
 import hashlib
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -177,11 +178,19 @@ def main() -> None:
     day_fraction = dt.day / calendar.monthrange(dt.year, dt.month)[1]
     decimal_hour = dt.hour + dt.minute / 60 + dt.second / 3600
     tod = decimal_hour / 24
-    h = (0.8 * tod + 0.5 * (day_of_year / 365.2422)) / 1.3
     timestamp = dt.isoformat(timespec="seconds")
-    historical_result = legacy_synthetic_softmax(tod, day_fraction)
-    gaussian_result = gaussian_hour(decimal_hour)
-    solar_result = solar_mlp(day_of_year, decimal_hour)
+    # The three-model comparison is a fixed historical exhibit, not a live
+    # prediction: all rows refer to the same 20:19 Africa/Khartoum observation.
+    exhibit_day = datetime(2026, 12, 13, 20, 19, tzinfo=TZ)
+    exhibit_doy = exhibit_day.timetuple().tm_yday
+    exhibit_hour = exhibit_day.hour + exhibit_day.minute / 60
+    exhibit_tod = exhibit_hour / 24
+    exhibit_day_fraction = exhibit_day.day / calendar.monthrange(
+        exhibit_day.year, exhibit_day.month
+    )[1]
+    historical_result = legacy_synthetic_softmax(exhibit_tod, exhibit_day_fraction)
+    gaussian_result = gaussian_hour(exhibit_hour)
+    solar_result = solar_mlp(exhibit_doy, exhibit_hour)
     model_result = gaussian_result if args.model == "gaussian" else solar_result
     selected_identity = args.identity or model_result["chosen_state"]
     blended = dict(model_result["blended_parameters"])
