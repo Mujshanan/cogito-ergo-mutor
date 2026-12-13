@@ -90,8 +90,8 @@
   #circle(radius: 2.12in, stroke: none)
   #place(center + top)[#circle(radius: 0.045in, fill: red, stroke: none)]
   #place(center + bottom)[#circle(radius: 0.045in, fill: red, stroke: none)]
-  #place(center + left)[#circle(radius: 0.045in, fill: red, stroke: none)]
-  #place(center + right)[#circle(radius: 0.045in, fill: red, stroke: none)]
+  #place(left)[#circle(radius: 0.045in, fill: red, stroke: none)]
+  #place(right)[#circle(radius: 0.045in, fill: red, stroke: none)]
 ]
 
 // Marginal labels and folio.
