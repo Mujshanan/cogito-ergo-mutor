@@ -56,7 +56,7 @@ A frozen edition derives its state from SOURCE_DATE_EPOCH. A live edition uses t
 The tiny three-class classifier selects the manuscript's present identity. Its training corpus contains twelve synthetic examples authored for this artwork; the probabilities are model outputs, not measurements of consciousness.
 
 #align(center)[
-  #text(size: 20pt, weight: "bold", fill: rgb("#873b32"))[#identity]
+  #text(font: "Sentient", size: 22pt, weight: "regular", fill: rgb("#873b32"))[#identity]
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 4pt,
     [SURGE], [#p_surge],
