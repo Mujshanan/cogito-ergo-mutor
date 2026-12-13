@@ -106,6 +106,8 @@ def train(steps=700, rate=0.35):
             for j in range(3): w[k][j]-=rate*g[k][j]
     return w
 def predict(tod,day_fraction):
+    if not (0.0 <= tod <= 1.0 and 0.0 <= day_fraction <= 1.0):
+        raise ValueError("Classifier inputs must be normalized to [0, 1].")
     old=legacy_synthetic_softmax(tod,day_fraction)
     p=old["probabilities"]
     return {"identity":old["chosen_state"],"probabilities":p,
