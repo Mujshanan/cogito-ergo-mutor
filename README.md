@@ -5,6 +5,8 @@
 
 An experimental, scholarly-looking manuscript that records its own build time and transforms its generative lettering and illustration between editions.
 
+![First-page preview of The Sentient Manuscript](preview/cover.png)
+
 ## Production architecture
 
 The project uses four essential tools:
