@@ -28,6 +28,10 @@ SOURCE_FILES = (
     "run_pipeline.py",
     "scripts/build.py",
     "engine/classifier.py",
+    "engine/state_profiles.json",
+    "engine/solar_mlp_weights.json",
+    "scripts/train_solar_mlp.py",
+    "scripts/compare_classifiers.py",
     "metafont/sentient.mf",
     "metapost/temporal_scene.mp",
     "typst/main.typ",
@@ -85,6 +89,9 @@ def write_manifest(dt: datetime, mode: str, state: dict, target: Path) -> None:
     artifacts = []
     candidates = (
         BUILD / "state.json",
+        BUILD / "edition_record.json",
+        BUILD / "classifier_comparison.json",
+        BUILD / "rule_vs_solar_annual.png",
         BUILD / "temporal_state.mp",
         BUILD / "temporal_params.mf",
         BUILD / "temporal_scene-1.eps",
