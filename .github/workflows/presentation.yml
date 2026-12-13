@@ -42,7 +42,7 @@ jobs:
       - name: Upload presentation preview
         uses: actions/upload-artifact@v4
         with:
-          name: celestial-order-frontispiece
+          name: celestial-order-portrait-presentation
           path: |
             output/celestial-order-frontispiece.pdf
             preview/frontispiece.png
