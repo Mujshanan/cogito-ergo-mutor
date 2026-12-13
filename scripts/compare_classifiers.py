@@ -15,6 +15,11 @@ def js_divergence(pmap,qmap):
     def kl(a,b): return sum(x*math.log2(x/y) for x,y in zip(a,b) if x>0)
     return 0.5*kl(p,m)+0.5*kl(q,m)
 
+def report_result(result):
+    return {**result,
+      "probabilities":{k:round(v,3) for k,v in result["probabilities"].items()},
+      "blended_parameters":{k:round(v,3) for k,v in result["blended_parameters"].items()}}
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--year",type=int,default=2026)
@@ -35,13 +40,14 @@ def main():
         divergences.append(div)
         rows.append({"date":d.isoformat(),"day_of_year":doy,
           "rule_state":rule["chosen_state"],"solar_state":solar["chosen_state"],
-          "agreement":same,"js_divergence":div,
-          "rule_probabilities":rule["probabilities"],"solar_probabilities":solar["probabilities"]})
+          "agreement":same,"js_divergence":round(div,3),
+          "rule_probabilities":{k:round(v,3) for k,v in rule["probabilities"].items()},
+          "solar_probabilities":{k:round(v,3) for k,v in solar["probabilities"].items()}})
         d+=timedelta(days=1)
     total=len(rows)
     metrics={"year":args.year,"timezone":"Africa/Khartoum","fixed_local_time":"18:30",
-      "samples":total,"agreement_rate":agree/total,"disagreement_rate":1-agree/total,
-      "mean_jensen_shannon_divergence_bits":sum(divergences)/total,
+      "samples":total,"agreement_rate":round(agree/total,3),"disagreement_rate":round(1-agree/total,3),
+      "mean_jensen_shannon_divergence_bits":round(sum(divergences)/total,3),
       "interpretation":"Model divergence only; no independent ground-truth accuracy claim."}
     night_date=date.fromisoformat(args.night_date)
     hh,mm=map(int,args.night_time.split(":"))
@@ -50,7 +56,7 @@ def main():
     rule=gaussian_hour(hour); solar=solar_mlp(doy,hour)
     tod=hour/24; legacy=legacy_synthetic_softmax(tod,night_date.day/31)
     metrics["night_check"]={"timestamp":f"{night_date.isoformat()}T{args.night_time}:00+02:00",
-      "timezone":"Africa/Khartoum","gaussian_rule":rule,"solar_mlp":solar,
+      "timezone":"Africa/Khartoum","gaussian_rule":report_result(rule),"solar_mlp":report_result(solar),
       "historical_synthetic_softmax":legacy,
       "disagreement":{"rule_vs_solar":rule["chosen_state"]!=solar["chosen_state"],
        "historical_REDEO_vs_solar_NOX_or_VESPER":
