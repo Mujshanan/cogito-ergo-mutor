@@ -50,6 +50,15 @@ jobs:
           grep -q '"source_sha256"' build/run_manifest.json
       - name: Run tests
         run: python -m pytest -q
+      - name: Rebuild the 20:19 Africa/Khartoum night edition
+        run: |
+          python run_pipeline.py --mode live --timestamp '2026-12-13T20:19:00+02:00' --output output/night-check.pdf
+          pdftotext -layout output/night-check.pdf output/night-check.txt
+          grep -q 'Chosen state: NOX' output/night-check.txt
+      - name: Restore the canonical frozen edition
+        env:
+          SOURCE_DATE_EPOCH: '1797185940'
+        run: python run_pipeline.py --mode frozen
       - name: Run six-state annual comparison and night check
         run: python scripts/compare_classifiers.py --year 2026 --hour 18.5
       - name: Render first-page media preview
