@@ -19,7 +19,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y \
             texlive-xetex texlive-metapost texlive-latex-extra \
-            texlive-fonts-recommended latexmk ghostscript poppler-utils qpdf
+            texlive-fonts-recommended texlive-font-utils latexmk ghostscript poppler-utils qpdf
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
