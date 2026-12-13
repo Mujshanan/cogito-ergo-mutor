@@ -219,7 +219,8 @@ def main() -> None:
         f"#let p_memini = {model_result['probabilities']['MEMINI']:.12f}\n"
         f"#let p_redeo = {model_result['probabilities']['REDEO']:.12f}\n"
         f"#let glyph_width = {glyph['width_scale']:.12f}\n"
-        f"#let glyph_slant = {glyph['slant_tangent']:.12f}\n",
+        f"#let glyph_slant = {glyph['slant_tangent']:.12f}\n"
+        f"#let glyph_stroke_scale = {glyph['stroke_scale']:.12f}\n",
         encoding="utf-8",
     )
 
