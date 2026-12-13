@@ -7,13 +7,14 @@ An experimental, scholarly-looking manuscript that records its own build time an
 
 ## Production architecture
 
-The project uses three core tools:
+The project uses four essential tools:
 
 - **Typst** — manuscript structure, typography, page layout, and final PDF generation.
 - **MetaPost** — generative vector illustrations and temporal compositions.
-- **Python** — clock interpretation, temporal state, deterministic orchestration, and validation.
+- **MetaFont** — generative construction of the manuscript's custom letterforms; it is a required artistic subsystem.
+- **Python** — clock interpretation, a tiny deterministic ML classifier, phrase selection, orchestration, and validation.
 
-MetaFont is reserved as an optional experimental typography subsystem. It is not required to build the current manuscript.
+The intended pipeline is Python state/model -> MetaFont-generated lettering and MetaPost illustrations -> Typst publication. The MetaFont-to-OpenType conversion and Typst integration are the next engineering gate; they are not yet claimed as complete.
 
 ## What the current prototype does
 
@@ -22,6 +23,7 @@ MetaFont is reserved as an optional experimental typography subsystem. It is not
 - Supports a frozen build using `SOURCE_DATE_EPOCH` and a live build using the current clock.
 - Writes one state record and feeds the same parameters to MetaPost and Typst.
 - Embeds the build timestamp, temporal parameter, stroke weight, and slant as selectable text.
+- Trains and evaluates a tiny three-class softmax-regression model from 12 synthetic examples, selecting SURGE, MEMINI, or REDEO and recording all three probabilities.
 - Builds and checks the PDF in GitHub Actions.
 
 This is a **static PDF per build**. Python and MetaPost do not execute inside a PDF reader. The document does not continuously change after it is opened. Optional-content layers and other reader interactions remain future work, subject to compatibility tests.
@@ -76,9 +78,10 @@ The previous XeLaTeX source is retained temporarily as a migration reference; it
 1. **v0.1** — timestamped manuscript and temporal MetaPost illustration.
 2. **v0.2** — six precomputed visual states.
 3. **v0.3** — optional-content PDF layers and reader compatibility tests.
-4. **v0.4** — optional MetaFont lettering experiments.
-5. **v1.0** — documented, reproducible digital-art publication.
+4. **v0.4** — MetaFont glyph design and font conversion to a Typst-compatible OpenType font.
+5. **v0.5** — ML-conditioned glyph parameters and classifier-selected manuscript text.
+6. **v1.0** — documented, reproducible digital-art publication.
 
 ## Status
 
-Typst migration in progress. The CI build is the integration check. Reproducibility, typography, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
+Typst migration and tiny identity-model integration in progress. MetaFont is a required subsystem, but its generated font is not yet wired into the publication build. The CI build is the integration check. Reproducibility, typography, accessibility, and PDF-layer behaviour must be independently tested before being described as verified.
