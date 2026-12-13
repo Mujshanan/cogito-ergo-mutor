@@ -175,9 +175,7 @@ def main() -> None:
             raise SystemExit("--timestamp must include a UTC offset.")
         dt = parsed.astimezone(TZ)
     day_of_year = dt.timetuple().tm_yday
-    day_fraction = dt.day / calendar.monthrange(dt.year, dt.month)[1]
     decimal_hour = dt.hour + dt.minute / 60 + dt.second / 3600
-    tod = decimal_hour / 24
     timestamp = dt.isoformat(timespec="seconds")
     # The three-model comparison is a fixed historical exhibit, not a live
     # prediction: all rows refer to the same 20:19 Africa/Khartoum observation.
