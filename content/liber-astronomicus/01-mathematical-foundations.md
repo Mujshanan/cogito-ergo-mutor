@@ -1,6 +1,7 @@
-# Part I — Mathematical foundations
+# Part I — The language of order
+## Mathematical foundations in *The Celestial Order*
 
-## Source map and editorial status
+### Source map and editorial status
 
 This opening part follows al-Biruni's first 119 questions. The broad division is independently confirmed by Sonja Brentjes: geometry and arithmetic, including algebra, occupy questions 1–119; the later astronomical survey begins at question 120. Wright's 1934 table of contents further divides the opening material into geometry (questions 1–71) and arithmetic (questions 72–119).
 
@@ -11,6 +12,12 @@ This opening part follows al-Biruni's first 119 questions. The broad division is
 - **Arabic witness:** British Library Or. 8349, reproduced in Wright's facsimile edition.
 
 The question ranges and subject headings are source-based. The explanatory prose and exercises below are modern editorial additions, not a translation. Exact Arabic wording, question-by-question boundaries, and folio references remain to be collated.
+
+## The role of this part in the volume
+
+*The Celestial Order* begins not with planets or predictions, but with the mathematical language through which celestial configurations can be described. Geometry supplies magnitude, shape, direction, and angular relations; arithmetic supplies number, proportion, and calculation. These foundations make the later treatment of the celestial sphere and planetary models intelligible.
+
+This is the volume's first movement: **the language of order**. It is an editorial description of the role played by the opening questions, not a phrase attributed to al-Biruni.
 
 ---
 
@@ -56,7 +63,7 @@ Ratios and proportions are indispensable to mathematical astronomy. Al-Biruni's 
 For a circle of radius $r$, modern notation expresses the circumference and area as
 
 \[
-C=2\pi r, \qquad A=\pi r^2.
+C=2\\pi r, \\qquad A=\\pi r^2.
 \]
 
 These formulas are included here as modern mathematical notation. They should not be mistaken for a verbatim statement of al-Biruni's procedure. The historical discussion should explain the numerical approximation and geometrical reasoning actually used in the source.
@@ -87,7 +94,13 @@ The geometry section also includes definitions of solids, conic sections, great 
 
 These terms should be introduced historically. Modern trigonometric notation may be added in a parallel column, but must not erase differences between medieval definitions, conventions, and modern functions.
 
-## 7. What this chapter does not claim
+## 7. From geometrical language to the heavens
+
+The next movement of the volume will apply mathematical language to the architecture of the heavens: the celestial sphere, horizon, meridian, ecliptic, zodiac, and historical planetary models. Those subjects belong to the later source sequence and must not be imported prematurely into this chapter.
+
+The transition is conceptual rather than a claim that the opening questions already contain the complete later theory. Geometry makes celestial measurement possible; the later questions show how that mathematical language is applied.
+
+## 8. What this chapter does not claim
 
 This chapter does not attribute the complete modern theory of trigonometry or spherical astronomy to the opening questions. Those subjects must be introduced in the context and sequence in which the source presents them.
 
