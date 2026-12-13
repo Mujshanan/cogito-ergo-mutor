@@ -1,5 +1,5 @@
 # Part I — The language of order
-## Mathematical foundations in *The Celestial Order*
+## Mathematical foundations in *The Celestial Order* (*De Ordine Caelesti*)
 
 ### Source map and editorial status
 
