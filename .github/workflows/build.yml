@@ -60,7 +60,23 @@ jobs:
         run: |
           python run_pipeline.py --mode live --timestamp '2026-12-13T20:19:00+02:00' --output output/night-check.pdf
           pdftotext -layout output/night-check.pdf output/night-check.txt
-          grep -q 'Chosen state: NOX' output/night-check.txt
+          python - <<'PY'
+          import re
+          from pathlib import Path
+
+          extracted = Path("output/night-check.txt").read_text(encoding="utf-8")
+          normalized = re.sub(r"\\s+", " ", extracted)
+          if not re.search(r"Chosen state:\\s*NOX\\b", normalized):
+              raise SystemExit(
+                  "Night-edition PDF does not contain the expected NOX state. "
+                  "Extracted edition-record lines:\\n"
+                  + "\\n".join(
+                      line for line in extracted.splitlines()
+                      if "Chosen" in line or "NOX" in line
+                  )
+              )
+          print("Night-edition PDF confirms chosen state NOX.")
+          PY
       - name: Run six-state annual comparison and night check
         run: python scripts/compare_classifiers.py --year 2026 --hour 18.5
       - name: Restore the canonical frozen edition
