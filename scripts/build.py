@@ -78,7 +78,7 @@ def main() -> None:
         encoding="utf-8",
     )
     (BUILD / "temporal_params.mf").write_text(
-        f"pen_w# := {0.45 + 0.55 * h:.12f}pt#;\\n", encoding="utf-8"
+        f"pen_w# := {0.45 + 0.55 * h:.12f}pt#;\n", encoding="utf-8"
     )
     (TYPST / "state.typ").write_text(
         f'#let build_timestamp = "{timestamp}"\n'
@@ -86,7 +86,7 @@ def main() -> None:
         f"#let temporal_h = {h:.12f}\n"
         f"#let stroke_weight = {stroke_weight:.12f}\n"
         f"#let slant_degrees = {slant:.12f}\n"
-        f'#let identity = "{identity["identity"]}"\\n'
+        f'#let identity = "{identity["identity"]}"\n'
         f"#let p_surge = {identity['probabilities']['SURGE']:.12f}\n"
         f"#let p_memini = {identity['probabilities']['MEMINI']:.12f}\n"
         f"#let p_redeo = {identity['probabilities']['REDEO']:.12f}\n",
