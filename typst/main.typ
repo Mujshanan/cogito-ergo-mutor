@@ -43,9 +43,9 @@ The solar figure is parameterized by a normalized temporal coordinate $h in [0, 
 #align(center)[
   #table(
     columns: (1fr, 1fr), stroke: none, inset: 5pt,
-    [Temporal coordinate], [#text(font: "Libertinus Mono")[#temporal_h]],
-    [Illustration stroke], [#text(font: "Libertinus Mono")[#stroke_weight]],
-    [Illustration slant angle], [#text(font: "Libertinus Mono")[#slant_degrees]°],
+    [Temporal coordinate], [#text(font: "DejaVu Sans Mono")[#temporal_h]],
+    [Illustration stroke], [#text(font: "DejaVu Sans Mono")[#stroke_weight]],
+    [Illustration slant angle], [#text(font: "DejaVu Sans Mono")[#slant_degrees]°],
   )
 ]
 
@@ -74,7 +74,9 @@ The probabilities are a declared conditioning signal: they select the manuscript
 
 The extended experimental state set is AURORA, SURGE, MEMINI, REDEO, VESPER, and NOX. Two six-state conditioning procedures are evaluated independently: a deterministic Gaussian-affinity rule over local-hour centres, and a seeded 4–16–6 multilayer perceptron distilled from idealized solar-elevation soft labels for Khartoum. The MLP uses four trigonometric solar-geometry features, a hyperbolic-tangent hidden layer, and a softmax output. Its weights are stored in the repository with seed 42. The six-state glyph profiles specify stroke weight, slant, solar-terminal treatment, and spacing; probability-weighted mixtures produce continuous construction parameters.
 
-The annual comparison samples both procedures at 18:30 Africa/Khartoum for every date in the selected year. Agreement, disagreement, and mean Jensen–Shannon divergence describe differences between the procedures; they do not establish predictive accuracy because neither model is compared against an independent ground-truth identity. For 2026, the winning state agrees on all 365 dates (agreement 1.000), while the mean probability divergence is 0.141 bits.\n\nAt 20:19 Africa/Khartoum on 13 December 2026, the historical synthetic classifier selects REDEO (0.834), the Gaussian-hour rule selects VESPER (0.582), and the solar MLP selects NOX (0.990). The solar model's idealized solar elevation is −37.599°. The difference is preserved as an observed model disagreement; no classifier is forced to inherit another's label.
+The annual comparison samples both procedures at 18:30 Africa/Khartoum for every date in the selected year. Agreement, disagreement, and mean Jensen–Shannon divergence describe differences between the procedures; they do not establish predictive accuracy because neither model is compared against an independent ground-truth identity. For 2026, the winning state agrees on all 365 dates (agreement 1.000), while the mean probability divergence is 0.141 bits.
+
+At 20:19 Africa/Khartoum on 13 December 2026, the historical synthetic classifier selects REDEO (0.834), the Gaussian-hour rule selects VESPER (0.582), and the solar MLP selects NOX (0.990). The solar model's idealized solar elevation is −37.599°. The difference is preserved as an observed model disagreement; no classifier is forced to inherit another's label.
 
 The six state prototypes are hand-authored design controls, not inferred psychological traits.
 
@@ -123,7 +125,6 @@ The manuscript retains an edition record containing the timezone, timestamp, sel
 #box(width: 100%, inset: 7pt, stroke: 0.5pt + rgb("#b9aaa0"))[
   #text(size: 8pt, weight: "semibold")[EDITION RECORD — #model_id]
   #edition_record_block
-  #text(size: 7pt)[SHA-256: #edition_hash]
 ]
 
 = Observationes
