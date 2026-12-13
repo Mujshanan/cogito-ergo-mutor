@@ -17,7 +17,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from engine.classifier import predict
+from engine.classifier import GLYPH_PROFILES, LABELS, predict
 
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
@@ -98,7 +98,7 @@ def write_manifest(dt: datetime, mode: str, state: dict, target: Path) -> None:
     for path in candidates:
         if path.is_file():
             artifacts.append({
-                "path": path.relative_to(ROOT).as_posix(),
+                "path": path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else str(path),
                 "size_bytes": path.stat().st_size,
                 "sha256": sha256(path),
             })
@@ -133,9 +133,19 @@ def write_manifest(dt: datetime, mode: str, state: dict, target: Path) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("frozen", "live"), default="frozen")
+    parser = argparse.ArgumentParser(
+        description="Generate The Sentient Manuscript PDF and provenance manifest."
+    )
+    parser.add_argument("--mode", choices=("frozen", "live"), default="frozen",
+                        help="Use a reproducible timestamp or the current local time.")
+    parser.add_argument("--identity", choices=LABELS,
+                        help="Override the classifier's winning identity.")
+    parser.add_argument("--output", type=Path,
+                        default=OUTPUT / "sentient-manuscript.pdf",
+                        help="Destination PDF path (default: output/sentient-manuscript.pdf).")
     args = parser.parse_args()
+    target = args.output.expanduser()
+    target = target.resolve() if target.is_absolute() else (ROOT / target).resolve()
 
     required = ("mpost", "epstopdf", "pdftocairo", "typst", "mftrace")
     missing = [name for name in required if shutil.which(name) is None]
@@ -154,8 +164,14 @@ def main() -> None:
     temporal_stroke = 0.5 + 1.5 * h
     temporal_slant = -12 + 24 * h
     timestamp = dt.strftime("%Y-%m-%d %H:%M:%S %Z")
-    identity = predict(tod, day_fraction)
-    glyph = identity["glyph_parameters"]
+    model_result = predict(tod, day_fraction)
+    selected_identity = args.identity or model_result["identity"]
+    if args.identity:
+        profile = GLYPH_PROFILES[selected_identity]
+        glyph = {"stroke_scale": profile[0], "width_scale": profile[1],
+                 "slant_tangent": profile[2]}
+    else:
+        glyph = model_result["glyph_parameters"]
 
     # The complete classifier probability vector, not just its winning label,
     # continuously controls the MetaFont pen, width, and slant.
@@ -167,12 +183,14 @@ def main() -> None:
         "temporal_h": round(h, 12),
         "temporal_stroke_weight": round(temporal_stroke, 12),
         "temporal_slant_degrees": round(temporal_slant, 12),
-        "identity": identity["identity"],
-        "identity_probabilities": identity["probabilities"],
-        "identity_model": identity["model"],
-        "training_examples": identity["training_examples"],
-        "training_data": identity["training_data"],
-        "training_data_sha256": identity["training_data_sha256"],
+        "identity": selected_identity,
+        "identity_classifier_prediction": model_result["identity"],
+        "identity_override": args.identity,
+        "identity_probabilities": model_result["probabilities"],
+        "identity_model": model_result["model"],
+        "training_examples": model_result["training_examples"],
+        "training_data": model_result["training_data"],
+        "training_data_sha256": model_result["training_data_sha256"],
         "glyph_parameters": glyph,
         "metafont_pen_width_pt": round(pen_width_pt, 12),
     }
@@ -196,10 +214,10 @@ def main() -> None:
         f"#let temporal_h = {h:.12f}\n"
         f"#let stroke_weight = {temporal_stroke:.12f}\n"
         f"#let slant_degrees = {temporal_slant:.12f}\n"
-        f'#let identity = "{identity["identity"]}"\n'
-        f"#let p_surge = {identity['probabilities']['SURGE']:.12f}\n"
-        f"#let p_memini = {identity['probabilities']['MEMINI']:.12f}\n"
-        f"#let p_redeo = {identity['probabilities']['REDEO']:.12f}\n"
+        f'#let identity = "{selected_identity}"\n'
+        f"#let p_surge = {model_result['probabilities']['SURGE']:.12f}\n"
+        f"#let p_memini = {model_result['probabilities']['MEMINI']:.12f}\n"
+        f"#let p_redeo = {model_result['probabilities']['REDEO']:.12f}\n"
         f"#let glyph_width = {glyph['width_scale']:.12f}\n"
         f"#let glyph_slant = {glyph['slant_tangent']:.12f}\n",
         encoding="utf-8",
@@ -236,7 +254,7 @@ def main() -> None:
         cwd=BUILD, env=env,
     )
 
-    target = OUTPUT / "sentient-manuscript.pdf"
+    target.parent.mkdir(parents=True, exist_ok=True)
     run(
         ["typst", "compile", "--root", str(ROOT),
          "--font-path", str(font_dir), str(TYPST / "main.typ"), str(target)],
@@ -246,7 +264,7 @@ def main() -> None:
         raise SystemExit("Typst did not produce a non-empty PDF.")
     write_manifest(dt, args.mode, state, target)
     print(
-        f"Built {target} ({timestamp}; identity={identity['identity']}; "
+        f"Built {target} ({timestamp}; identity={selected_identity}; "
         f"mode={args.mode})"
     )
 
