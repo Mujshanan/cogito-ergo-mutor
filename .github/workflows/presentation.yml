@@ -36,9 +36,10 @@ jobs:
           typst compile presentation/frontispiece.typ output/celestial-order-frontispiece.pdf
           typst compile presentation/panels.typ output/celestial-order-panels.pdf
           pdftoppm -f 1 -l 1 -png -r 120 -singlefile output/celestial-order-frontispiece.pdf preview/frontispiece
-          pdftoppm -f 1 -l 10 -png -r 100 output/celestial-order-panels.pdf preview/panel
+          pdftoppm -f 1 -l 7 -png -r 100 output/celestial-order-panels.pdf preview/panel
           pdfinfo output/celestial-order-frontispiece.pdf
           pdfinfo output/celestial-order-panels.pdf
+          test "$(pdfinfo output/celestial-order-panels.pdf | awk '/^Pages:/ {print $2}')" = "7"
       - name: Upload presentation preview
         uses: actions/upload-artifact@v4
         with:
