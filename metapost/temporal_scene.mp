@@ -8,7 +8,7 @@ outputtemplate := "temporal_scene-%c.eps";
 beginfig(1);
   numeric ang, sw;
   pair sun;
-  ang := 180*(1-h);
+  ang := 180*(1-state_coordinate);
   sun := 50*(cosd ang, sind ang) + (0,-20);
   sw := stroke_weight;
 
