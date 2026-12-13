@@ -61,12 +61,28 @@ Live edition:
 python3 run_pipeline.py --mode live
 ```
 
-Choose a specific manuscript identity (this overrides the classifier's winning label and uses that identity's authored glyph profile):
+Choose the conditioning model (the default is the solar MLP):
 
 ```bash
+python3 run_pipeline.py --model solar_mlp
+python3 run_pipeline.py --model gaussian
+```
+
+Rebuild a fixed edition timestamp, including the regression timestamp used in CI:
+
+```bash
+python3 run_pipeline.py --mode live --timestamp '2026-12-13T20:19:00+02:00' --output editions/night-check.pdf
+```
+
+Choose a specific manuscript identity (this overrides the model's winning label and uses that identity's authored glyph profile):
+
+```bash
+python3 run_pipeline.py --identity AURORA
 python3 run_pipeline.py --identity SURGE
 python3 run_pipeline.py --identity MEMINI
 python3 run_pipeline.py --identity REDEO
+python3 run_pipeline.py --identity VESPER
+python3 run_pipeline.py --identity NOX
 ```
 
 Choose a custom PDF destination:
@@ -126,4 +142,4 @@ An optional Matplotlib-based experiment lives in `prototype/`. It explores six t
 
 ## Status
 
-The probability-conditioned glyph pipeline and provenance manifest are implemented on the development branch. They are not yet verified by a successful CI build. MetaFont compilation, TTF conversion, Typst font discovery, visual fidelity, PDF embedding, and frozen-build reproducibility remain explicit validation gates.
+The six-state model-selection build, canonical hashed edition record, annual classifier-comparison experiment, and fixed-time night-edition regression are implemented on the development branch. Their acceptance remains conditional on the current CI run and the visual/font checks. MetaFont compilation, TTF conversion, Typst font discovery, visual fidelity, PDF embedding, and frozen-build reproducibility remain explicit validation gates.
