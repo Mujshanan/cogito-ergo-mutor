@@ -1,0 +1,44 @@
+name: Build The Celestial Order presentation
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "presentation/**"
+      - ".github/workflows/presentation.yml"
+  pull_request:
+    paths:
+      - "presentation/**"
+      - ".github/workflows/presentation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontispiece:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Typst CLI
+        run: |
+          curl -fsSLo /tmp/typst.tar.xz https://github.com/typst/typst/releases/download/v0.15.1/typst-x86_64-unknown-linux-musl.tar.xz
+          echo "a6d077d0a95eed5a2eba715b2dae06be954f624ccbf85758a03f389ded33118c  /tmp/typst.tar.xz" | sha256sum --check
+          mkdir -p /tmp/typst
+          tar -xJf /tmp/typst.tar.xz --strip-components=1 -C /tmp/typst
+          sudo install -m 0755 /tmp/typst/typst /usr/local/bin/typst
+          typst --version
+      - name: Compile frontispiece
+        run: |
+          mkdir -p output preview
+          typst compile presentation/frontispiece.typ output/celestial-order-frontispiece.pdf
+          pdftoppm -f 1 -l 1 -png -r 120 -singlefile output/celestial-order-frontispiece.pdf preview/frontispiece
+          pdfinfo output/celestial-order-frontispiece.pdf
+      - name: Upload presentation preview
+        uses: actions/upload-artifact@v4
+        with:
+          name: celestial-order-frontispiece
+          path: |
+            output/celestial-order-frontispiece.pdf
+            preview/frontispiece.png
+          if-no-files-found: error
