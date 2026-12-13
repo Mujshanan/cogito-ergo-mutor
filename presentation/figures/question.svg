@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440">
+<g fill="none" stroke-linecap="round"><circle cx="350" cy="220" r="150" stroke="#2b241e" stroke-width="2.4"/><circle cx="350" cy="220" r="132" stroke="#ad8b55" stroke-width="1.4"/><path d="M160 220H540M350 30V410" stroke="#536675" stroke-width="1.5"/><path d="M242 112L458 328" stroke="#873b32" stroke-width="1.5"/><circle cx="350" cy="220" r="5" fill="#873b32" stroke="none"/></g>
+<g fill="#536675" font-family="serif" font-size="17"><text x="350" y="24" text-anchor="middle">observation</text><text x="560" y="226">measure</text><text x="350" y="432" text-anchor="middle">model</text></g></svg>
