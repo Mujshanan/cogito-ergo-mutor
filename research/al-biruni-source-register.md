@@ -2,7 +2,11 @@
 
 ## Editorial purpose
 
-This register establishes the textual and bibliographical basis for the *Liber Astronomicus* section of **COGITO ERGO MUTOR — The Sentient Manuscript**. The project is a modern, historically informed exposition. It is not a translation, critical edition, or substitute for the source.
+This register establishes the textual and bibliographical basis for **The Celestial Order — *De Ordine Caelesti***, a volume within **COGITO ERGO MUTOR — The Sentient Manuscript**. The volume is a unified, modern, historically informed exposition of the mathematical, observational, cosmographical, and astrological subjects represented in al-Biruni's *Kitab al-Tafhim*. It is not a translation, critical edition, or substitute for the source.
+
+Its governing question is: **How did scholars establish an ordered account of the heavens, and where did mathematical astronomy end and astrological interpretation begin?** The title and narrative structure are modern editorial choices, not titles or chapter divisions attributed to al-Biruni.
+
+See [the editorial charter](../content/liber-astronomicus/editorial-charter.md) for the volume's thesis, narrative architecture, source discipline, and visual identity.
 
 ## Principal witness and working edition
 
@@ -36,12 +40,12 @@ The Persian text must be treated as a distinct textual witness, not assumed to b
 
 The following question ranges and subjects are reported by Brentjes:
 
-| Questions | Main subject | Editorial treatment |
+| Questions | Main subject | Role in this volume |
 |---|---|---|
-| 1–119 | Geometry; arithmetic, including algebra | Mathematical foundations |
-| 120–235 | Ptolemaic structure of the universe and its concepts: celestial motion, horizon, meridian, cardinal points, ecliptic, solar apogee and mean motion, solar equation, zodiac, lunar mansions, epicycle, deferent, equant, node, anomaly, etc. | Mathematical astronomy and cosmography |
-| 236–241 | Geography | Geographic and terrestrial reference |
-| 242–530 | Astral subjects, combining astronomy and astrology; astrolabe construction; calendars; eclipses, parallax, conjunctions, months and years; planetary, house and divinatory judgments | Instruments, calendrics, and judicial astrology |
+| 1–119 | Geometry; arithmetic, including algebra | The language of order: mathematical foundations |
+| 120–235 | Ptolemaic structure of the universe and its concepts: celestial motion, horizon, meridian, cardinal points, ecliptic, solar apogee and mean motion, solar equation, zodiac, lunar mansions, epicycle, deferent, equant, node, anomaly, etc. | The architecture of the heavens |
+| 236–241 | Geography | Terrestrial reference for celestial observation |
+| 242–530 | Astral subjects, combining astronomy and astrology; astrolabe construction; calendars; eclipses, parallax, conjunctions, months and years; planetary, house and divinatory judgments | The heavens observed, measured, and interpreted |
 
 These are the source's large thematic blocks, not a claim that every topic occupies a separately titled chapter. Detailed subchapter boundaries must be checked against the actual question sequence in Wright and the manuscript.
 
@@ -55,7 +59,7 @@ These are the source's large thematic blocks, not a claim that every topic occup
 6. Preserve historical cosmology when describing it; explain modern astronomy separately rather than silently correcting the historical model.
 7. Treat astrological causal and predictive claims as historical doctrines, not established scientific results.
 8. Use short quotations only where necessary, with precise page references. Prefer paraphrase and analysis.
-9. Never claim that the modern chapter sequence is al-Biruni's own chapter structure.
+9. Never claim that the modern volume title or chapter sequence is al-Biruni's own.
 10. Record uncertainty, variant readings, and OCR defects in editorial notes.
 
 ## Citation keys and short forms
