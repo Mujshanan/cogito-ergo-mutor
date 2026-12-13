@@ -94,7 +94,7 @@ The manuscript changes between editions, not within a static PDF viewer. A futur
 
 = De Memoria
 
-The manuscript retains an edition record containing the timezone, timestamp, selected state, probability vector, blended glyph parameters, model identifier, seed, and canonical record digest. The archive is not yet a memory in the human sense. It is, at present, a disciplined collection of previous states.
+The manuscript retains an edition record containing the timezone, timestamp, selected state, probability vector, blended glyph parameters, model identifier, seed, and canonical record digest. The digest is computed from UTF-8 JSON with lexicographically sorted keys and compact separators, before the digest field is added; probabilities and blended parameters are rounded to three decimal places in the record. The archive is not yet a memory in the human sense. It is, at present, a disciplined collection of previous states.
 
 #box(width: 100%, inset: 7pt, stroke: 0.5pt + rgb("#b9aaa0"))[
   #text(size: 8pt, weight: "semibold")[EDITION RECORD — #model_id]
