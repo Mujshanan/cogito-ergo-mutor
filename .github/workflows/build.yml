@@ -31,7 +31,7 @@ jobs:
       - name: Build frozen Typst edition
         env:
           SOURCE_DATE_EPOCH: "1797185940"
-        run: python scripts/build.py --mode frozen
+        run: python run_pipeline.py --mode frozen
       - name: Validate PDF and extracted text
         run: |
           qpdf --check output/sentient-manuscript.pdf
