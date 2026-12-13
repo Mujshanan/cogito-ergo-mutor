@@ -82,11 +82,11 @@ def main() -> None:
         f'#let build_mode = "{args.mode}"\n'
         f"#let temporal_h = {h:.12f}\n"
         f"#let stroke_weight = {stroke_weight:.12f}\n"
-        f"#let slant_degrees = {slant:.12f}\\n"
+        f"#let slant_degrees = {slant:.12f}\n"
         f'#let identity = "{identity["identity"]}"\\n'
-        f"#let p_surge = {identity['probabilities']['SURGE']:.12f}\\n"
-        f"#let p_memini = {identity['probabilities']['MEMINI']:.12f}\\n"
-        f"#let p_redeo = {identity['probabilities']['REDEO']:.12f}\\n",
+        f"#let p_surge = {identity['probabilities']['SURGE']:.12f}\n"
+        f"#let p_memini = {identity['probabilities']['MEMINI']:.12f}\n"
+        f"#let p_redeo = {identity['probabilities']['REDEO']:.12f}\n",
         encoding="utf-8",
     )
 
