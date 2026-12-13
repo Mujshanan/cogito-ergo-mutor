@@ -43,16 +43,16 @@ python3 -m pip install -r requirements.txt
 Frozen edition:
 
 ```bash
-SOURCE_DATE_EPOCH=1797185940 python3 scripts/build.py --mode frozen
+SOURCE_DATE_EPOCH=1797185940 python3 run_pipeline.py --mode frozen
 ```
 
 Live edition:
 
 ```bash
-env -u SOURCE_DATE_EPOCH python3 scripts/build.py --mode live
+env -u SOURCE_DATE_EPOCH python3 run_pipeline.py --mode live
 ```
 
-The PDF is written to `output/sentient-manuscript.pdf`.
+The PDF is written to `output/sentient-manuscript.pdf`. A hashed run manifest is written to `build/run_manifest.json`.
 
 ## Tests
 
