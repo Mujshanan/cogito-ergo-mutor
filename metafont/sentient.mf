@@ -69,4 +69,22 @@ beginchar("O", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
   draw_glyph((5u,10u)..(9u,8u)..(10u,5u)..(9u,2u)..(5u,0u)..(1u,2u)..(0u,5u)..(1u,8u)..cycle);
 endchar;
 
+beginchar("A", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((0u,0u)--(5u,10u)--(10u,0u));
+  draw_glyph((2u,4u)--(8u,4u));
+endchar;
+
+beginchar("V", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((0u,10u)--(5u,0u)--(10u,10u));
+endchar;
+
+beginchar("P", 9u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((1u,0u)--(1u,10u)--(5u,10u)..(8u,9u)..(8u,6u)..(5u,5u)--(1u,5u));
+endchar;
+
+beginchar("X", 10u#*glyph_width + 10u#*abs(glyph_slant), 10u#, 0);
+  draw_glyph((0u,10u)--(10u,0u));
+  draw_glyph((0u,0u)--(10u,10u));
+endchar;
+
 end
