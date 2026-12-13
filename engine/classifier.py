@@ -1,10 +1,13 @@
-"""Tiny deterministic multinomial classifier for manuscript identity.
+"""Tiny deterministic classifier for the manuscript's generated identity.
 
-The training examples are deliberately synthetic and authored for this artwork.
-This is an experimental 3-class model, not a claim about human psychology.
+The synthetic corpus is authored for this artwork. The model is not a model
+of consciousness, personality, or human psychology. Its probability vector
+also continuously conditions MetaFont's glyph construction parameters.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import math
 
 LABELS = ("SURGE", "MEMINI", "REDEO")
@@ -16,6 +19,14 @@ TRAINING = (
     (0.10, 0.95, 1), (0.72, 0.75, 2), (0.50, 0.05, 0),
 )
 FEATURES = 3  # bias, time of day, day of month
+
+# (stroke multiplier, horizontal scale, MetaFont slant tangent).
+# These are artistic controls, not inferred psychological properties.
+GLYPH_PROFILES = {
+    "SURGE": (1.12, 1.06, 0.00),
+    "MEMINI": (0.92, 1.00, 0.00),
+    "REDEO": (1.00, 0.94, 0.12),
+}
 
 
 def _softmax(logits: list[float]) -> list[float]:
@@ -50,17 +61,31 @@ def predict(tod: float, day_fraction: float) -> dict:
         raise ValueError("Classifier inputs must be normalized to [0, 1].")
     weights = train()
     x = (1.0, tod, day_fraction)
-    probabilities = _softmax([
+    raw = _softmax([
         sum(wi * xi for wi, xi in zip(row, x)) for row in weights
     ])
-    winner = max(range(len(LABELS)), key=probabilities.__getitem__)
+    probabilities = {
+        label: round(raw[i], 12) for i, label in enumerate(LABELS)
+    }
+    winner = max(range(len(LABELS)), key=raw.__getitem__)
+
+    # Expected style is a continuous mixture of all three class profiles.
+    glyph_parameters = {
+        key: round(sum(raw[i] * GLYPH_PROFILES[label][j]
+                       for i, label in enumerate(LABELS)), 12)
+        for j, key in enumerate(
+            ("stroke_scale", "width_scale", "slant_tangent")
+        )
+    }
+    training_payload = json.dumps(TRAINING, separators=(",", ":"))
     return {
         "identity": LABELS[winner],
-        "probabilities": {
-            label: round(probabilities[i], 12)
-            for i, label in enumerate(LABELS)
-        },
-        "model": "softmax-regression-3x3-v1",
+        "probabilities": probabilities,
+        "glyph_parameters": glyph_parameters,
+        "model": "softmax-regression-3x3-v2",
         "training_examples": len(TRAINING),
         "training_data": "synthetic-artwork-corpus",
+        "training_data_sha256": hashlib.sha256(
+            training_payload.encode("utf-8")
+        ).hexdigest(),
     }
