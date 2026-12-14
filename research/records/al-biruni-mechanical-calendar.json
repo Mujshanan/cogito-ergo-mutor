@@ -1,0 +1,80 @@
+{
+  "schema": "cogito-historical-record-v1",
+  "record_id": "biruni-moon-box-or5593-f83v",
+  "record_type": "instrument_description",
+  "subject": "Al-Biruni's description of a geared lunar calendar (moon box)",
+  "historical_date": {
+    "value": null,
+    "precision": "unknown",
+    "basis": "The consulted manuscript catalogue and Hill study establish the work and its witnesses but do not establish a precise composition date for this instrument description."
+  },
+  "location": null,
+  "source_work": {
+    "author": "Abu al-Rayhan Muhammad ibn Ahmad al-Biruni",
+    "title": "Kitab Isti'ab al-wujuh al-mumkina fi sanat al-asturlab",
+    "work_relationship": "A treatise on astrolabe construction, distinct from Kitab al-Tafhim. Do not cite the Tafhim source register as the source of this mechanism."
+  },
+  "witnesses": [
+    {
+      "id": "BL-Or5593",
+      "kind": "manuscript",
+      "locator": "British Library, Or 5593, folio 83v; catalogue identifies the internal gears of the calendrical device called the moon box.",
+      "supports": ["manuscript identity", "moon-box gear diagram"],
+      "url": "https://searcharchives.bl.uk/catalog/032-002360260"
+    },
+    {
+      "id": "Hill-1985",
+      "kind": "critical_study",
+      "locator": "Donald R. Hill, “Al-Biruni's Mechanical Calendar,” Annals of Science 42(2) (1985), pp. 139–163; gear counts and calculated periods discussed at pp. 156–163, especially p. 160.",
+      "supports": ["technical description", "eight gear-wheel tooth counts", "reported cycle outputs", "translation and commentary"],
+      "url": "https://doi.org/10.1080/00033798500200141"
+    }
+  ],
+  "instrument": {
+    "name": "huqq al-qamar (moon box)",
+    "description": "A geared calendrical display described in al-Biruni's astrolabe-construction treatise. It represents lunar waxing and waning, elapsed month, and approximate positions of the Sun and Moon.",
+    "gear_teeth": [7, 10, 19, 24, 40, 48, 59, 59],
+    "dimensions": null
+  },
+  "reported_outputs": [
+    {
+      "quantity": "sidereal lunar month",
+      "reported_value": 28,
+      "unit": "mean solar days",
+      "source_locator": "Hill 1985, p. 160",
+      "comparison_value": 27.3217,
+      "comparison_provenance": "Modern comparison value reproduced in Hill 1985, p. 160; not an al-Biruni measurement."
+    },
+    {
+      "quantity": "tropical year represented by the solar wheel",
+      "reported_value": 366.42,
+      "unit": "mean solar days",
+      "source_locator": "Hill 1985, p. 160",
+      "comparison_value": 365.2422,
+      "comparison_provenance": "Modern comparison value reproduced in Hill 1985, p. 160; not an al-Biruni measurement."
+    },
+    {
+      "quantity": "two successive synodic months",
+      "reported_value": 59,
+      "unit": "mean solar days",
+      "source_locator": "Hill 1985, p. 160",
+      "comparison_value": 59.06,
+      "comparison_provenance": "Modern comparison value reproduced in Hill 1985, p. 160; not an al-Biruni measurement."
+    }
+  ],
+  "uncertainty": [
+    "This is an instrument-description record, not a dated observation record.",
+    "The mechanism is described in a text; this record does not claim that a surviving machine made by al-Biruni exists.",
+    "The modern comparison values are editorial comparison data, not historical observations.",
+    "Hill discusses variants and textual discrepancies elsewhere in the article; this record encodes the eight-wheel arrangement summarized on p. 160 only."
+  ],
+  "editorial_status": {
+    "evidence_grade": "primary_witness_plus_scholarly_control",
+    "limitations": [
+      "The manuscript catalogue confirms the folio and subject but does not itself provide a full technical transcription.",
+      "Technical tooth counts and cycle calculations are taken from Hill's scholarly study.",
+      "No exact composition date, observation timestamp, or geographic coordinates are asserted."
+    ],
+    "visual_mapping_only": true
+  }
+}

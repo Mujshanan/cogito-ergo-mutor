@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Mujshanan/cogito-ergo-mutor/blob/main/research/schemas/historical-observation.schema.json",
+  "title": "Historical Observation or Instrument Description",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "record_id", "record_type", "subject", "historical_date", "source_work", "witnesses", "instrument", "reported_outputs", "editorial_status"],
+  "properties": {
+    "schema": {"const": "cogito-historical-record-v1"},
+    "record_id": {"type": "string", "minLength": 1},
+    "record_type": {"enum": ["observation", "instrument_description", "calculation"]},
+    "subject": {"type": "string", "minLength": 1},
+    "historical_date": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "precision", "basis"],
+      "properties": {
+        "value": {"type": ["string", "null"]},
+        "precision": {"enum": ["exact", "year", "century", "approximate", "unknown"]},
+        "basis": {"type": "string"}
+      }
+    },
+    "location": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"type": "string"},
+        "latitude_deg": {"type": ["number", "null"]},
+        "longitude_deg": {"type": ["number", "null"]},
+        "coordinate_status": {"type": "string"}
+      }
+    },
+    "source_work": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "title", "work_relationship"],
+      "properties": {
+        "author": {"type": "string"},
+        "title": {"type": "string"},
+        "work_relationship": {"type": "string"}
+      }
+    },
+    "witnesses": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "kind", "locator", "supports"],
+        "properties": {
+          "id": {"type": "string"},
+          "kind": {"enum": ["manuscript", "critical_study", "edition", "catalogue"]},
+          "locator": {"type": "string"},
+          "supports": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+          "url": {"type": "string", "format": "uri"}
+        }
+      }
+    },
+    "instrument": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "description", "gear_teeth"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "gear_teeth": {"type": "array", "items": {"type": "integer", "minimum": 1}, "minItems": 1},
+        "dimensions": {"type": ["object", "null"]}
+      }
+    },
+    "reported_outputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["quantity", "reported_value", "unit", "source_locator"],
+        "properties": {
+          "quantity": {"type": "string"},
+          "reported_value": {"type": "number"},
+          "unit": {"type": "string"},
+          "source_locator": {"type": "string"},
+          "comparison_value": {"type": ["number", "null"]},
+          "comparison_provenance": {"type": ["string", "null"]}
+        }
+      }
+    },
+    "uncertainty": {"type": "array", "items": {"type": "string"}},
+    "editorial_status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["evidence_grade", "limitations", "visual_mapping_only"],
+      "properties": {
+        "evidence_grade": {"enum": ["primary_witness_plus_scholarly_control", "scholarly_control_only", "provisional"]},
+        "limitations": {"type": "array", "items": {"type": "string"}},
+        "visual_mapping_only": {"const": true}
+      }
+    }
+  }
+}
