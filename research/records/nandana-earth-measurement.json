@@ -85,7 +85,7 @@
         "normalization": "34 arcminutes divided by 60; decimal degrees. This is not 0.34 degrees."
       },
       "unit": "degree",
-      "source_id": "Baloch-1973",
+      "source_id": "Baloch-1987",
       "locator": "Tahdid version, pp. 708–709; al-Qanun version, p. 720",
       "measurement_role": "directly_reported_observation",
       "variant_group": null,
@@ -99,7 +99,7 @@
         "normalization": "Decimal conversion of 652 1/20."
       },
       "unit": "Nandana cloth-measure zirāʿ (cubit)",
-      "source_id": "Baloch-1973",
+      "source_id": "Baloch-1987",
       "locator": "al-Qanun, Book V, Chapter 7, p. 720",
       "measurement_role": "measured_length",
       "variant_group": "mountain_height_textual_variants",
@@ -127,7 +127,7 @@
         "normalization": "652 + 3/60 + 58/3600."
       },
       "unit": "Nandana cloth-measure zirāʿ (cubit)",
-      "source_id": "Baloch-1973",
+      "source_id": "Baloch-1987",
       "locator": "Tahdid version, p. 709 and footnote 75I",
       "measurement_role": "textual_variant",
       "variant_group": "mountain_height_textual_variants",
@@ -141,7 +141,7 @@
         "normalization": "652 + 8/60 + 53/3600."
       },
       "unit": "Nandana cloth-measure zirāʿ (cubit)",
-      "source_id": "Baloch-1973",
+      "source_id": "Baloch-1987",
       "locator": "Tahdid version, p. 709, footnote 75I",
       "measurement_role": "textual_variant",
       "variant_group": "mountain_height_textual_variants",
