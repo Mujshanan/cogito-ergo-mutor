@@ -1,0 +1,191 @@
+{
+  "record_id": "geared-astrolabe-isfahan-618ah",
+  "edition": {
+    "title": "The Machine That Measured the Sky",
+    "edition_number": 1,
+    "format": "single-page A3 landscape historical object plate",
+    "status": "research-record"
+  },
+  "object": {
+    "catalogue_title": "Astrolabe with Geared Calendar",
+    "object_type": "Brass planispheric astrolabe with an internal geared calendrical display",
+    "maker_as_catalogued": "Muḥammad ibn Abī Bakr",
+    "maker_inscription_transcription": "Muḥammad ibn Abī Bakr ibn Muḥammad al-Rāshidī al-Ibārī [or al-Abīrī] al-Iṣfahānī (transcription and alternative reading reported by the American Museum of Natural History catalogue)",
+    "place_as_catalogued": "Iṣfahān",
+    "date_as_catalogued": "618 AH; 1221/1222 CE",
+    "material": [
+      "brass"
+    ],
+    "collection": "History of Science Museum, University of Oxford",
+    "inventory_number": "48213",
+    "dimensions": null
+  },
+  "attestations": [
+    {
+      "claim": "The Oxford catalogue identifies the instrument as an astrolabe made by Muḥammad ibn Abī Bakr in Iṣfahān and dated 618 AH (1221/2 CE); it records brass as the material and inventory number 48213.",
+      "source_ids": [
+        "oxford-catalogue"
+      ],
+      "status": "catalogued"
+    },
+    {
+      "claim": "The front includes a mater and limb, a rete with star pointers and zodiac, and two latitude plates.",
+      "source_ids": [
+        "oxford-front",
+        "amnh-record"
+      ],
+      "status": "catalogued",
+      "qualification": "The two-plate detail is explicitly recorded in the AMNH digital collection description; preserve the Oxford catalogue's own component descriptions separately when drawing."
+    },
+    {
+      "claim": "The reverse has three calendrical displays: a circular lunar-phase window, a rectangular lunar-age window, and a larger diagram showing the Sun and Moon in relation to the zodiac.",
+      "source_ids": [
+        "oxford-catalogue",
+        "oxford-back",
+        "amnh-record"
+      ],
+      "status": "catalogued"
+    },
+    {
+      "claim": "An internal train of five cogs drives the reverse displays; the axle associated with the rete transmits motion to the gearing. The AMNH description specifies that two of the five cogs are double.",
+      "source_ids": [
+        "oxford-catalogue",
+        "oxford-back",
+        "amnh-record"
+      ],
+      "status": "catalogued",
+      "qualification": "Do not infer undocumented tooth counts, gear ratios, or a complete kinematic specification from the count of wheels alone."
+    },
+    {
+      "claim": "The instrument's calendar displays are mechanically linked to the motion of the rete and represent modeled celestial phenomena.",
+      "source_ids": [
+        "oxford-catalogue",
+        "oxford-back",
+        "oxford-essay"
+      ],
+      "status": "scholarly-reported",
+      "qualification": "This is a manually operated instrument, not a self-running clock. Do not depict it as autonomously keeping time."
+    },
+    {
+      "claim": "The Oxford museum describes the object as the oldest complete geared machine in the world.",
+      "source_ids": [
+        "oxford-geared-astrolabe"
+      ],
+      "status": "scholarly-reported",
+      "qualification": "Attribute this superlative to the museum; do not present it as an unqualified universal consensus without a separate historiographical review."
+    }
+  ],
+  "interpretation": [
+    {
+      "claim": "The instrument unites a celestial-coordinate display and mechanically coupled lunar-solar calendar indicators in one portable object.",
+      "status": "interpretation",
+      "qualification": "A synthesis of the catalogued components, not a claim that the instrument made a new astronomical discovery."
+    },
+    {
+      "claim": "The plate's central question is how mathematical models of celestial motion can be embodied in a mechanical representation of calendrical time.",
+      "status": "editorial-framing"
+    }
+  ],
+  "reconstruction_scope": {
+    "included": [
+      "A source-faithful front and reverse component map based on museum photographs and catalogue descriptions.",
+      "A clearly labelled schematic of the five-cog train, without invented tooth counts or dimensions.",
+      "A mathematical explanation of the planispheric astrolabe's stereographic projection, kept distinct from the undocumented details of this individual instrument's manufacture.",
+      "A separate explanation of the three reverse calendar displays and their mechanical connection to the rete."
+    ],
+    "excluded": [
+      "A claim that the instrument runs automatically or functions as a clock without human operation.",
+      "Invented gear tooth counts, exact gear ratios, undocumented dimensions, or reconstructed inscriptions.",
+      "A claim that this object proves a particular cosmological system or caused a specific astronomical discovery.",
+      "A claim that the surviving object is an exact replica of a design described by al-Bīrūnī; any relationship requires separate textual and mechanical study."
+    ],
+    "method_status": "not-started"
+  },
+  "unresolved": [
+    "Verify the exact reading and segmentation of the maker's full inscription against high-resolution object photography and specialist epigraphy.",
+    "Establish which details of the front and internal gear train are directly visible in photographs and which are inferred from catalogue interpretation.",
+    "Locate and assess the primary technical description by al-Bīrūnī of a comparable geared calendrical mechanism; do not assume direct transmission to this maker.",
+    "Determine whether a defensible kinematic reconstruction can be made from published gear images and measurements; otherwise retain an explicitly schematic gear illustration.",
+    "Confirm image reproduction permissions and preferred image credits before embedding museum photographs in a distributed edition.",
+    "Record the exact source image identifiers and access dates used for the final plate."
+  ],
+  "sources": [
+    {
+      "source_id": "oxford-catalogue",
+      "institution_or_author": "History of Science Museum, University of Oxford",
+      "title": "Astrolabe report (inventory number 48213)",
+      "url": "https://www.mhs.ox.ac.uk/astrolabe/catalogue/browseReport/Astrolabe_ID%3D165.html",
+      "source_type": "museum-catalogue",
+      "supports": [
+        "catalogue identity",
+        "maker as catalogued",
+        "place",
+        "date",
+        "material",
+        "inventory number",
+        "overview of reverse displays and five-cog train"
+      ]
+    },
+    {
+      "source_id": "oxford-front",
+      "institution_or_author": "History of Science Museum, University of Oxford",
+      "title": "Astrolabe front report (inventory number 165)",
+      "url": "https://www.mhs.ox.ac.uk/astrolabe/catalogue/frontReport/Astrolabe_ID%3D165.html",
+      "source_type": "museum-catalogue",
+      "supports": [
+        "front-face component descriptions",
+        "mater and limb",
+        "throne and limb scale",
+        "womb description"
+      ]
+    },
+    {
+      "source_id": "oxford-back",
+      "institution_or_author": "History of Science Museum, University of Oxford",
+      "title": "Astrolabe back report (inventory number 165)",
+      "url": "https://www.mhs.ox.ac.uk/astrolabe/catalogue/backReport/Astrolabe_ID%3D165.html",
+      "source_type": "museum-catalogue",
+      "supports": [
+        "three reverse calendrical displays",
+        "five internal gears",
+        "mechanical relation to rete rotation"
+      ]
+    },
+    {
+      "source_id": "oxford-geared-astrolabe",
+      "institution_or_author": "History of Science Museum, University of Oxford",
+      "title": "Geared astrolabe: Wondrous wheelwork",
+      "url": "https://www.hsm.ox.ac.uk/geared-astrolabe",
+      "source_type": "museum-essay",
+      "supports": [
+        "museum's description of the object",
+        "function of the three calendar displays",
+        "museum's characterization of its historical significance"
+      ]
+    },
+    {
+      "source_id": "oxford-essay",
+      "institution_or_author": "History of Science Museum, University of Oxford",
+      "title": "The Astrolabe, East and West: Astrolabe gearing",
+      "url": "https://www.mhs.ox.ac.uk/astrolabe/exhibition/gearing.html",
+      "source_type": "museum-essay",
+      "supports": [
+        "relationship between astrolabe and geared calendar",
+        "calendar displays and internal gear connection"
+      ]
+    },
+    {
+      "source_id": "amnh-record",
+      "institution_or_author": "American Museum of Natural History, Research Library",
+      "title": "Astrolabe, Iran, AD 1221/1222, Bliss Collection of Astronomical Instruments",
+      "url": "https://digitalcollections.amnh.org/archive/Astrolabe--Iran--AD-1221-1222--diameter-of-7-inches--Bliss-Collection-of-Astronomical-Instruments-2URM1T19UQ_7.html",
+      "source_type": "digital-collection",
+      "supports": [
+        "full inscription transcription with alternative reading",
+        "two latitude plates",
+        "three reverse apertures",
+        "five cog wheels, two double"
+      ]
+    }
+  ]
+}
