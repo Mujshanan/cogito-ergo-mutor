@@ -83,7 +83,7 @@ At 20:19 Africa/Khartoum on 13 December 2026, the three procedures produce the f
     columns: (2.1fr, 1fr, 0.8fr),
     inset: 5pt, stroke: 0.35pt + rgb("#c9bdb4"),
     [Procedure], [Selected state], [Probability],
-    [Historical softmax · 12 authored examples], [#historical_state], [#historical_probability],
+    [Legacy synthetic softmax · 12 authored examples], [#historical_state], [#historical_probability],
     [Deterministic Gaussian-hour rule], [#gaussian_state], [#gaussian_probability],
     [Solar-geometry MLP · 4–16–6], [#solar_state], [#solar_probability],
   )
