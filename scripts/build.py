@@ -284,6 +284,8 @@ def main() -> None:
     record_lines = [
         ("Source mode", args.source),
         ("Historical record", historical_record["record_id"] if historical_record else "none"),
+        ("Historical source work", historical_record["source_work"]["title"] if historical_record else "none"),
+        ("Record type", historical_record["record_type"] if historical_record else "none"),
         ("Historical date", str(historical_record["historical_date"]["value"] or "not specified") if historical_record else "none"),
         ("Historical record SHA-256", historical_record_sha256 or "none"),
         ("Timezone", edition_record["timezone"]),
