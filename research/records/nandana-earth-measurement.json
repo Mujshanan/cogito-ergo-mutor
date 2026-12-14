@@ -1,0 +1,199 @@
+{
+  "schema": "cogito-historical-measurement-v1",
+  "record_id": "biruni-nandana-earth-radius",
+  "record_type": "historical_observation",
+  "subject": "Al-Biruni's mountain-height and horizon-dip determination of Earth's radius near Fort Nandana",
+  "historical_date": {
+    "attested_date": null,
+    "scholarly_proposals": [],
+    "notes": "The observation passage does not provide a calendar date. Baloch's article contains a proposed chronology, but the accessible text renders the interval as 411–414 A.D., which is inconsistent with al-Biruni's lifetime and should not be silently corrected to AH. Leave the observation date unresolved pending verification of the intended chronology."
+  },
+  "location": {
+    "historical_description": "A high mountain west of Fort Nandana, overlooking a level plain to the south in the land of Hind, in al-Biruni's account.",
+    "modern_identification": "Nandana Fort and the surrounding Salt Range, Jhelum District, present-day Pakistan. The precise historical summit has not been securely identified.",
+    "latitude_deg": null,
+    "longitude_deg": null,
+    "coordinate_status": "regional_only",
+    "notes": "Modern coordinates are intentionally null. Modern studies propose candidate peaks south or southwest of the fort, but the precise summit and observation station are disputed. Do not geocode the fort and present it as the measured summit."
+  },
+  "source_work": {
+    "author": "Abu al-Rayhan Muhammad ibn Ahmad al-Biruni",
+    "title": "Kitab Tahdid Nihayat al-Amakin li-Tashih Masafat al-Masakin; and al-Qanun al-Mas'udi",
+    "work_dates": "al-Tahdid completed in 416 AH according to Baloch; al-Qanun al-Mas'udi completed in 427 AH according to Baloch. These are work dates, not observation dates.",
+    "relationship_to_observation": "Al-Biruni describes the Nandana mountain and horizon-dip determination in al-Tahdid and gives a fuller account in Book V, Chapter 7 of al-Qanun al-Mas'udi. Baloch also identifies a shorter reference in al-Qanun, Part I, Chapter 2, and a reference in Kitab al-Tafhim."
+  },
+  "witnesses": [
+    {
+      "source_id": "Baloch-1987",
+      "kind": "critical_study",
+      "locator": "Nabi Bakhsh Khan Baloch, 'Beruni and His Experiment at Nandana', Erdem 3(9) (1987), pp. 673–731; especially the Tahdid version and textual note at pp. 708–710, and the al-Qanun version at pp. 719–720. Reproduces printed Arabic text and provides an English translation.",
+      "supports": [
+        "historical description of the mountain and horizon observation",
+        "34 arcminute horizon dip",
+        "Tahdid height reading and textual variants",
+        "al-Qanun height value of 652 1/20 cubits",
+        "discussion of chronology and location"
+      ],
+      "url": "https://erdem.gov.tr/eng/full-text-pdf/899/eng"
+    },
+    {
+      "source_id": "VanBrummelen-HOC",
+      "kind": "critical_study",
+      "locator": "Heavenly Mathematics / History of Cartography, Volume 2, Book 1, Chapter 8, 'Geodesy', p. 183 and notes 40–43. Discusses the al-Qanun and Tahdid readings, numerical reconstruction, candidate peak and disagreement with modern topography.",
+      "supports": [
+        "34 arcminute dip",
+        "height rendered as 652 1/20 cubits and the bracketed sexagesimal reading",
+        "historical derived values and numerical error analysis",
+        "uncertainty in identifying the mountain summit"
+      ],
+      "url": "https://press.uchicago.edu/books/hoc/HOC_V2_B1/HOC_VOLUME2_Book1_chapter8.pdf"
+    },
+    {
+      "source_id": "Ali-translation",
+      "kind": "translation",
+      "locator": "Jamil Ali, The Determination of the Coordinates of Positions for the Correction of Distances between Cities (al-Tahdid), pp. 187–188, as cited by VanBrummelen and Baloch.",
+      "supports": [
+        "English translation of al-Tahdid passage",
+        "regional cloth-measure cubit wording"
+      ],
+      "url": null
+    },
+    {
+      "source_id": "Berggren-1986",
+      "kind": "critical_study",
+      "locator": "J. L. Berggren, Episodes in the Mathematics of Medieval Islam (1986), pp. 141–143; discussion of al-Biruni's Nandana measurement and reproduced sexagesimal inputs/result.",
+      "supports": [
+        "commonly reproduced 652;3,18 cubit reading",
+        "commonly reproduced radius 12,803,337;2,9 cubits",
+        "historical computation and degree-length conversion"
+      ],
+      "url": null
+    }
+  ],
+  "instrument": {
+    "source_wording": "Baloch's translation of the al-Qanun passage says that the horizon dip was measured 'through my instrument'.",
+    "identified_type": null,
+    "status": "unspecified",
+    "notes": "Do not label the instrument an astrolabe unless a source specifically establishes that identification for this observation. The mountain-height determination and horizon sighting are distinct measurement operations."
+  },
+  "measurements": [
+    {
+      "quantity": "horizon dip below the horizontal East-West reference line",
+      "reported_value": {
+        "notation": "0° 34′",
+        "normalized_value": 0.5666666666666667,
+        "normalization": "34 arcminutes divided by 60; decimal degrees. This is not 0.34 degrees."
+      },
+      "unit": "degree",
+      "source_id": "Baloch-1987",
+      "locator": "Tahdid version, pp. 708–709; al-Qanun version, p. 720",
+      "measurement_role": "directly_reported_observation",
+      "variant_group": null,
+      "notes": "The account says the dip was a little less than one-third and one-quarter of a degree, and that al-Biruni adopted 34 minutes. The reported precision is one arcminute."
+    },
+    {
+      "quantity": "perpendicular mountain height — al-Qanun reading",
+      "reported_value": {
+        "notation": "652 + 1/20",
+        "normalized_value": 652.05,
+        "normalization": "Decimal conversion of 652 1/20."
+      },
+      "unit": "Nandana cloth-measure zirāʿ (cubit)",
+      "source_id": "Baloch-1987",
+      "locator": "al-Qanun, Book V, Chapter 7, p. 720",
+      "measurement_role": "measured_length",
+      "variant_group": "mountain_height_textual_variants",
+      "notes": "The text says the summit was measured from two positions and the results averaged. This is a source-specific reading; it must not be silently replaced by another sexagesimal rendering."
+    },
+    {
+      "quantity": "perpendicular mountain height — commonly reproduced sexagesimal reading",
+      "reported_value": {
+        "notation": "652;3,18",
+        "normalized_value": 652.055,
+        "normalization": "652 + 3/60 + 18/3600."
+      },
+      "unit": "regional cloth-measure cubit",
+      "source_id": "VanBrummelen-HOC",
+      "locator": "Chapter 8, 'Geodesy', p. 183 and note 40",
+      "measurement_role": "textual_variant",
+      "variant_group": "mountain_height_textual_variants",
+      "notes": "The cited chapter prints this as the sexagesimal equivalent of 652 1/20, but direct arithmetic gives 652.055 rather than 652.05. Preserve the printed pairing as a textual/numerical discrepancy; do not treat the two notations as arithmetically equivalent."
+    },
+    {
+      "quantity": "perpendicular mountain height — Baloch's reading of the Tahdid printed Arabic",
+      "reported_value": {
+        "notation": "652;3,58",
+        "normalized_value": 652.0661111111111,
+        "normalization": "652 + 3/60 + 58/3600."
+      },
+      "unit": "Nandana cloth-measure zirāʿ (cubit)",
+      "source_id": "Baloch-1987",
+      "locator": "Tahdid version, p. 709 and footnote 75I",
+      "measurement_role": "textual_variant",
+      "variant_group": "mountain_height_textual_variants",
+      "notes": "Baloch explains that the printed Arabic numerals admit more than one reading. He selects 652;3,58 because the resulting calculation approximates al-Biruni's. This is an editorial reading, not an uncontested transcription."
+    },
+    {
+      "quantity": "perpendicular mountain height — alternate reading noted by Baloch",
+      "reported_value": {
+        "notation": "652;8,53",
+        "normalized_value": 652.1480555555556,
+        "normalization": "652 + 8/60 + 53/3600."
+      },
+      "unit": "Nandana cloth-measure zirāʿ (cubit)",
+      "source_id": "Baloch-1987",
+      "locator": "Tahdid version, p. 709, footnote 75I",
+      "measurement_role": "textual_variant",
+      "variant_group": "mountain_height_textual_variants",
+      "notes": "An alternate reading of the printed Arabic numerals explicitly discussed by Baloch."
+    }
+  ],
+  "derived_quantities": [
+    {
+      "quantity": "Earth radius from the modern geometric relation",
+      "value": "r = h cos(alpha) / (1 - cos(alpha))",
+      "unit": "same length unit as h",
+      "status": "modern_reconstruction",
+      "method": "For an ideal spherical Earth and a straight tangent sightline, cos(alpha) = r/(r+h). The formula is an explanatory modern algebraic reconstruction, not a claim that al-Biruni wrote this notation.",
+      "source_id": "VanBrummelen-HOC"
+    },
+    {
+      "quantity": "Earth radius reported in secondary reproductions of al-Biruni's calculation",
+      "value": "12,803,337;2,9",
+      "unit": "cubits",
+      "status": "historically_reported",
+      "method": "Secondary reproduction in Berggren, pp. 141–143. This is recorded as a reported historical calculation, not accepted as the independently verified result for this edition; it must be reconciled with the competing textual readings and numerical reconstructions.",
+      "source_id": "Berggren-1986"
+    },
+    {
+      "quantity": "Earth radius from VanBrummelen's reconstruction of the 652;3,18 input",
+      "value": "12,851,369;50,42",
+      "unit": "cubits",
+      "status": "modern_reconstruction",
+      "method": "Reconstruction using the stated 34 arcminute dip and the height value 652;3,18, with the trigonometric and sexagesimal calculation discussed in the chapter.",
+      "source_id": "VanBrummelen-HOC"
+    }
+  ],
+  "uncertainty_and_disputes": [
+    "The exact date of the observation is not stated in the observation passage. The 411–414 AH interval is a scholarly proposal by Baloch, not an attested timestamp.",
+    "The exact summit and observation station have not been securely identified. Modern candidate peaks differ from the height reported by al-Biruni.",
+    "No modern latitude or longitude is supplied because the precise summit is unresolved. Coordinates of the fort must not be presented as coordinates of the observation point.",
+    "The instrument used for the horizon sighting is not securely identified by the wording available here. Do not automatically call it an astrolabe.",
+    "The mountain-height value has textual and numerical variants across al-Tahdid and al-Qanun and in modern reproductions. The notation 652;3,18 is not arithmetically identical to 652 + 1/20.",
+    "The dip angle is reported as 34 arcminutes, a precision that is highly consequential because the derived radius is sensitive to small angular changes.",
+    "Atmospheric refraction, local terrain, the definition of the visible horizon, instrument calibration, and the uncertainty of the mountain-height measurement require separate treatment; the historical record does not provide a modern uncertainty budget.",
+    "The historical observation, al-Biruni's own derived result, a modern reconstruction, and a modern Earth-radius comparison must remain separate data layers.",
+    "The common claim that the result was exceptionally accurate depends on disputed input readings, historical units, trigonometric approximations, and the comparison standard. The plate must not present an accuracy percentage without a documented calculation and uncertainty analysis."
+  ],
+  "editorial_status": {
+    "evidence_grade": "primary_text_with_scholarly_control",
+    "visual_mapping_only": true,
+    "release_blockers": [
+      "Obtain and verify the exact critical Arabic text and page references for the selected al-Tahdid and al-Qanun editions.",
+      "Resolve the source-specific height transcription policy for the plate; retain all variants in the record.",
+      "Define the historical cubit without converting it to metres unless the conversion basis is explicitly justified.",
+      "Implement independent numerical reconstruction and sensitivity analysis for the 34 arcminute input.",
+      "Do not publish a precise observation date, summit coordinate, instrument identification, or accuracy claim until independently supported."
+    ]
+  }
+}
