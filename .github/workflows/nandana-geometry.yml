@@ -1,0 +1,49 @@
+name: Nandana geometry verification
+
+on:
+  push:
+    branches: ["feat/nandana-geometry-engine"]
+    paths:
+      - "engine/nandana_geometry.py"
+      - "scripts/reconstruct_nandana.py"
+      - "research/records/nandana-earth-measurement.json"
+      - "tests/test_nandana_geometry.py"
+      - ".github/workflows/nandana-geometry.yml"
+  pull_request:
+    paths:
+      - "engine/nandana_geometry.py"
+      - "scripts/reconstruct_nandana.py"
+      - "research/records/nandana-earth-measurement.json"
+      - "tests/test_nandana_geometry.py"
+      - ".github/workflows/nandana-geometry.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test runner
+        run: python -m pip install "pytest>=8,<10"
+      - name: Run isolated geometry tests
+        run: python -m pytest -q tests/test_nandana_geometry.py
+      - name: Generate deterministic reconstruction report
+        run: |
+          python scripts/reconstruct_nandana.py --output build/nandana-reconstruction.json
+          python -m json.tool build/nandana-reconstruction.json >/dev/null
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path("build/nandana-reconstruction.json").read_text())
+          assert report["observation"]["dip_arcminutes"] == 34
+          assert len(report["height_variants"]) == 4
+          assert report["record_sha256"]
+          print("Nandana reconstruction report validated.")
+          PY
