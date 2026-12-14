@@ -5,15 +5,8 @@
   "subject": "Al-Biruni's mountain-height and horizon-dip determination of Earth's radius near Fort Nandana",
   "historical_date": {
     "attested_date": null,
-    "scholarly_proposals": [
-      {
-        "value": "411–414 AH (proposed; conversion to CE not fixed in this record)",
-        "source_id": "Baloch-1973",
-        "status": "proposed",
-        "basis": "N. A. Baloch's reconstruction of the circumstances of the Nandana experiment. The observation text itself does not provide a calendar date."
-      }
-    ],
-    "notes": "Do not substitute the composition date of al-Tahdid (416 AH, as reported by Baloch) or al-Qanun al-Mas'udi (427 AH) for the date of the observation. The exact observation date remains unattested in the sources used for this record."
+    "scholarly_proposals": [],
+    "notes": "The observation passage does not provide a calendar date. Baloch's article contains a proposed chronology, but the accessible text renders the interval as 411–414 A.D., which is inconsistent with al-Biruni's lifetime and should not be silently corrected to AH. Leave the observation date unresolved pending verification of the intended chronology."
   },
   "location": {
     "historical_description": "A high mountain west of Fort Nandana, overlooking a level plain to the south in the land of Hind, in al-Biruni's account.",
@@ -31,17 +24,17 @@
   },
   "witnesses": [
     {
-      "source_id": "Baloch-1973",
-      "kind": "translation",
-      "locator": "N. A. Baloch, 'Beruni and His Experiment at Nandana', sections V and VI; especially the Tahdid version and its textual note at pp. 708–710, and the al-Qanun version at pp. 719–720. The study reproduces printed Arabic text and gives an English translation.",
+      "source_id": "Baloch-1987",
+      "kind": "critical_study",
+      "locator": "Nabi Bakhsh Khan Baloch, 'Beruni and His Experiment at Nandana', Erdem 3(9) (1987), pp. 673–731; especially the Tahdid version and textual note at pp. 708–710, and the al-Qanun version at pp. 719–720. Reproduces printed Arabic text and provides an English translation.",
       "supports": [
         "historical description of the mountain and horizon observation",
         "34 arcminute horizon dip",
-        "Tahdid height reading and its textual variants",
+        "Tahdid height reading and textual variants",
         "al-Qanun height value of 652 1/20 cubits",
-        "proposed historical chronology and location discussion"
+        "discussion of chronology and location"
       ],
-      "url": "https://erdem.gov.tr/tam-metin-pdf/899/eng"
+      "url": "https://erdem.gov.tr/eng/full-text-pdf/899/eng"
     },
     {
       "source_id": "VanBrummelen-HOC",
@@ -62,6 +55,17 @@
       "supports": [
         "English translation of al-Tahdid passage",
         "regional cloth-measure cubit wording"
+      ],
+      "url": null
+    },
+    {
+      "source_id": "Berggren-1986",
+      "kind": "critical_study",
+      "locator": "J. L. Berggren, Episodes in the Mathematics of Medieval Islam (1986), pp. 141–143; discussion of al-Biruni's Nandana measurement and reproduced sexagesimal inputs/result.",
+      "supports": [
+        "commonly reproduced 652;3,18 cubit reading",
+        "commonly reproduced radius 12,803,337;2,9 cubits",
+        "historical computation and degree-length conversion"
       ],
       "url": null
     }
@@ -158,8 +162,8 @@
       "value": "12,803,337;2,9",
       "unit": "cubits",
       "status": "historically_reported",
-      "method": "Sexagesimal value reproduced in secondary accounts. Its relationship to the competing height readings and the exact arithmetic sequence must be checked against the chosen critical edition before the plate treats it as the definitive historical result.",
-      "source_id": "VanBrummelen-HOC"
+      "method": "Secondary reproduction in Berggren, pp. 141–143. This is recorded as a reported historical calculation, not accepted as the independently verified result for this edition; it must be reconciled with the competing textual readings and numerical reconstructions.",
+      "source_id": "Berggren-1986"
     },
     {
       "quantity": "Earth radius from VanBrummelen's reconstruction of the 652;3,18 input",
