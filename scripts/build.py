@@ -20,6 +20,7 @@ sys.path.insert(0, str(ROOT))
 
 from engine.classifier import (STATE_ORDER, PROFILES, gaussian_hour, solar_mlp,
                               legacy_synthetic_softmax)
+from engine.historical_state import DEFAULT_BIRUNI_RECORD, load_historical_record, historical_visual_state
 
 BUILD = ROOT / "build"
 OUTPUT = ROOT / "output"
@@ -30,6 +31,9 @@ SOURCE_FILES = (
     "run_pipeline.py",
     "scripts/build.py",
     "engine/classifier.py",
+    "engine/historical_state.py",
+    "research/records/al-biruni-mechanical-calendar.json",
+    "research/schemas/historical-observation.schema.json",
     "engine/state_profiles.json",
     "engine/solar_mlp_weights.json",
     "scripts/train_solar_mlp.py",
@@ -92,6 +96,7 @@ def write_manifest(dt: datetime, mode: str, state: dict, target: Path) -> None:
     candidates = (
         BUILD / "state.json",
         BUILD / "edition_record.json",
+        BUILD / "historical_observation.json",
         BUILD / "classifier_comparison.json",
         BUILD / "rule_vs_solar_annual.png",
         BUILD / "temporal_state.mp",
@@ -148,7 +153,11 @@ def main() -> None:
     parser.add_argument("--mode", choices=("frozen", "live"), default="frozen",
                         help="Use a reproducible timestamp or the current local time.")
     parser.add_argument("--model", choices=("gaussian", "solar_mlp"), default="solar_mlp",
-                        help="Select the six-state conditioning model.")
+                        help="Select the temporal conditioning model.")
+    parser.add_argument("--source", choices=("temporal", "biruni"), default="temporal",
+                        help="Condition the edition on its release time or a historical source record.")
+    parser.add_argument("--historical-record", type=Path, default=DEFAULT_BIRUNI_RECORD,
+                        help="Historical JSON record used with --source biruni.")
     parser.add_argument("--timestamp", help="Optional ISO-8601 timestamp with UTC offset.")
     parser.add_argument("--identity", choices=STATE_ORDER,
                         help="Override the classifier's winning identity.")
@@ -189,7 +198,19 @@ def main() -> None:
     historical_result = legacy_synthetic_softmax(exhibit_tod, exhibit_day_fraction)
     gaussian_result = gaussian_hour(exhibit_hour)
     solar_result = solar_mlp(exhibit_doy, exhibit_hour)
-    model_result = gaussian_result if args.model == "gaussian" else solar_result
+    historical_record = None
+    historical_record_sha256 = None
+    if args.source == "biruni":
+        historical_record_path = args.historical_record.expanduser().resolve()
+        historical_record = load_historical_record(historical_record_path)
+        historical_record_sha256 = sha256(historical_record_path)
+        shutil.copyfile(historical_record_path, BUILD / "historical_observation.json")
+        model_result = historical_visual_state(historical_record)
+    else:
+        stale_historical = BUILD / "historical_observation.json"
+        if stale_historical.exists():
+            stale_historical.unlink()
+        model_result = gaussian_result if args.model == "gaussian" else solar_result
     selected_identity = args.identity or model_result["chosen_state"]
     blended = dict(model_result["blended_parameters"])
     glyph = dict(PROFILES[selected_identity]) if args.identity else dict(blended)
@@ -211,6 +232,9 @@ def main() -> None:
         "applied_parameters": {k: round(v, 3) for k, v in glyph.items()},
         "model_id": model_result["model_id"],
         "seed": model_result.get("metadata", {}).get("seed"),
+        "source_mode": args.source,
+        "historical_record_id": historical_record.get("record_id") if historical_record else None,
+        "historical_record_sha256": historical_record_sha256,
     }
     canonical_record = json.dumps(edition_record, sort_keys=True,
                                   separators=(",", ":"), ensure_ascii=False)
@@ -231,7 +255,10 @@ def main() -> None:
         "applied_parameters": {k: round(v, 3) for k, v in glyph.items()},
         "seed": edition_record["seed"],
         "record_sha256": edition_record["record_sha256"],
-        "solar_metadata": model_result.get("metadata", {}),
+        "solar_metadata": model_result.get("metadata", {}) if args.source == "temporal" else {},
+        "source_mode": args.source,
+        "historical_metadata": model_result.get("metadata", {}) if historical_record else {},
+        "historical_record_sha256": historical_record_sha256,
         "state_coordinate": state_coordinate,
         "illustration_stroke_weight": temporal_stroke,
         "illustration_slant_degrees": temporal_slant,
@@ -255,6 +282,10 @@ def main() -> None:
         for name in STATE_ORDER
     )
     record_lines = [
+        ("Source mode", args.source),
+        ("Historical record", historical_record["record_id"] if historical_record else "none"),
+        ("Historical date", str(historical_record["historical_date"]["value"] or "not specified") if historical_record else "none"),
+        ("Historical record SHA-256", historical_record_sha256 or "none"),
         ("Timezone", edition_record["timezone"]),
         ("Timestamp", edition_record["timestamp"]),
         ("Chosen state", selected_identity),
@@ -272,6 +303,7 @@ def main() -> None:
         f'#let build_timestamp = "{timestamp}"\n'
         f'#let build_mode = "{args.mode}"\n'
         f'#let model_id = "{model_result["model_id"]}"\n'
+        f'#let source_mode = "{args.source}"\n'
         f'#let identity = "{selected_identity}"\n'
         f"#let state_coordinate = {state_coordinate:.3f}\n"
         f"#let illustration_stroke = {temporal_stroke:.3f}\n"
