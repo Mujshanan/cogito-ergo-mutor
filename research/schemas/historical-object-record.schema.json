@@ -1,6 +1,5 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://example.invalid/cogito-ergo-mutor/schemas/historical-object-record.schema.json",
   "title": "Historical Object Record",
   "description": "A source-controlled record separating catalogue attestations, mathematical reconstruction, interpretation, and unresolved questions for a historical scientific instrument.",
   "type": "object",
