@@ -1,0 +1,253 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/cogito-ergo-mutor/schemas/historical-object-record.schema.json",
+  "title": "Historical Object Record",
+  "description": "A source-controlled record separating catalogue attestations, mathematical reconstruction, interpretation, and unresolved questions for a historical scientific instrument.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "edition",
+    "object",
+    "attestations",
+    "interpretation",
+    "reconstruction_scope",
+    "unresolved",
+    "sources"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "edition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "edition_number",
+        "format"
+      ],
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "edition_number": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "research-record",
+            "prototype",
+            "verified-edition"
+          ]
+        }
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "catalogue_title",
+        "object_type",
+        "maker_as_catalogued",
+        "place_as_catalogued",
+        "date_as_catalogued",
+        "material",
+        "collection",
+        "inventory_number"
+      ],
+      "properties": {
+        "catalogue_title": {
+          "type": "string"
+        },
+        "object_type": {
+          "type": "string"
+        },
+        "maker_as_catalogued": {
+          "type": "string"
+        },
+        "maker_inscription_transcription": {
+          "type": "string"
+        },
+        "place_as_catalogued": {
+          "type": "string"
+        },
+        "date_as_catalogued": {
+          "type": "string"
+        },
+        "material": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "collection": {
+          "type": "string"
+        },
+        "inventory_number": {
+          "type": "string"
+        },
+        "dimensions": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "attestations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "source_ids",
+          "status"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "catalogued",
+              "inscribed",
+              "photographically-documented",
+              "scholarly-reported"
+            ]
+          },
+          "qualification": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "interpretation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "claim",
+          "status"
+        ],
+        "properties": {
+          "claim": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "interpretation",
+              "hypothesis",
+              "editorial-framing"
+            ]
+          },
+          "qualification": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "reconstruction_scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "included",
+        "excluded",
+        "method_status"
+      ],
+      "properties": {
+        "included": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "method_status": {
+          "type": "string",
+          "enum": [
+            "not-started",
+            "in-progress",
+            "independently-checked"
+          ]
+        }
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_id",
+          "institution_or_author",
+          "title",
+          "url",
+          "source_type",
+          "supports"
+        ],
+        "properties": {
+          "source_id": {
+            "type": "string"
+          },
+          "institution_or_author": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "source_type": {
+            "type": "string",
+            "enum": [
+              "museum-catalogue",
+              "museum-essay",
+              "digital-collection",
+              "scholarly-publication"
+            ]
+          },
+          "supports": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}
